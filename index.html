@@ -36,7 +36,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+  content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;opacity:.32;
   background-image:
     repeating-linear-gradient(0deg,rgba(120,110,80,.03) 0 1px,transparent 1px 4px),
     repeating-linear-gradient(90deg,rgba(120,110,80,.022) 0 1px,transparent 1px 5px);
@@ -192,7 +192,7 @@ h1 .accent{color:var(--green-d)}
   display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
 }
 .opt{
-  aspect-ratio:1/1;max-height:96px;
+  min-height:78px;padding:8px 2px;
   display:flex;align-items:center;justify-content:center;
   font-size:clamp(26px,3.2vw,34px);font-weight:700;font-family:"Noto Serif SC",serif;
   color:var(--ink);background:#fff;border:2px solid rgba(150,160,130,.4);
@@ -223,17 +223,20 @@ h1 .accent{color:var(--green-d)}
 /* 画卷拼图 */
 .frame{
   position:relative;border-radius:14px;overflow:hidden;
-  background:var(--paper2);aspect-ratio:5/4;
+  background:var(--paper2);height:0;min-height:220px;
   box-shadow:inset 0 0 0 1px rgba(150,160,130,.3);
 }
-.puzzle{position:absolute;inset:0}
+.puzzle{position:absolute;top:0;left:0;width:100%;height:100%}
 .piece{
   position:absolute;overflow:hidden;
   background-repeat:no-repeat;
   transition:box-shadow .5s;
 }
+.piece .pic{
+  position:absolute;display:block;max-width:none;max-height:none;border:0;
+}
 .piece::after{
-  content:"";position:absolute;inset:0;
+  content:"";position:absolute;top:0;left:0;right:0;bottom:0;
   background:
     repeating-linear-gradient(45deg,rgba(120,110,80,.05) 0 6px,transparent 6px 12px),
     linear-gradient(160deg,rgba(247,241,225,.90),rgba(233,223,201,.90));
@@ -243,7 +246,7 @@ h1 .accent{color:var(--green-d)}
   transition:opacity .65s ease;
 }
 .piece .no{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
   font-size:15px;color:rgba(126,116,90,.55);letter-spacing:.1em;
   font-family:"Noto Sans SC",sans-serif;z-index:2;
   transition:opacity .3s;
@@ -251,12 +254,12 @@ h1 .accent{color:var(--green-d)}
 .piece.lit::after{opacity:0}
 .piece.lit .no{opacity:0}
 .piece .gl {
-  position:absolute;inset:0;opacity:0;z-index:3;pointer-events:none;
+  position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;z-index:3;pointer-events:none;
   background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 62%);
 }
 .piece.lit .gl{animation:flash .8s ease-out both}
 @keyframes flash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-.seams{position:absolute;inset:0;pointer-events:none;z-index:4}
+.seams{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:4}
 
 .art-foot{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -270,14 +273,14 @@ h1 .accent{color:var(--green-d)}
 
 /* ================= 通关弹窗 ================= */
 #modal{
-  position:fixed;inset:0;z-index:60;display:none;
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;display:none;
   align-items:center;justify-content:center;padding:20px;
   background:rgba(46,52,40,.42);backdrop-filter:blur(5px);
 }
 #modal.on{display:flex;animation:fade .3s ease both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .scroll{
-  width:min(760px,100%);max-height:92vh;overflow:auto;
+  width:100%;max-width:760px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;
   background:linear-gradient(180deg,#FFFDF6,#FBF6E7);
   border-radius:24px;padding:22px 22px 24px;
   box-shadow:0 30px 80px rgba(40,46,32,.35),inset 0 0 0 1px rgba(198,161,74,.30),inset 0 0 0 7px rgba(255,255,255,.6);
@@ -297,10 +300,10 @@ h1 .accent{color:var(--green-d)}
 }
 @media(max-width:640px){.award{grid-template-columns:1fr}}
 .award .view-art{
-  border-radius:14px;overflow:hidden;aspect-ratio:5/4;background:var(--paper2);
+  position:relative;border-radius:14px;overflow:hidden;height:0;min-height:180px;background:var(--paper2);
   box-shadow:0 6px 22px rgba(74,84,62,.14),inset 0 0 0 1px rgba(150,160,130,.3);
 }
-.award .view-art svg{display:block;width:100%;height:100%}
+.award .view-art svg{display:block;position:absolute;top:0;left:0;width:100%;height:100%}
 .award-side{display:flex;flex-direction:column;gap:12px}
 .score-box{
   background:#fff;border-radius:16px;padding:14px 16px;
@@ -337,7 +340,7 @@ h1 .accent{color:var(--green-d)}
   transition:.18s;
 }
 .btn-second:hover{background:var(--green-ll);color:var(--green-d);border-color:var(--green)}
-#confetti{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}
+#confetti{position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;pointer-events:none;display:none}
 #confetti.on{display:block}
 
 /* 结束页 */
@@ -357,7 +360,7 @@ h1 .accent{color:var(--green-d)}
   .level-wrap{grid-template-columns:1fr;gap:14px}
   .art-panel{order:-1}
   .poem-lines{min-height:0}
-  .art-panel .frame,.art-panel .art-foot{max-width:500px;margin-left:auto;margin-right:auto}
+  .art-panel .frame,.art-panel .art-foot{max-width:460px;margin-left:auto;margin-right:auto}
   .art-panel .art-foot{margin-top:8px}
   .level-bar{gap:10px}
   .level-bar h2{font-size:21px}
@@ -1530,7 +1533,21 @@ function startLevel(i) {
   renderChoices();
   updateProg();
   show('level');
+  fitArt();
+  setTimeout(fitArt, 30);
 }
+
+function fitArt() {
+  const fs = document.querySelectorAll('.frame');
+  for (let i = 0; i < fs.length; i++) {
+    const w = fs[i].clientWidth;
+    if (w > 0) fs[i].style.height = Math.round(w * .8) + 'px';
+  }
+  const va = document.getElementById('mdArt');
+  if (va && va.clientWidth > 0) va.style.height = Math.round(va.clientWidth * .8) + 'px';
+}
+window.addEventListener('resize', function () { setTimeout(fitArt, 60); });
+window.addEventListener('orientationchange', function () { setTimeout(fitArt, 260); });
 
 function buildPuzzle() {
   const d = DATA[S.idx];
@@ -1544,11 +1561,8 @@ function buildPuzzle() {
     const c = k % cols, r = Math.floor(k / cols);
     const left = c * 100 / cols, top = r * 100 / rows;
     const w = 100 / cols, h = 100 / rows;
-    const bx = cols > 1 ? (c / (cols - 1) * 100) : 0;
-    const by = rows > 1 ? (r / (rows - 1) * 100) : 0;
-    html += `<div class="piece" data-k="${k}" style="left:${left}%;top:${top}%;width:${w}%;height:${h}%;
-      background-image:url('${url}');background-size:${cols*100}% ${rows*100}%;background-position:${bx}% ${by}%;
-      box-shadow:inset 0 0 0 1px rgba(120,108,80,.3)">
+    html += `<div class="piece" data-k="${k}" style="left:${left}%;top:${top}%;width:${w}%;height:${h}%">
+      <img class="pic" alt="" src="${url}" style="left:${-c * 100}%;top:${-r * 100}%;width:${cols * 100}%;height:${rows * 100}%">
       <span class="no">${k+1}</span><span class="gl"></span></div>`;
   }
   box.innerHTML = html;
@@ -1657,6 +1671,7 @@ function finish() {
   $('mdArt').innerHTML = buildSVG(d.p.s);
   $('mdNext').textContent = i < DATA.length - 1 ? '下一首 →' : '回到目录';
   $('modal').classList.add('on');
+  fitArt();
   confetti();
 }
 
