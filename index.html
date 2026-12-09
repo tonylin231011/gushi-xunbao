@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>古诗寻宝闯关 · 小学必背75首</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#FAF6EA;
+  --paper:#FFFDF6;
+  --paper2:#F7F1E1;
+  --green:#7FA87B;
+  --green-d:#476848;
+  --green-l:#DCEAD4;
+  --green-ll:#EDF4E7;
+  --ink:#35382E;
+  --ink-2:#6C7163;
+  --ink-3:#9AA08D;
+  --red:#BE5B49;
+  --gold:#C6A14A;
+  --shadow:0 10px 30px rgba(74,84,62,.10), 0 2px 6px rgba(74,84,62,.06);
+  --shadow-s:0 4px 14px rgba(74,84,62,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:0;
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 4%,rgba(168,201,160,.22),transparent 42%),
+    radial-gradient(circle at 92% 96%,rgba(198,161,74,.14),transparent 46%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(120,110,80,.03) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(120,110,80,.022) 0 1px,transparent 1px 5px);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 22px 60px;position:relative;z-index:1}
+.view{display:none}
+.view.on{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ================= 首页 ================= */
+.home-head{text-align:center;padding:26px 10px 8px;position:relative}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:10px;
+  background:linear-gradient(160deg,#C86A55,#B04E3E);
+  color:#FFF6E8;font-size:30px;font-weight:700;
+  box-shadow:0 6px 18px rgba(176,78,62,.30);
+  transform:rotate(-4deg);margin-bottom:14px;
+  font-family:"Noto Serif SC",serif;
+}
+h1{
+  margin:0 0 8px;font-size:clamp(30px,4.4vw,46px);letter-spacing:.14em;
+  font-weight:900;color:var(--ink);
+}
+h1 .accent{color:var(--green-d)}
+.home-head .sub{
+  margin:0;color:var(--ink-2);font-size:clamp(13px,1.5vw,15px);letter-spacing:.06em;
+  font-family:"Noto Sans SC",sans-serif;
+}
+.head-stats{
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0 6px;
+}
+.stat{
+  background:var(--paper);border-radius:16px;padding:12px 22px;min-width:118px;
+  box-shadow:var(--shadow-s);border:1px solid rgba(127,168,123,.22);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.stat b{font-size:24px;color:var(--green-d);font-weight:700;line-height:1.2}
+.stat span{font-size:12px;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif;letter-spacing:.08em}
+
+.home-tools{display:flex;justify-content:center;gap:10px;margin:22px 0 30px;flex-wrap:wrap}
+.chip{
+  border:1px solid rgba(127,168,123,.45);background:var(--paper);color:var(--green-d);
+  border-radius:999px;padding:9px 20px;font-size:14px;cursor:pointer;
+  font-family:"Noto Sans SC",sans-serif;transition:.2s;min-height:44px;
+}
+.chip:hover{background:var(--green-ll);transform:translateY(-1px)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+.dir-head{
+  display:flex;align-items:baseline;gap:12px;margin:8px 4px 16px;flex-wrap:wrap;
+}
+.dir-head h2{
+  margin:0;font-size:20px;letter-spacing:.1em;font-weight:700;
+}
+.dir-head .tip{font-size:13px;color:var(--ink-3);font-family:"Noto Sans SC",sans-serif}
+
+.grid-dir{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;
+}
+.poem-card{
+  position:relative;text-align:left;cursor:pointer;
+  background:var(--paper);border:1px solid rgba(150,160,130,.28);
+  border-radius:18px;padding:15px 16px 13px;min-height:112px;
+  box-shadow:var(--shadow-s);transition:transform .18s ease,box-shadow .18s ease,border-color .18s;
+  display:flex;flex-direction:column;gap:3px;
+  font-family:inherit;color:inherit;overflow:hidden;
+}
+.poem-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(127,168,123,.65)}
+.poem-card:active{transform:translateY(0)}
+.poem-card .num{
+  position:absolute;right:12px;top:10px;font-size:12px;color:var(--ink-3);
+  font-family:"Noto Sans SC",sans-serif;letter-spacing:.06em;
+}
+.poem-card .ptitle{font-size:19px;font-weight:700;letter-spacing:.05em;padding-right:34px;line-height:1.35}
+.poem-card .ptitle .dup{display:block;font-style:normal;font-size:11.5px;font-weight:400;color:var(--ink-3);letter-spacing:.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poem-card .pauthor{font-size:12.5px;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif;letter-spacing:.04em}
+.poem-card .stars{margin-top:auto;font-size:14px;color:#D8CDA6;letter-spacing:.18em;line-height:1}
+.poem-card.done{background:linear-gradient(160deg,#F3FAEE,#FFFDF6);border-color:rgba(127,168,123,.55)}
+.poem-card.done .stars{color:var(--gold)}
+.poem-card.doing .stars{color:var(--green)}
+.poem-card .badge{
+  position:absolute;left:0;top:0;width:0;height:0;
+  border-style:solid;border-width:34px 34px 0 0;border-color:var(--green) transparent transparent transparent;
+}
+.poem-card.done .badge{border-color:var(--gold) transparent transparent transparent}
+.check{
+  position:absolute;left:5px;top:3px;color:#fff;font-size:12px;line-height:1;
+  font-family:"Noto Sans SC",sans-serif;
+}
+
+/* ================= 关卡页 ================= */
+.bar{
+  display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;
+}
+.btn-ghost{
+  border:1px solid rgba(120,130,110,.35);background:var(--paper);color:var(--ink-2);
+  border-radius:999px;padding:10px 20px;font-size:15px;cursor:pointer;
+  font-family:"Noto Sans SC",sans-serif;transition:.18s;min-height:46px;
+}
+.btn-ghost:hover{background:#fff;color:var(--ink);border-color:var(--green)}
+.bar-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bar-title b{font-size:22px;letter-spacing:.06em;font-weight:700}
+.bar-title span{font-size:13px;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif}
+.bar-prog{
+  margin-left:auto;font-size:13px;color:var(--green-d);
+  font-family:"Noto Sans SC",sans-serif;background:var(--green-ll);
+  padding:8px 16px;border-radius:999px;letter-spacing:.05em;
+}
+
+.level-wrap{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:22px;align-items:start}
+.panel{
+  background:var(--paper);border-radius:22px;border:1px solid rgba(150,160,130,.26);
+  box-shadow:var(--shadow);padding:20px 22px 22px;
+}
+.panel-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12.5px;color:var(--ink-3);letter-spacing:.1em;
+  font-family:"Noto Sans SC",sans-serif;padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px dashed rgba(150,160,130,.35);
+}
+.panel-hd .dots{color:var(--green-d);letter-spacing:.04em}
+
+.poem-lines{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px);padding:10px 2px 14px;min-height:250px}
+.line{
+  font-size:clamp(21px,2.4vw,27px);line-height:1.9;letter-spacing:.06em;
+  color:var(--ink);transition:color .3s;
+}
+.line.cur{color:var(--green-d)}
+.line.done{color:#4A5340}
+.line .rest{opacity:.9}
+.slot{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.45em;height:1.45em;margin:0 .1em;padding:0 .1em;
+  vertical-align:-.32em;border-radius:8px;
+  border:2px dashed rgba(160,150,120,.55);background:rgba(237,244,231,.5);
+  font-size:.96em;line-height:1;color:var(--green-d);font-weight:700;
+  transition:.25s;
+}
+.slot.filled{
+  border-style:solid;border-color:var(--green);background:var(--green-ll);
+  animation:pop .42s cubic-bezier(.2,1.6,.5,1) both;
+}
+.slot.ask{
+  border-color:var(--green);background:#fff;
+  box-shadow:0 0 0 4px rgba(127,168,123,.16);
+  animation:breathe 1.6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 3px rgba(127,168,123,.13)}50%{box-shadow:0 0 0 7px rgba(127,168,123,.05)}}
+@keyframes pop{0%{transform:scale(.5);opacity:.3}60%{transform:scale(1.16)}100%{transform:scale(1)}}
+
+.choices{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
+}
+.opt{
+  aspect-ratio:1/1;max-height:96px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(26px,3.2vw,34px);font-weight:700;font-family:"Noto Serif SC",serif;
+  color:var(--ink);background:#fff;border:2px solid rgba(150,160,130,.4);
+  border-radius:16px;cursor:pointer;transition:.16s;box-shadow:var(--shadow-s);
+  user-select:none;
+}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--green);background:var(--green-ll)}
+.opt:active:not(:disabled){transform:translateY(0) scale(.97)}
+.opt.wrong{
+  border-color:var(--red);background:#FBEDE9;color:var(--red);
+  animation:shake .34s;opacity:.55;cursor:not-allowed;
+}
+.opt.right{
+  border-color:var(--green);background:var(--green);color:#fff;
+  animation:pop .4s cubic-bezier(.2,1.6,.5,1) both;
+}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+
+.hint{
+  margin-top:14px;font-size:13.5px;color:var(--ink-3);text-align:center;
+  font-family:"Noto Sans SC",sans-serif;letter-spacing:.04em;min-height:22px;
+  transition:color .2s;
+}
+.hint.warn{color:var(--red)}
+.hint.good{color:var(--green-d)}
+
+/* 画卷拼图 */
+.frame{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:var(--paper2);aspect-ratio:5/4;
+  box-shadow:inset 0 0 0 1px rgba(150,160,130,.3);
+}
+.puzzle{position:absolute;inset:0}
+.piece{
+  position:absolute;overflow:hidden;
+  background-repeat:no-repeat;
+  transition:box-shadow .5s;
+}
+.piece::after{
+  content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(45deg,rgba(120,110,80,.05) 0 6px,transparent 6px 12px),
+    linear-gradient(160deg,rgba(247,241,225,.90),rgba(233,223,201,.90));
+  backdrop-filter:blur(2.5px) saturate(.7);
+  -webkit-backdrop-filter:blur(2.5px) saturate(.7);
+  box-shadow:inset 0 0 0 1px rgba(146,134,102,.38);
+  transition:opacity .65s ease;
+}
+.piece .no{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:rgba(126,116,90,.55);letter-spacing:.1em;
+  font-family:"Noto Sans SC",sans-serif;z-index:2;
+  transition:opacity .3s;
+}
+.piece.lit::after{opacity:0}
+.piece.lit .no{opacity:0}
+.piece .gl {
+  position:absolute;inset:0;opacity:0;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 62%);
+}
+.piece.lit .gl{animation:flash .8s ease-out both}
+@keyframes flash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+.seams{position:absolute;inset:0;pointer-events:none;z-index:4}
+
+.art-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;font-size:12.5px;color:var(--ink-3);
+  font-family:"Noto Sans SC",sans-serif;
+}
+.art-foot .seal-s{
+  color:var(--red);border:1.5px solid var(--red);border-radius:5px;
+  padding:2px 7px;font-size:11px;letter-spacing:.14em;transform:rotate(-2deg);
+}
+
+/* ================= 通关弹窗 ================= */
+#modal{
+  position:fixed;inset:0;z-index:60;display:none;
+  align-items:center;justify-content:center;padding:20px;
+  background:rgba(46,52,40,.42);backdrop-filter:blur(5px);
+}
+#modal.on{display:flex;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.scroll{
+  width:min(760px,100%);max-height:92vh;overflow:auto;
+  background:linear-gradient(180deg,#FFFDF6,#FBF6E7);
+  border-radius:24px;padding:22px 22px 24px;
+  box-shadow:0 30px 80px rgba(40,46,32,.35),inset 0 0 0 1px rgba(198,161,74,.30),inset 0 0 0 7px rgba(255,255,255,.6);
+  animation:rise .5s cubic-bezier(.18,1.2,.42,1) both;position:relative;
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.scroll .cap{text-align:center;margin-bottom:14px}
+.scroll .cap h3{
+  margin:0 0 6px;font-size:26px;letter-spacing:.12em;font-weight:900;color:var(--ink);
+}
+.scroll .cap p{
+  margin:0;font-size:13.5px;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif;letter-spacing:.06em;
+}
+.award{
+  display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center;
+  margin:16px 0 6px;
+}
+@media(max-width:640px){.award{grid-template-columns:1fr}}
+.award .view-art{
+  border-radius:14px;overflow:hidden;aspect-ratio:5/4;background:var(--paper2);
+  box-shadow:0 6px 22px rgba(74,84,62,.14),inset 0 0 0 1px rgba(150,160,130,.3);
+}
+.award .view-art svg{display:block;width:100%;height:100%}
+.award-side{display:flex;flex-direction:column;gap:12px}
+.score-box{
+  background:#fff;border-radius:16px;padding:14px 16px;
+  box-shadow:var(--shadow-s);text-align:center;
+}
+.score-box .big{
+  font-size:40px;font-weight:900;color:var(--green-d);line-height:1.1;
+  font-family:"Noto Serif SC",serif;
+}
+.score-box .big small{font-size:14px;font-weight:400;color:var(--ink-3);margin-left:2px}
+.score-box .lab{font-size:12px;color:var(--ink-3);letter-spacing:.1em;font-family:"Noto Sans SC",sans-serif;margin-top:2px}
+.stars-big{font-size:26px;letter-spacing:.14em;color:var(--gold);line-height:1.2;margin-top:6px}
+.title-medal{
+  background:linear-gradient(135deg,#F6EFD8,#FFFDF6);
+  border:1px solid rgba(198,161,74,.5);border-radius:16px;
+  padding:14px 16px;text-align:center;box-shadow:var(--shadow-s);
+}
+.title-medal .t1{font-size:11.5px;color:var(--gold);letter-spacing:.2em;font-family:"Noto Sans SC",sans-serif}
+.title-medal .t2{font-size:19px;font-weight:700;color:#8A6B22;letter-spacing:.08em;margin-top:4px}
+.title-medal .t3{font-size:11.5px;color:var(--ink-3);margin-top:4px;font-family:"Noto Sans SC",sans-serif}
+.modal-acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-main{
+  flex:1;min-width:150px;min-height:54px;
+  border:none;border-radius:14px;cursor:pointer;
+  background:linear-gradient(160deg,#84AE7F,#5C8559);color:#fff;
+  font-size:17px;font-weight:700;letter-spacing:.08em;font-family:"Noto Serif SC",serif;
+  box-shadow:0 8px 20px rgba(92,133,89,.32);transition:.18s;
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(92,133,89,.38)}
+.btn-second{
+  flex:1;min-width:120px;min-height:54px;
+  border:1px solid rgba(150,160,130,.5);border-radius:14px;background:#fff;
+  color:var(--ink-2);font-size:15px;cursor:pointer;font-family:"Noto Sans SC",sans-serif;
+  transition:.18s;
+}
+.btn-second:hover{background:var(--green-ll);color:var(--green-d);border-color:var(--green)}
+#confetti{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}
+#confetti.on{display:block}
+
+/* 结束页 */
+.end-card{
+  background:var(--paper);border-radius:22px;padding:40px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid rgba(150,160,130,.28);
+}
+
+/* 响应式 */
+@media(max-width:1000px){
+  .wrap{padding:18px 16px 48px}
+  .grid-dir{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px}
+  .poem-card{min-height:104px;padding:13px 13px 12px}
+  .poem-card .ptitle{font-size:17px}
+}
+@media(max-width:880px){
+  .level-wrap{grid-template-columns:1fr;gap:14px}
+  .art-panel{order:-1}
+  .poem-lines{min-height:0}
+  .art-panel .frame,.art-panel .art-foot{max-width:500px;margin-left:auto;margin-right:auto}
+  .art-panel .art-foot{margin-top:8px}
+  .level-bar{gap:10px}
+  .level-bar h2{font-size:21px}
+}
+@media(max-width:520px){
+  .choices{gap:9px}
+  .opt{border-radius:13px}
+  .stat{padding:10px 16px;min-width:96px}
+  .stat b{font-size:21px}
+  .head-stats{gap:9px}
+  .panel{padding:15px 15px 17px;border-radius:18px}
+  .line{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== 首页 ===== -->
+  <section id="home" class="view on">
+    <header class="home-head">
+      <div class="seal">诗</div>
+      <h1>古诗<span class="accent">寻宝</span>闯关</h1>
+      <p class="sub">义务教育语文课程标准（2022年版）推荐 · 1—6 年级 75 首 · 一句一关，点亮诗画长卷</p>
+      <div class="head-stats">
+        <div class="stat"><b id="stDone">0</b><span>已通关</span></div>
+        <div class="stat"><b id="stStar">0</b><span>集星</span></div>
+        <div class="stat"><b id="stPct">0%</b><span>完成度</span></div>
+      </div>
+    </header>
+
+    <div class="home-tools">
+      <button class="chip on" id="fAll">全部 75 首</button>
+      <button class="chip" id="fUndone">还没通关</button>
+      <button class="chip" id="fDone">已点亮</button>
+      <button class="chip" id="resetBtn">重置进度</button>
+    </div>
+
+    <div class="dir-head">
+      <h2>选关目录</h2>
+      <span class="tip">按课标附录顺序排列 · 点一首开始寻宝</span>
+    </div>
+    <div class="grid-dir" id="dirGrid"></div>
+  </section>
+
+  <!-- ===== 关卡页 ===== -->
+  <section id="level" class="view">
+    <div class="bar">
+      <button class="btn-ghost" id="backBtn">← 返回目录</button>
+      <div class="bar-title"><b id="lvTitle">——</b><span id="lvAuthor"></span></div>
+      <div class="bar-prog" id="lvProg">第 1 / 4 句</div>
+    </div>
+
+    <div class="level-wrap">
+      <div class="panel poem-panel">
+        <div class="panel-hd"><span>填空寻宝 · 点下面的字补全诗句</span><span id="wantTip">缺 1 字</span></div>
+        <div class="poem-lines" id="poemLines"></div>
+        <div class="choices" id="choices"></div>
+        <div class="hint" id="hint"></div>
+      </div>
+
+      <div class="panel art-panel">
+        <div class="panel-hd"><span>诗境画卷</span><span class="dots" id="artProg">0 / 4 块</span></div>
+        <div class="frame"><div class="puzzle" id="puzzle"></div></div>
+        <div class="art-foot">
+          <span id="artCap">答对一句，点亮一块</span>
+          <span class="seal-s">诗中有画</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== 通关弹窗 ===== -->
+<div id="modal">
+  <div class="scroll">
+    <div class="cap">
+      <h3 id="mdTitle">——</h3>
+      <p id="mdSub">——</p>
+    </div>
+    <div class="award">
+      <div class="view-art" id="mdArt"></div>
+      <div class="award-side">
+        <div class="score-box">
+          <div class="big"><span id="mdScore">100</span><small>分</small></div>
+          <div class="lab">本关得分</div>
+          <div class="stars-big" id="mdStars">★★★</div>
+        </div>
+        <div class="title-medal">
+          <div class="t1">专属称号</div>
+          <div class="t2" id="mdTitleName">——</div>
+          <div class="t3" id="mdTitleDesc">——</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-acts">
+      <button class="btn-main" id="mdNext">下一首 →</button>
+      <button class="btn-second" id="mdAgain">再玩一次</button>
+      <button class="btn-second" id="mdHome">回目录</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ============================================================
+   一、75 首古诗数据
+   依据《义务教育语文课程标准（2022年版）》附录·优秀诗文背诵推荐篇目
+   1—6 年级 75 篇，顺序与篇名、作者、诗文均照录
+   u：按"一行"切分，| 分隔；s：诗境画卷配置；g：通关称号
+   ============================================================ */
+const POEMS = [
+{t:'江南',a:'汉乐府',d:'汉',u:'江南可采莲，|莲叶何田田。|鱼戏莲叶间。|鱼戏莲叶东，|鱼戏莲叶西，|鱼戏莲叶南，|鱼戏莲叶北。',s:{tone:'spring',mt:1,w:'lake',el:['lotus','fish','boat']},g:'莲塘小渔童'},
+{t:'长歌行',a:'汉乐府',d:'汉',u:'青青园中葵，朝露待日晞。|阳春布德泽，万物生光辉。|常恐秋节至，焜黄华叶衰。|百川东到海，何时复西归？|少壮不努力，老大徒伤悲。',s:{tone:'dawn',mt:1,sun:1,el:['tree','grass','bird','flower','path']},g:'惜时小书生'},
+{t:'敕勒歌',a:'北朝民歌',d:'南北朝',u:'敕勒川，阴山下。|天似穹庐，笼盖四野。|天苍苍，野茫茫。|风吹草低见牛羊。',s:{tone:'day',mt:2,el:['grass','cattle','yurt'],fx:['wind']},g:'草原小牧人'},
+{t:'咏鹅',a:'骆宾王',d:'唐',u:'鹅，鹅，鹅，|曲项向天歌。|白毛浮绿水，|红掌拨清波。',s:{tone:'day',mt:0,w:'lake',el:['goose','reed','lotus']},g:'池边小诗人'},
+{t:'风',a:'李峤',d:'唐',u:'解落三秋叶，|能开二月花。|过江千尺浪，|入竹万竿斜。',s:{tone:'mist',mt:1,el:['bamboo','grass'],fx:['wind','leaf']},g:'竹里小听风'},
+{t:'咏柳',a:'贺知章',d:'唐',u:'碧玉妆成一树高，|万条垂下绿丝绦。|不知细叶谁裁出，|二月春风似剪刀。',s:{tone:'spring',mt:1,el:['willow','bird','grass']},g:'柳岸小剪刀'},
+{t:'回乡偶书',a:'贺知章',d:'唐',u:'少小离家老大回，|乡音无改鬓毛衰。|儿童相见不相识，|笑问客从何处来。',s:{tone:'dusk',mt:1,el:['willow','house','child','path']},g:'村口小问客'},
+{t:'凉州词',a:'王之涣',d:'唐',u:'黄河远上白云间，|一片孤城万仞山。|羌笛何须怨杨柳，|春风不度玉门关。',s:{tone:'dusk',mt:3,w:'river',el:['wall','reed','cloud'],fx:['wind']},g:'玉门小戍卒'},
+{t:'登鹳雀楼',a:'王之涣',d:'唐',u:'白日依山尽，|黄河入海流。|欲穷千里目，|更上一层楼。',s:{tone:'dusk',mt:3,w:'river',sun:1,el:['pagoda','bird']},g:'登楼小远望'},
+{t:'春晓',a:'孟浩然',d:'唐',u:'春眠不觉晓，|处处闻啼鸟。|夜来风雨声，|花落知多少。',s:{tone:'spring',mt:1,el:['tree','bird','grass','flower','willow'],fx:['petal']},g:'花下小懒虫'},
+{t:'凉州词',a:'王翰',d:'唐',u:'葡萄美酒夜光杯，|欲饮琵琶马上催。|醉卧沙场君莫笑，|古来征战几人回？',s:{tone:'dusk',mt:2,el:['wall','lantern','horse','reed'],fx:['wind']},g:'沙场小勇士'},
+{t:'出塞',a:'王昌龄',d:'唐',u:'秦时明月汉时关，|万里长征人未还。|但使龙城飞将在，|不教胡马度阴山。',s:{tone:'night',mt:3,moon:'full',el:['wall','grass','horse']},g:'边关小飞将'},
+{t:'芙蓉楼送辛渐',a:'王昌龄',d:'唐',u:'寒雨连江夜入吴，|平明送客楚山孤。|洛阳亲友如相问，|一片冰心在玉壶。',s:{tone:'rain',mt:2,w:'river',el:['pavilion','boat','willow'],fx:['rain']},g:'冰心小知己'},
+{t:'鹿柴',a:'王维',d:'唐',u:'空山不见人，|但闻人语响。|返景入深林，|复照青苔上。',s:{tone:'dusk',mt:2,el:['pine','path','rock']},g:'空山小隐士'},
+{t:'送元二使安西',a:'王维',d:'唐',u:'渭城朝雨浥轻尘，|客舍青青柳色新。|劝君更尽一杯酒，|西出阳关无故人。',s:{tone:'dawn',mt:1,el:['willow','house','path'],fx:['rain']},g:'阳关小送客'},
+{t:'九月九日忆山东兄弟',a:'王维',d:'唐',u:'独在异乡为异客，|每逢佳节倍思亲。|遥知兄弟登高处，|遍插茱萸少一人。',s:{tone:'autumn',mt:2,el:['pine','grass','bird','path']},g:'登高小思亲'},
+{t:'静夜思',a:'李白',d:'唐',u:'床前明月光，|疑是地上霜。|举头望明月，|低头思故乡。',s:{tone:'night',mt:0,moon:'full',el:['house','window']},g:'月下小思乡'},
+{t:'古朗月行',a:'李白',d:'唐',u:'小时不识月，|呼作白玉盘。|又疑瑶台镜，|飞在青云端。',s:{tone:'night',mt:0,moon:'full',el:['cloud','child']},g:'摘月小顽童'},
+{t:'望庐山瀑布',a:'李白',d:'唐',u:'日照香炉生紫烟，|遥看瀑布挂前川。|飞流直下三千尺，|疑是银河落九天。',s:{tone:'mist',mt:3,w:'waterfall',el:['pine','cloud','rock']},g:'银河小观瀑'},
+{t:'赠汪伦',a:'李白',d:'唐',u:'李白乘舟将欲行，|忽闻岸上踏歌声。|桃花潭水深千尺，|不及汪伦送我情。',s:{tone:'spring',mt:2,w:'lake',el:['boat','peach','bird']},g:'潭边小送友'},
+{t:'黄鹤楼送孟浩然之广陵',a:'李白',d:'唐',u:'故人西辞黄鹤楼，|烟花三月下扬州。|孤帆远影碧空尽，|唯见长江天际流。',s:{tone:'spring',mt:2,w:'river',el:['pagoda','boat','bird'],fx:['mist']},g:'江天小望帆'},
+{t:'早发白帝城',a:'李白',d:'唐',u:'朝辞白帝彩云间，|千里江陵一日还。|两岸猿声啼不住，|轻舟已过万重山。',s:{tone:'dawn',mt:3,w:'river',el:['boat','pine','cloud']},g:'轻舟小飞侠'},
+{t:'望天门山',a:'李白',d:'唐',u:'天门中断楚江开，|碧水东流至此回。|两岸青山相对出，|孤帆一片日边来。',s:{tone:'dawn',mt:3,w:'river',sun:1,el:['boat','bird','reed','rock']},g:'天门小望山'},
+{t:'别董大',a:'高适',d:'唐',u:'千里黄云白日曛，|北风吹雁雪纷纷。|莫愁前路无知己，|天下谁人不识君？',s:{tone:'snow',mt:2,sun:1,el:['bird','grass','cloud'],fx:['snow','wind']},g:'雪中小壮士'},
+{t:'绝句',a:'杜甫',d:'唐',u:'两个黄鹂鸣翠柳，|一行白鹭上青天。|窗含西岭千秋雪，|门泊东吴万里船。',s:{tone:'spring',mt:2,w:'river',el:['willow','bird','boat','house']},g:'柳间小画师'},
+{t:'春夜喜雨',a:'杜甫',d:'唐',u:'好雨知时节，当春乃发生。|随风潜入夜，润物细无声。|野径云俱黑，江船火独明。|晓看红湿处，花重锦官城。',s:{tone:'night',mt:1,w:'river',el:['boat','lantern','flower','cloud'],fx:['rain']},g:'雨夜小听雨'},
+{t:'绝句',a:'杜甫',d:'唐',u:'迟日江山丽，|春风花草香。|泥融飞燕子，|沙暖睡鸳鸯。',s:{tone:'spring',mt:1,w:'lake',el:['bird','duck','flower','grass']},g:'春江小先知'},
+{t:'江畔独步寻花',a:'杜甫',d:'唐',u:'黄师塔前江水东，|春光懒困倚微风。|桃花一簇开无主，|可爱深红爱浅红？',s:{tone:'spring',mt:1,w:'river',el:['peach','bird','grass']},g:'花前小寻芳'},
+{t:'枫桥夜泊',a:'张继',d:'唐',u:'月落乌啼霜满天，|江枫渔火对愁眠。|姑苏城外寒山寺，|夜半钟声到客船。',s:{tone:'night',mt:1,w:'river',moon:'crescent',el:['maple','boat','lantern','temple','crow']},g:'江枫小渔火'},
+{t:'滁州西涧',a:'韦应物',d:'唐',u:'独怜幽草涧边生，|上有黄鹂深树鸣。|春潮带雨晚来急，|野渡无人舟自横。',s:{tone:'mist',mt:2,w:'stream',el:['grass','bird','boat','willow'],fx:['rain']},g:'涧边小听莺'},
+{t:'渔歌子',a:'张志和',d:'唐',u:'西塞山前白鹭飞，|桃花流水鳜鱼肥。|青箬笠，绿蓑衣，|斜风细雨不须归。',s:{tone:'spring',mt:2,w:'river',el:['bird','peach','fisher','boat','fish'],fx:['rain']},g:'斜风小钓翁'},
+{t:'塞下曲',a:'卢纶',d:'唐',u:'月黑雁飞高，|单于夜遁逃。|欲将轻骑逐，|大雪满弓刀。',s:{tone:'night',mt:2,moon:'crescent',el:['bird','wall','horse'],fx:['snow']},g:'雪夜小追骑'},
+{t:'游子吟',a:'孟郊',d:'唐',u:'慈母手中线，|游子身上衣。|临行密密缝，|意恐迟迟归。|谁言寸草心，|报得三春晖。',s:{tone:'night',mt:1,el:['house','lantern','figure']},g:'灯下小孝子'},
+{t:'早春呈水部张十八员外',a:'韩愈',d:'唐',u:'天街小雨润如酥，|草色遥看近却无。|最是一年春好处，|绝胜烟柳满皇都。',s:{tone:'rain',mt:1,el:['willow','path','wall','grass'],fx:['rain']},g:'天街小探春'},
+{t:'望洞庭',a:'刘禹锡',d:'唐',u:'湖光秋月两相和，|潭面无风镜未磨。|遥望洞庭山水翠，|白银盘里一青螺。',s:{tone:'night',mt:2,w:'lake',moon:'full',el:['boat','grass']},g:'湖光小望月'},
+{t:'浪淘沙',a:'刘禹锡',d:'唐',u:'九曲黄河万里沙，|浪淘风簸自天涯。|如今直上银河去，|同到牵牛织女家。',s:{tone:'dusk',mt:3,w:'river',el:['boat','reed','rock','star'],fx:['wind']},g:'银河小摆渡'},
+{t:'赋得古原草送别',a:'白居易',d:'唐',u:'离离原上草，一岁一枯荣。|野火烧不尽，春风吹又生。|远芳侵古道，晴翠接荒城。|又送王孙去，萋萋满别情。',s:{tone:'autumn',mt:1,el:['grass','path','bird','cloud','horse','tree']},g:'原上小别离'},
+{t:'池上',a:'白居易',d:'唐',u:'小娃撑小艇，|偷采白莲回。|不解藏踪迹，|浮萍一道开。',s:{tone:'day',mt:1,w:'lake',el:['boat','child','lotus']},g:'荷塘小采莲'},
+{t:'忆江南',a:'白居易',d:'唐',u:'江南好，风景旧曾谙。|日出江花红胜火，|春来江水绿如蓝。|能不忆江南？',s:{tone:'dawn',mt:1,w:'river',sun:1,el:['flower','boat','bird']},g:'江花小忆春'},
+{t:'小儿垂钓',a:'胡令能',d:'唐',u:'蓬头稚子学垂纶，|侧坐莓苔草映身。|路人借问遥招手，|怕得鱼惊不应人。',s:{tone:'spring',mt:1,w:'stream',el:['child','grass','willow','fish']},g:'苔边小钓童'},
+{t:'悯农',a:'李绅',d:'唐',u:'锄禾日当午，|汗滴禾下土。|谁知盘中餐，|粒粒皆辛苦。',s:{tone:'day',mt:1,sun:1,el:['field','farmer','grass']},g:'田间小惜粮'},
+{t:'悯农',a:'李绅',d:'唐',u:'春种一粒粟，|秋收万颗子。|四海无闲田，|农夫犹饿死。',s:{tone:'autumn',mt:1,el:['field','farmer','bird']},g:'秋收小农夫'},
+{t:'江雪',a:'柳宗元',d:'唐',u:'千山鸟飞绝，|万径人踪灭。|孤舟蓑笠翁，|独钓寒江雪。',s:{tone:'snow',mt:3,w:'river',el:['fisher','boat','reed'],fx:['snow']},g:'寒江小独钓'},
+{t:'寻隐者不遇',a:'贾岛',d:'唐',u:'松下问童子，|言师采药去。|只在此山中，|云深不知处。',s:{tone:'mist',mt:3,el:['pine','child','cloud','rock']},g:'松下小问童'},
+{t:'山行',a:'杜牧',d:'唐',u:'远上寒山石径斜，|白云生处有人家。|停车坐爱枫林晚，|霜叶红于二月花。',s:{tone:'autumn',mt:3,el:['maple','path','house','cloud']},g:'枫林小停车'},
+{t:'清明',a:'杜牧',d:'唐',u:'清明时节雨纷纷，|路上行人欲断魂。|借问酒家何处有，|牧童遥指杏花村。',s:{tone:'rain',mt:1,w:'stream',el:['child','cow','flower','house','willow'],fx:['rain']},g:'杏花小牧童'},
+{t:'江南春',a:'杜牧',d:'唐',u:'千里莺啼绿映红，|水村山郭酒旗风。|南朝四百八十寺，|多少楼台烟雨中。',s:{tone:'spring',mt:2,w:'river',el:['bird','house','temple','flower','boat'],fx:['mist']},g:'烟雨小楼台'},
+{t:'蜂',a:'罗隐',d:'唐',u:'不论平地与山尖，|无限风光尽被占。|采得百花成蜜后，|为谁辛苦为谁甜？',s:{tone:'spring',mt:2,el:['flower','bee','grass','bird','house','tree']},g:'花间小蜜蜂'},
+{t:'江上渔者',a:'范仲淹',d:'宋',u:'江上往来人，|但爱鲈鱼美。|君看一叶舟，|出没风波里。',s:{tone:'mist',mt:2,w:'river',el:['boat','fisher','bird'],fx:['wind']},g:'风波小舟子'},
+{t:'元日',a:'王安石',d:'宋',u:'爆竹声中一岁除，|春风送暖入屠苏。|千门万户曈曈日，|总把新桃换旧符。',s:{tone:'dawn',mt:1,sun:1,el:['house','lantern','child','wall'],fx:['snow','firework']},g:'新岁小桃符'},
+{t:'泊船瓜洲',a:'王安石',d:'宋',u:'京口瓜洲一水间，|钟山只隔数重山。|春风又绿江南岸，|明月何时照我还。',s:{tone:'night',mt:2,w:'river',moon:'full',el:['boat','willow','bird']},g:'江南小望乡'},
+{t:'书湖阴先生壁',a:'王安石',d:'宋',u:'茅檐长扫净无苔，|花木成畦手自栽。|一水护田将绿绕，|两山排闼送青来。',s:{tone:'spring',mt:2,w:'stream',el:['house','flower','field','willow']},g:'茅檐小扫花'},
+{t:'六月二十七日望湖楼醉书',a:'苏轼',d:'宋',u:'黑云翻墨未遮山，|白雨跳珠乱入船。|卷地风来忽吹散，|望湖楼下水如天。',s:{tone:'rain',mt:2,w:'lake',el:['pagoda','boat','cloud'],fx:['rain','wind']},g:'望湖小看雨'},
+{t:'饮湖上初晴后雨',a:'苏轼',d:'宋',u:'水光潋滟晴方好，|山色空蒙雨亦奇。|欲把西湖比西子，|淡妆浓抹总相宜。',s:{tone:'mist',mt:2,w:'lake',el:['boat','willow','flower','bird'],fx:['rain']},g:'西子小比美'},
+{t:'惠崇春江晚景',a:'苏轼',d:'宋',u:'竹外桃花三两枝，|春江水暖鸭先知。|蒌蒿满地芦芽短，|正是河豚欲上时。',s:{tone:'spring',mt:1,w:'river',el:['bamboo','peach','duck','reed','fish']},g:'竹外小桃花'},
+{t:'题西林壁',a:'苏轼',d:'宋',u:'横看成岭侧成峰，|远近高低各不同。|不识庐山真面目，|只缘身在此山中。',s:{tone:'mist',mt:3,el:['cloud','pine','rock']},g:'庐山小悟道'},
+{t:'夏日绝句',a:'李清照',d:'宋',u:'生当作人杰，|死亦为鬼雄。|至今思项羽，|不肯过江东。',s:{tone:'dusk',mt:2,w:'river',el:['wall','horse','grass'],fx:['wind']},g:'江东小豪杰'},
+{t:'三衢道中',a:'曾几',d:'宋',u:'梅子黄时日日晴，|小溪泛尽却山行。|绿阴不减来时路，|添得黄鹂四五声。',s:{tone:'spring',mt:2,w:'stream',el:['plum','bird','path','pine']},g:'山行小听鹂'},
+{t:'示儿',a:'陆游',d:'宋',u:'死去元知万事空，|但悲不见九州同。|王师北定中原日，|家祭无忘告乃翁。',s:{tone:'dusk',mt:1,el:['house','lantern','figure','wall']},g:'家祭小盼归'},
+{t:'秋夜将晓出篱门迎凉有感',a:'陆游',d:'宋',u:'三万里河东入海，|五千仞岳上摩天。|遗民泪尽胡尘里，|南望王师又一年。',s:{tone:'night',mt:3,w:'river',el:['wall','grass','star','horse','reed']},g:'秋夜小望河'},
+{t:'四时田园杂兴',a:'范成大',d:'宋',u:'昼出耘田夜绩麻，|村庄儿女各当家。|童孙未解供耕织，|也傍桑阴学种瓜。',s:{tone:'day',mt:1,el:['field','farmer','child','house','tree']},g:'桑阴小种瓜'},
+{t:'四时田园杂兴',a:'范成大',d:'宋',u:'梅子金黄杏子肥，|麦花雪白菜花稀。|日长篱落无人过，|惟有蜻蜓蛱蝶飞。',s:{tone:'spring',mt:1,el:['plum','flower','butterfly','grass','house']},g:'篱落小看蝶'},
+{t:'小池',a:'杨万里',d:'宋',u:'泉眼无声惜细流，|树阴照水爱晴柔。|小荷才露尖尖角，|早有蜻蜓立上头。',s:{tone:'spring',mt:0,w:'lake',el:['lotus','willow','butterfly']},g:'荷尖小蜻蜓'},
+{t:'晓出净慈寺送林子方',a:'杨万里',d:'宋',u:'毕竟西湖六月中，|风光不与四时同。|接天莲叶无穷碧，|映日荷花别样红。',s:{tone:'day',mt:1,sun:1,w:'lake',el:['lotus','temple','boat']},g:'西湖小赏荷'},
+{t:'春日',a:'朱熹',d:'宋',u:'胜日寻芳泗水滨，|无边光景一时新。|等闲识得东风面，|万紫千红总是春。',s:{tone:'spring',mt:1,w:'river',el:['flower','willow','bird','grass']},g:'泗水小寻芳'},
+{t:'观书有感',a:'朱熹',d:'宋',u:'半亩方塘一鉴开，|天光云影共徘徊。|问渠那得清如许？|为有源头活水来。',s:{tone:'mist',mt:1,w:'lake',el:['cloud','willow','grass','house','figure']},g:'方塘小照影'},
+{t:'题临安邸',a:'林升',d:'宋',u:'山外青山楼外楼，|西湖歌舞几时休？|暖风熏得游人醉，|直把杭州作汴州。',s:{tone:'dusk',mt:2,w:'lake',el:['pagoda','house','boat','lantern','willow'],fx:['wind']},g:'楼外小看山'},
+{t:'游园不值',a:'叶绍翁',d:'宋',u:'应怜屐齿印苍苔，|小扣柴扉久不开。|春色满园关不住，|一枝红杏出墙来。',s:{tone:'spring',mt:1,el:['wall','gate','flower','grass'],fx:['petal']},g:'墙头小杏花'},
+{t:'乡村四月',a:'翁卷',d:'宋',u:'绿遍山原白满川，|子规声里雨如烟。|乡村四月闲人少，|才了蚕桑又插田。',s:{tone:'mist',mt:2,w:'river',el:['field','bird','farmer','house'],fx:['rain']},g:'雨中小插田'},
+{t:'墨梅',a:'王冕',d:'元',u:'我家洗砚池头树，|朵朵花开淡墨痕。|不要人夸好颜色，|只留清气满乾坤。',s:{tone:'mist',mt:1,w:'lake',el:['plum','rock','grass']},g:'池头小墨梅'},
+{t:'石灰吟',a:'于谦',d:'明',u:'千锤万凿出深山，|烈火焚烧若等闲。|粉骨碎身浑不怕，|要留清白在人间。',s:{tone:'dusk',mt:2,el:['rock','fire','cloud']},g:'山中小清白'},
+{t:'竹石',a:'郑燮',d:'清',u:'咬定青山不放松，|立根原在破岩中。|千磨万击还坚劲，|任尔东西南北风。',s:{tone:'mist',mt:2,el:['bamboo','rock','cloud'],fx:['wind']},g:'岩上小劲竹'},
+{t:'所见',a:'袁枚',d:'清',u:'牧童骑黄牛，|歌声振林樾。|意欲捕鸣蝉，|忽然闭口立。',s:{tone:'spring',mt:1,el:['child','cow','tree','bird','grass']},g:'林樾小牧童'},
+{t:'己亥杂诗',a:'龚自珍',d:'清',u:'九州生气恃风雷，|万马齐喑究可哀。|我劝天公重抖擞，|不拘一格降人才。',s:{tone:'dusk',mt:2,el:['horse','cloud','wall','grass'],fx:['wind']},g:'风雷小才子'},
+{t:'村居',a:'高鼎',d:'清',u:'草长莺飞二月天，|拂堤杨柳醉春烟。|儿童散学归来早，|忙趁东风放纸鸢。',s:{tone:'spring',mt:1,w:'stream',el:['willow','bird','child','kite','grass'],fx:['wind']},g:'东风小纸鸢'}
+];
+/* ============================================================
+   二、诗境画卷：按每首诗的意象程序化绘制国风插画（纯 SVG，无外部图片）
+   风格：淡彩 + 墨线，远山晕染留白，近景岸坡压住画面
+   ============================================================ */
+const TONES = {
+  dawn:  {sky:['#F4CFAE','#FBE4CB','#FEF6E6'], glow:'#FFE7B0', mtn:['#D6CFC0','#BAB9A7','#959A8B'], wat:['#E7DDC8','#C8CDB7'], gnd:['#CBC5A8','#A6A98A'], ink:'#4A4A40', acc:'#D9835A', haze:'#FFF6E4'},
+  day:   {sky:['#C5DEE9','#E5F1F0','#FBF8EC'], glow:'#FFF6D0', mtn:['#CAD7D1','#A9BDB1','#869B8C'], wat:['#D4E7E0','#A8C7C0'], gnd:['#C0CCA7','#9BAF87'], ink:'#444E3E', acc:'#C97C58', haze:'#FFFFFF'},
+  dusk:  {sky:['#EBB389','#F6DABA','#FBEFDA'], glow:'#FFD79C', mtn:['#D3BEA9','#B39683','#8D7365'], wat:['#E7D3B9','#C6AD92'], gnd:['#C4AD8F','#A28B6F'], ink:'#4A3E36', acc:'#C0603F', haze:'#FFEFDA'},
+  night: {sky:['#2C4147','#5B7773','#9AB1A8'], glow:'#E6F1DC', mtn:['#516865','#3D524F','#2B3E3C'], wat:['#40585A','#25393B'], gnd:['#41554B','#2D3E37'], ink:'#1D2A28', acc:'#D8B36A', haze:'#C7DCD4'},
+  spring:{sky:['#D5E9CF','#EDF5E2','#FCF9EA'], glow:'#FFF7D6', mtn:['#CFDDC5','#B1C7A3','#8FA87E'], wat:['#D3E7C9','#B1D0A5'], gnd:['#C3D5A5','#A0BD83'], ink:'#44503A', acc:'#C9635A', haze:'#FFFFFF'},
+  mist:  {sky:['#E1EAE2','#F1F4ED','#FBF9F1'], glow:'#FFFFFF', mtn:['#D7DED3','#C1CABD','#A7B3A5'], wat:['#D7E5DD','#B9CEC3'], gnd:['#CAD3BF','#ADBAA1'], ink:'#4C5348', acc:'#B26A50', haze:'#FFFFFF'},
+  rain:  {sky:['#BBCBCD','#D9E4E0','#F0F3EB'], glow:'#EFF5EC', mtn:['#BFCBC8','#A6B5AF','#8B9C96'], wat:['#C3D7D5','#A1BBB7'], gnd:['#B5C1AF','#95A78F'], ink:'#3E4945', acc:'#A95E49', haze:'#F2F7F3'},
+  snow:  {sky:['#DAE6E8','#EDF3F2','#FCFBF5'], glow:'#FFFFFF', mtn:['#DDE6E5','#C5D1D1','#AAB8B8'], wat:['#D7E7E7','#B8CECF'], gnd:['#E4EAE7','#C6D1CD'], ink:'#485452', acc:'#B8553F', haze:'#FFFFFF'},
+  autumn:{sky:['#F3D6A9','#F9EDD8','#FCF7E8'], glow:'#FFE8AE', mtn:['#D4C4A1','#B6A785','#91846B'], wat:['#DDD0AF','#C2B290'], gnd:['#CEBC93','#AF9B73'], ink:'#4C4231', acc:'#C25E3C', haze:'#FFF5DE'}
+};
+
+const TREEC = '#6E7F55', TRUNK = '#6B5A42';
+let INK = '#4A4A40', HAZE = '#FFFFFF', UID = 's0', svgSeq = 0;
+
+function shade(hex, d) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.max(0, Math.min(255, Math.round(v + v * d / 100)));
+  return '#' + [f(n >> 16 & 255), f(n >> 8 & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function ink(w, op) {
+  return `stroke="${INK}" stroke-width="${w || 1}" stroke-opacity="${op == null ? .3 : op}" stroke-linejoin="round" stroke-linecap="round"`;
+}
+function rnd(seed, i) {
+  const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453;
+  return v - Math.floor(v);
+}
+
+/* —— 地形轮廓 —— */
+function bankTop(x) {
+  if (x <= 170) return 292;
+  if (x >= 340) return 352 + (x - 340) / 160 * 18;
+  const t = (x - 170) / 170;
+  return 292 + 60 * (t * t * (3 - 2 * t));
+}
+function groundTop(x) { return 293 + 6 * Math.sin(x / 75); }
+function polyPath(fn, bottom, open) {
+  let d = `M0,${fn(0).toFixed(1)}`;
+  for (let x = 10; x <= 500; x += 10) d += ` L${x},${fn(x).toFixed(1)}`;
+  return open ? d : d + ` L500,${bottom} L0,${bottom} Z`;
+}
+
+/* —— 山 —— */
+function ridgePath(y, amp, seed, bottom) {
+  const n = 9, pts = [];
+  for (let i = 0; i <= n; i++) {
+    const jx = (i > 0 && i < n) ? (rnd(seed, i + 20) - .5) * 34 : 0;
+    const peak = i % 2 === 1;
+    pts.push([500 * i / n + jx, y - (peak ? amp * (.45 + rnd(seed, i) * .75) : amp * (.02 + rnd(seed, i) * .18))]);
+  }
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const x0 = pts[i - 1][0], y0 = pts[i - 1][1], x1 = pts[i][0], y1 = pts[i][1], w = x1 - x0;
+    // 到达山峰 / 离开山峰的两段更陡，山形才不至于像波浪
+    const a = (i % 2 === 1) ? .55 : .12, b = (i % 2 === 1) ? .12 : .55;
+    d += ` C${(x0 + w * a).toFixed(1)},${y0.toFixed(1)} ${(x0 + w * b).toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  return d + ` L500,${bottom} L0,${bottom} Z`;
+}
+function mountainLayer(idx, y, amp, color, op, seed) {
+  const d = ridgePath(y, amp, seed, 412);
+  const id = UID + 'm' + idx;
+  let o = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${(y - amp * 1.2).toFixed(0)}" x2="0" y2="${y + 66}">
+    <stop offset="0" stop-color="${color}" stop-opacity="${op}"/>
+    <stop offset=".5" stop-color="${color}" stop-opacity="${(op * .8).toFixed(2)}"/>
+    <stop offset="1" stop-color="${HAZE}" stop-opacity="${(op * .1).toFixed(2)}"/></linearGradient>`;
+  o += `<path d="${d}" fill="url(#${id})"/>`;
+  o += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.1" stroke-opacity=".2"/>`;
+  let c = '';
+  for (let i = 1; i < 9; i += 2) {
+    const px = 500 * i / 9 + (rnd(seed, i + 20) - .5) * 34;
+    const py = y - amp * (.45 + rnd(seed, i) * .75);
+    c += `M${px.toFixed(0)},${(py + 10).toFixed(0)} q${(5 + rnd(seed, i + 100) * 9).toFixed(0)},${(10 + rnd(seed, i + 101) * 8).toFixed(0)} ${(3 + rnd(seed, i + 102) * 11).toFixed(0)},${(24 + rnd(seed, i + 103) * 12).toFixed(0)} `;
+    c += `M${(px - 18).toFixed(0)},${(py + 26).toFixed(0)} q${(4 + rnd(seed, i + 104) * 8).toFixed(0)},8 ${(2 + rnd(seed, i + 105) * 8).toFixed(0)},20 `;
+  }
+  o += `<path d="${c}" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".1" stroke-linecap="round"/>`;
+  return o;
+}
+function mistBand(cx, cy, rx, ry, op) {
+  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${UID}hz)" opacity="${op}"/>`;
+}
+function slope(y, color, op) {
+  const fn = x => y - 14 * Math.sin(x / 120 + 1) - 8 * Math.sin(x / 47);
+  return `<path d="${polyPath(fn, 412)}" fill="${color}" opacity="${op}"/>`;
+}
+
+/* —— 天象 —— */
+function cloud(x, y, s, op) {
+  const d = 'M-52,8 C-52,-4 -40,-10 -30,-6 C-26,-20 -6,-24 4,-12 C14,-20 30,-14 32,-2 C44,-4 54,2 52,8 Z';
+  return `<g transform="translate(${x},${y}) scale(${s})" opacity="${op}">
+    <path d="${d}" fill="${HAZE}"/>
+    <path d="${d}" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".16"/>
+    <path d="M-40,4 C-34,-2 -24,-2 -20,4 M-8,2 C-2,-6 10,-6 14,2" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".12" stroke-linecap="round"/>
+  </g>`;
+}
+function sunDisc(x, y, r, T) {
+  return `<g><circle cx="${x}" cy="${y}" r="${r * 3.6}" fill="${T.glow}" opacity=".3"/>
+    <circle cx="${x}" cy="${y}" r="${r * 2.1}" fill="${T.glow}" opacity=".42"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="#FDF3CC"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${T.acc}" stroke-width="1" stroke-opacity=".45"/></g>`;
+}
+function moonDisc(x, y, r, crescent) {
+  let o = `<circle cx="${x}" cy="${y}" r="${r * 3.4}" fill="#F2F8EE" opacity=".2"/>
+           <circle cx="${x}" cy="${y}" r="${r * 2}" fill="#F7FBEE" opacity=".26"/>`;
+  if (crescent) {
+    o += `<path d="M${x},${y - r} A${r},${r} 0 1,0 ${x},${y + r} A${r * .72},${r} 0 1,1 ${x},${y - r} Z" fill="#FBFBEA"/>`;
+  } else {
+    o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FBFBEA"/>
+          <circle cx="${x - r * .28}" cy="${y - r * .22}" r="${r * .17}" fill="#E4E8CF" opacity=".7"/>
+          <circle cx="${x + r * .24}" cy="${y + r * .2}" r="${r * .12}" fill="#E4E8CF" opacity=".6"/>`;
+  }
+  return o;
+}
+function starDots(c) {
+  let o = '';
+  [[60,52],[132,38],[206,64],[268,34],[330,58],[404,44],[456,70],[96,96],[240,90],[368,100],[300,122],[158,120],[44,130],[420,128]]
+    .forEach(([x, y], i) => {
+      o += `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 1.9 : 1.3}" fill="${c || '#F3F7E6'}" opacity="${i % 2 ? .55 : .85}"/>`;
+    });
+  return o;
+}
+
+/* —— 水与岸 —— */
+function water(wy, T) {
+  let o = `<rect x="0" y="${wy}" width="500" height="${400 - wy}" fill="url(#${UID}wt)"/>`;
+  o += `<rect x="0" y="${wy}" width="500" height="56" fill="${T.mtn[1]}" opacity=".15"/>`;
+  o += `<rect x="0" y="${wy}" width="500" height="16" fill="${HAZE}" opacity=".24"/>`;
+  for (let i = 0; i < 30; i++) {
+    const x = (i * 97) % 462, y = wy + 12 + ((i * 53) % 136), w = 12 + ((i * 29) % 44);
+    const k = (y - wy) / 140;
+    o += `<path d="M${x},${y} h${w}" stroke="${HAZE}" stroke-width="${(1 + k * 1.4).toFixed(2)}" opacity="${(.2 + ((i * 7) % 5) * .07).toFixed(2)}" stroke-linecap="round"/>`;
+  }
+  return o;
+}
+function reflectCol(x, color, wy) {
+  let o = '';
+  for (let i = 0; i < 9; i++) {
+    const y = wy + 9 + i * 13, w = 9 + i * 4.4;
+    o += `<path d="M${(x - w / 2).toFixed(1)},${y} h${w.toFixed(1)}" stroke="${color}" stroke-width="${(2.2 + i * .25).toFixed(2)}" opacity="${(.5 - i * .04).toFixed(2)}" stroke-linecap="round"/>`;
+  }
+  return o;
+}
+function nearBank(T, off) {
+  const fn = x => bankTop(x) + off;
+  return `<path d="${polyPath(fn, 412)}" fill="url(#${UID}gb)"/>
+    <path d="${polyPath(fn, 412, true)}" fill="none" stroke="${HAZE}" stroke-width="1.6" stroke-opacity=".32"/>`;
+}
+function nearGround(T) {
+  return `<path d="${polyPath(groundTop, 412)}" fill="url(#${UID}gb)"/>
+    <path d="${polyPath(groundTop, 412, true)}" fill="none" stroke="${HAZE}" stroke-width="1.6" stroke-opacity=".3"/>`;
+}
+function foreground(T, isWater, tuftC) {
+  const y0 = isWater ? 378 : 366;
+  const fn = x => y0 + 5 * Math.sin(x / 60) - 3 * Math.sin(x / 23);
+  const col = shade(T.gnd[1], -10), col2 = shade(T.gnd[1], -22);
+  let o = `<path d="${polyPath(fn, 412)}" fill="${col}" opacity=".94"/>`;
+  o += `<path d="${polyPath(fn, 412, true)}" fill="none" stroke="${HAZE}" stroke-width="1.3" stroke-opacity=".28"/>`;
+  for (let i = 0; i < 8; i++) {
+    const x = 22 + i * 62;
+    o += grassTuft(x, fn(x) + 8, 1.15, i % 2 ? col2 : tuftC);
+  }
+  o += rock(66, fn(66) + 10, .62, shade(T.gnd[1], -4));
+  o += rock(436, fn(436) + 8, .52, shade(T.gnd[1], -4));
+  return o;
+}
+function fieldRows(x0, x1, y0, y1, T) {
+  let o = '';
+  const n = 5, col = shade(T.gnd[1], -16);
+  for (let i = 0; i < n; i++) {
+    const y = y0 + (y1 - y0) * i / (n - 1);
+    const a = x0 + i * 6, b = x1 - i * 6, mid = (a + b) / 2;
+    o += `<path d="M${a},${y} Q${mid},${y - 11} ${b},${y}" stroke="${col}" stroke-width="${(1.2 + i * .22).toFixed(2)}" fill="none" opacity=".5"/>`;
+    const m = 8 + i * 2;
+    for (let k = 0; k < m; k++) {
+      const t = (k + .5) / m, x = a + (b - a) * t, yy = y - 22 * t * (1 - t) - 2;
+      o += `<path d="M${x.toFixed(0)},${yy.toFixed(0)} l-3,-6 M${x.toFixed(0)},${yy.toFixed(0)} l0,-7 M${x.toFixed(0)},${yy.toFixed(0)} l3,-6" stroke="#7E9A5E" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>`;
+    }
+  }
+  return o;
+}
+
+/* —— 树 —— */
+function willowTree(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<ellipse cx="-16" cy="-112" rx="50" ry="26" fill="#A9C68A" opacity=".42"/>`;
+  o += `<ellipse cx="26" cy="-118" rx="46" ry="24" fill="#9CBB7C" opacity=".4"/>`;
+  o += `<ellipse cx="4" cy="-132" rx="40" ry="20" fill="#B4CE94" opacity=".36"/>`;
+  o += `<path d="M-4,0 C-9,-36 -3,-74 6,-112 L13,-110 C7,-74 3,-36 7,0 Z" fill="${TRUNK}"/>`;
+  o += `<path d="M6,-104 C-12,-116 -28,-122 -44,-120 M8,-106 C24,-118 40,-122 54,-116 M7,-110 C4,-124 8,-134 14,-142" stroke="${TRUNK}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  const N = 24;
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const sx = -52 + t * 108, sy = -114 - Math.sin(t * Math.PI) * 16;
+    const len = 70 + ((i * 37) % 52);
+    const sway = (t - .5) * 34 + ((i % 3) - 1) * 4;
+    const ex = sx + sway, ey = sy + len;
+    o += `<path d="M${sx.toFixed(1)},${sy.toFixed(1)} C${(sx + sway * .15).toFixed(1)},${(sy + len * .4).toFixed(1)} ${(ex - sway * .35).toFixed(1)},${(sy + len * .75).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}"
+      stroke="${i % 2 ? '#9CBB7C' : '#A9C88C'}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    for (let k = 0; k < 5; k++) {
+      const q = .16 + k * .18;
+      const px = sx + (ex - sx) * q, py = sy + (ey - sy) * q, dir = (i + k) % 2 ? 1 : -1;
+      o += `<path d="M${px.toFixed(1)},${py.toFixed(1)} q${dir * 4},2 ${dir * 5},7" stroke="#8FB070" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>`;
+    }
+  }
+  return o + '</g>';
+}
+function pineTree(x, base, s, c) {
+  const col = c || '#6F8A63', cd = shade(col, -18), cl = shade(col, 16);
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-5,0 C-4,-34 2,-60 -2,-92 C-4,-110 -1,-122 2,-132 L6,-131 C4,-120 2,-108 4,-92 C8,-60 3,-34 6,0 Z" fill="${TRUNK}"/>`;
+  [[-30, -44, 30], [28, -62, 26], [-22, -80, 22], [20, -96, 18], [-8, -112, 15], [9, -124, 10]].forEach(([dx, y, w], i) => {
+    o += `<path d="M0,${y + 5} Q${dx * .4},${y + 3} ${dx * .8},${y}" stroke="${TRUNK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    const rx = w * .52, ry = Math.max(5.5, w * .27);
+    o += `<ellipse cx="${dx - w * .42}" cy="${y}" rx="${(rx * .8).toFixed(1)}" ry="${(ry * .85).toFixed(1)}" fill="${cd}"/>`;
+    o += `<ellipse cx="${dx + w * .42}" cy="${y}" rx="${(rx * .8).toFixed(1)}" ry="${(ry * .85).toFixed(1)}" fill="${cd}"/>`;
+    o += `<ellipse cx="${dx}" cy="${(y - ry * .5).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${col}"/>`;
+    o += `<ellipse cx="${(dx - rx * .2).toFixed(1)}" cy="${(y - ry * .95).toFixed(1)}" rx="${(rx * .55).toFixed(1)}" ry="${(ry * .42).toFixed(1)}" fill="${cl}" opacity=".65"/>`;
+    o += `<path d="M${(dx - w * .85).toFixed(1)},${(y + ry * .45).toFixed(1)} Q${dx},${(y + ry * 1.15).toFixed(1)} ${(dx + w * .85).toFixed(1)},${(y + ry * .45).toFixed(1)}" stroke="${INK}" stroke-width=".9" stroke-opacity=".22" fill="none"/>`;
+    if (i % 2 === 0) o += `<path d="M${dx},${y - ry} l-3,-5 M${dx + 4},${y - ry + 1} l2,-5" stroke="${cd}" stroke-width="1" opacity=".5"/>`;
+  });
+  return o + '</g>';
+}
+function mapleTree(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-4,0 C-6,-30 -2,-54 4,-76 L9,-74 C4,-54 2,-30 5,0 Z" fill="${TRUNK}"/>`;
+  o += `<path d="M2,-56 C-14,-66 -26,-74 -34,-86 M5,-50 C18,-60 28,-68 34,-80" stroke="${TRUNK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  [[-32,-90,20],[0,-104,25],[30,-88,19],[-14,-78,15],[18,-74,14]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#B9573F"/>`);
+  [[-30,-94,15],[2,-108,19],[28,-92,14],[-12,-82,11],[16,-78,10]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#D0704E"/>`);
+  [[-26,-98,8],[4,-112,10],[24,-96,7]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#E39A63" opacity=".85"/>`);
+  return o + '</g>';
+}
+function plumTree(x, base, s, pale) {
+  const fl = pale ? '#D9B8AA' : '#C9635A', fl2 = pale ? '#EBD3C8' : '#E08C7E', br = '#5E5346';
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-3,0 C-8,-26 -2,-44 -12,-60" stroke="${br}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M-10,-56 L-40,-96 M-10,-56 L-4,-92 M-6,-48 L28,-92 M-6,-48 L40,-70 M-10,-40 L-44,-58 M-2,-66 L18,-104" stroke="${br}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M-26,-78 L-34,-106 M-18,-72 L-20,-100 M16,-76 L30,-100 M20,-66 L44,-86" stroke="${br}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  [[-40,-96],[-34,-106],[-26,-78],[-20,-100],[-18,-72],[-12,-62],[-4,-92],[0,-70],[16,-76],[18,-104],[28,-92],[30,-100],[40,-70],[44,-86],[20,-66],[-44,-58],[-30,-52],[-2,-48],[10,-54],[24,-58]]
+    .forEach(([cx, cy], i) => {
+      const r = i % 3 === 0 ? 4.2 : 3.2;
+      o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${i % 2 ? fl : fl2}"/><circle cx="${cx}" cy="${cy}" r="${(r * .35).toFixed(1)}" fill="#F7EBD8"/>`;
+    });
+  return o + '</g>';
+}
+function peachTree(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-3,0 C-6,-24 0,-44 4,-60 L8,-58 C5,-44 2,-24 4,0 Z" fill="${TRUNK}"/>`;
+  o += `<path d="M3,-46 C-12,-56 -22,-64 -28,-78 M5,-42 C18,-52 26,-60 30,-74 M4,-58 C2,-70 6,-80 10,-88" stroke="${TRUNK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  [[-28,-80,15],[0,-92,18],[28,-78,14],[-12,-68,12],[14,-66,11],[6,-88,12]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F2CFCB"/>`);
+  [[-26,-84,10],[2,-96,12],[26,-82,9],[-10,-72,8],[12,-70,7]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#E9A9AB" opacity=".9"/>`);
+  for (let i = 0; i < 10; i++) o += `<circle cx="${-36 + (i * 11) % 74}" cy="${-98 + (i * 13) % 36}" r="1.8" fill="#D98688"/>`;
+  return o + '</g>';
+}
+function bladeD(x, y, dx, dy, w) {
+  const L = Math.hypot(dx, dy) || 1, nx = -dy / L * w, ny = dx / L * w;
+  const mx = x + dx * .45, my = y + dy * .45;
+  return `M${x.toFixed(1)},${y.toFixed(1)} Q${(mx + nx).toFixed(1)},${(my + ny).toFixed(1)} ${(x + dx).toFixed(1)},${(y + dy).toFixed(1)} Q${(mx - nx).toFixed(1)},${(my - ny).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)} Z`;
+}
+function bambooGrove(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  [[-30, 1], [0, 1.12], [28, .95], [52, .8]].forEach(([dx, k], ci) => {
+    const h = 150 * k, top = dx + (ci % 2 ? 12 : -8);
+    o += `<path d="M${dx},0 C${dx - 3},${(-h * .45).toFixed(0)} ${dx + 4},${(-h * .8).toFixed(0)} ${top},${(-h).toFixed(0)}" stroke="#7E9A5E" stroke-width="${(4.6 * k).toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+    for (let i = 1; i < 7; i++) {
+      const t = i / 7, yy = -h * t, xx = dx + (top - dx) * t * t;
+      o += `<path d="M${(xx - 2.8).toFixed(1)},${yy.toFixed(0)} L${(xx + 2.8).toFixed(1)},${yy.toFixed(0)}" stroke="#5F7B47" stroke-width="1.4" opacity=".85"/>`;
+      if (i < 2) continue;
+      const dir = i % 2 ? 1 : -1;
+      for (let j = 0; j < 3; j++) {
+        const ang = (-16 - j * 22) * Math.PI / 180, len = 26 + j * 6;
+        o += `<path d="${bladeD(xx, yy, dir * Math.cos(ang) * len, Math.sin(ang) * len * .9 + 5, 2.6)}" fill="${j % 2 ? '#8CA969' : '#7C9A5C'}" opacity=".92"/>`;
+      }
+    }
+  });
+  return o + '</g>';
+}
+function broadTree(x, base, s, col) {
+  const c = col || TREEC, cd = shade(c, -18), cl = shade(c, 14);
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-5,0 C-4,-22 -7,-40 -3,-58 L4,-58 C2,-40 5,-22 6,0 Z" fill="${TRUNK}"/>`;
+  o += `<path d="M-1,-40 C-14,-48 -22,-56 -28,-66 M2,-44 C14,-52 22,-60 26,-70" stroke="${TRUNK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  [[-26,-70,22],[24,-72,21],[0,-86,26],[-12,-62,18],[14,-60,17]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cd}"/>`);
+  [[-24,-76,17],[20,-78,16],[-2,-92,21],[-10,-68,13],[12,-66,12]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`);
+  [[-20,-82,9],[16,-84,8],[0,-96,10]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cl}" opacity=".75"/>`);
+  return o + '</g>';
+}
+
+/* —— 建筑 —— */
+function house(x, base, s, smoke) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<rect x="-38" y="-36" width="76" height="36" fill="#F7F1E2"/><rect x="-38" y="-36" width="76" height="36" fill="none" ${ink(1, .3)}/>`;
+  o += `<rect x="-42" y="-3" width="84" height="5" fill="#C9BDA6"/>`;
+  o += `<path d="M-54,-34 C-44,-40 -30,-56 -18,-68 L18,-68 C30,-56 44,-40 54,-34 C46,-32 40,-32 34,-32 L-34,-32 C-40,-32 -46,-32 -54,-34 Z" fill="#4E4A46"/>`;
+  o += `<path d="M-54,-34 C-44,-38 -30,-54 -18,-68 M54,-34 C44,-38 30,-54 18,-68" fill="none" stroke="#2F2C29" stroke-width="1.5" opacity=".55"/>`;
+  o += `<path d="M-19,-68 L19,-68" stroke="#2F2C29" stroke-width="2.6" stroke-linecap="round"/>`;
+  for (let i = -3; i <= 3; i++) o += `<path d="M${i * 9},-66 L${i * 13},-34" stroke="#FFFFFF" stroke-width=".9" opacity=".16"/>`;
+  o += `<rect x="-9" y="-24" width="18" height="24" fill="#8A6B4E"/><path d="M-9,-24 h18 M0,-24 v24" stroke="#5E4632" stroke-width="1"/>`;
+  o += `<rect x="18" y="-26" width="13" height="11" fill="#E8D9A8" ${ink(.8, .3)}/><path d="M24.5,-26 v11 M18,-20.5 h13" stroke="#8A6B4E" stroke-width=".8"/>`;
+  if (smoke) o += `<path d="M-24,-70 C-30,-82 -18,-90 -24,-102 C-28,-110 -20,-116 -24,-124" stroke="#D6D2C4" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/>`;
+  return o + '</g>';
+}
+function pavilion(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<rect x="-30" y="-4" width="60" height="6" fill="#C9BDA6"/>`;
+  [-22, -8, 8, 22].forEach(px => o += `<rect x="${px - 1.6}" y="-40" width="3.2" height="37" fill="#8A5E48"/>`);
+  o += `<rect x="-26" y="-30" width="52" height="3" fill="#A77B5E"/>`;
+  o += `<path d="M-48,-38 C-34,-42 -20,-54 -10,-66 L10,-66 C20,-54 34,-42 48,-38 C40,-35 32,-34 24,-34 L-24,-34 C-32,-34 -40,-35 -48,-38 Z" fill="#5B5148"/>`;
+  o += `<path d="M-48,-38 C-34,-42 -20,-54 -10,-66 M48,-38 C34,-42 20,-54 10,-66" fill="none" stroke="#2F2C29" stroke-width="1.4" opacity=".55"/>`;
+  o += `<circle cx="0" cy="-70" r="3.6" fill="#C29A52"/><path d="M0,-74 v-5" stroke="#8A6B4E" stroke-width="1.6"/>`;
+  return o + '</g>';
+}
+function pagoda(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  for (let i = 0; i < 5; i++) {
+    const w = 46 - i * 6.4, y = -i * 25;
+    o += `<rect x="${(-w / 2).toFixed(1)}" y="${y - 20}" width="${w.toFixed(1)}" height="20" fill="#F2E9D6" ${ink(.9, .28)}/>`;
+    o += `<rect x="${(-w / 2 + 3).toFixed(1)}" y="${y - 14}" width="4" height="9" fill="#8A5E48" opacity=".8"/><rect x="${(w / 2 - 7).toFixed(1)}" y="${y - 14}" width="4" height="9" fill="#8A5E48" opacity=".8"/>`;
+    const ew = w / 2 + 13;
+    o += `<path d="M${-ew},${y - 20} C${-ew + 8},${y - 24} ${-w / 2},${y - 32} ${-w / 2 + 6},${y - 38} L${w / 2 - 6},${y - 38} C${w / 2},${y - 32} ${ew - 8},${y - 24} ${ew},${y - 20} C${ew - 10},${y - 18} ${-ew + 10},${y - 18} ${-ew},${y - 20} Z" fill="#5B5148"/>`;
+  }
+  o += `<path d="M0,-128 v-14" stroke="#8A6B4E" stroke-width="2.4"/><circle cx="0" cy="-144" r="3.4" fill="#C29A52"/>`;
+  return o + '</g>';
+}
+function temple(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<rect x="-46" y="-5" width="92" height="6" fill="#C9BDA6"/>`;
+  o += `<rect x="-40" y="-32" width="80" height="28" fill="#F2E9D6" ${ink(.9, .28)}/>`;
+  [-30, -12, 12, 30].forEach(px => o += `<rect x="${px - 1.8}" y="-32" width="3.6" height="28" fill="#9A5A46"/>`);
+  o += `<rect x="-7" y="-24" width="14" height="24" fill="#7A4E3C"/>`;
+  o += `<path d="M-58,-32 C-42,-36 -26,-46 -16,-56 L16,-56 C26,-46 42,-36 58,-32 C48,-29 40,-28 32,-28 L-32,-28 C-40,-28 -48,-29 -58,-32 Z" fill="#5B5148"/>`;
+  o += `<path d="M-30,-56 L30,-56 L26,-62 L-26,-62 Z" fill="#6E635A"/>`;
+  o += `<path d="M0,-62 v-10" stroke="#8A6B4E" stroke-width="2"/><circle cx="0" cy="-74" r="3" fill="#C29A52"/>`;
+  return o + '</g>';
+}
+function cityWall(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-96,0 L-96,-34 L96,-34 L96,0 Z" fill="#CDBB9E"/><path d="M-96,-34 L96,-34" stroke="#B3A184" stroke-width="2"/>`;
+  for (let i = -96; i < 96; i += 20) o += `<rect x="${i}" y="-42" width="12" height="9" fill="#BDAE90"/>`;
+  for (let j = 1; j < 3; j++) o += `<path d="M-96,${-34 + j * 11} h192" stroke="#B3A184" stroke-width=".8" opacity=".6"/>`;
+  o += `<path d="M-20,0 L-20,-18 Q0,-34 20,-18 L20,0 Z" fill="#5E4E3E"/>`;
+  o += `<rect x="-34" y="-58" width="68" height="16" fill="#F2E9D6" ${ink(.9, .28)}/>`;
+  o += `<path d="M-46,-58 C-34,-62 -22,-70 -14,-78 L14,-78 C22,-70 34,-62 46,-58 C38,-55 30,-54 22,-54 L-22,-54 C-30,-54 -38,-55 -46,-58 Z" fill="#5B5148"/>`;
+  return o + '</g>';
+}
+function gatehouse(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-30,0 L-30,-36 M30,0 L30,-36" stroke="#8A6B4E" stroke-width="4" stroke-linecap="round"/>`;
+  o += `<path d="M-30,-34 L30,-34" stroke="#6E5440" stroke-width="3.4" stroke-linecap="round"/>`;
+  [-20, -10, 0, 10, 20].forEach(px => o += `<path d="M${px},0 L${px},-32" stroke="#A98A68" stroke-width="2.6" stroke-linecap="round"/>`);
+  o += `<path d="M-30,-16 L30,-16" stroke="#8A6B4E" stroke-width="2.4"/>`;
+  return o + '</g>';
+}
+
+/* —— 舟与人 —— */
+function boat(x, base, s, sail) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<ellipse cx="0" cy="7" rx="46" ry="5" fill="none" stroke="${HAZE}" stroke-width="1.2" opacity=".55"/>`;
+  o += `<path d="M-44,-2 C-30,10 30,10 44,-2 L36,6 C20,12 -20,12 -36,6 Z" fill="#6E5B45"/>`;
+  o += `<path d="M-44,-2 C-30,6 30,6 44,-2" fill="none" stroke="#4A3C2E" stroke-width="1.4"/>`;
+  if (sail) {
+    o += `<path d="M-2,-4 L-2,-58" stroke="#6E5B45" stroke-width="2.2"/>`;
+    o += `<path d="M0,-54 C16,-50 26,-40 28,-12 L0,-10 Z" fill="#F6EEDF"/>`;
+    for (let i = 1; i <= 3; i++) {
+      const yy = -54 + i * 11;
+      o += `<path d="M0,${yy} Q18,${yy + 2} ${24 + i * 1.2},${yy + 10}" stroke="#C9BBA2" stroke-width=".9" fill="none"/>`;
+    }
+    o += `<path d="M0,-54 C16,-50 26,-40 28,-12 L0,-10 Z" fill="none" ${ink(.9, .3)}/>`;
+  } else {
+    o += `<path d="M-22,-2 C-18,-22 6,-24 12,-2 Z" fill="#B9A98C"/>`;
+    o += `<path d="M-18,-6 C-14,-18 2,-19 8,-6" fill="none" stroke="#8A7A60" stroke-width="1.2"/>`;
+  }
+  return o + '</g>';
+}
+function fisherman(x, base, s, rod) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-13,0 C-12,-14 -8,-22 0,-24 C8,-22 12,-14 13,0 Z" fill="#7E8A6A"/>`;
+  o += `<path d="M-13,0 C-12,-14 -8,-22 0,-24 C8,-22 12,-14 13,0 Z" fill="none" ${ink(.9, .3)}/>`;
+  o += `<path d="M-9,-8 L9,-8 M-11,-3 L11,-3" stroke="#5F6B50" stroke-width="1" opacity=".7"/>`;
+  o += `<circle cx="0" cy="-28" r="5.6" fill="#F0DCC4"/>`;
+  o += `<path d="M-15,-30 L0,-42 L15,-30 Z" fill="#C8AE7A" ${ink(.9, .35)}/>`;
+  if (rod) o += `<path d="M10,-18 L58,-52" stroke="#6B5A42" stroke-width="1.5" stroke-linecap="round"/><path d="M58,-52 L60,-14" stroke="#B9B2A0" stroke-width=".9"/>`;
+  return o + '</g>';
+}
+function child(x, base, s, robe, hat) {
+  const c = robe || '#C0603F', cd = shade(c, -20);
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-9,-24 C-11,-12 -10,-4 -11,0 L11,0 C10,-4 11,-12 9,-24 Z" fill="${c}"/>`;
+  o += `<path d="M-9,-24 C-11,-12 -10,-4 -11,0 L11,0 C10,-4 11,-12 9,-24 Z" fill="none" ${ink(.9, .3)}/>`;
+  o += `<path d="M-9,-14 L9,-14" stroke="${cd}" stroke-width="2"/>`;
+  o += `<path d="M-8,-22 C-14,-18 -16,-12 -14,-8 M8,-22 C14,-18 16,-12 14,-8" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  o += `<circle cx="0" cy="-32" r="8.6" fill="#F3DFC8"/>`;
+  if (hat) {
+    o += `<path d="M-15,-36 L0,-48 L15,-36 Z" fill="#C8AE7A" ${ink(.9, .35)}/>`;
+  } else {
+    o += `<path d="M-8.6,-34 C-8,-42 8,-42 8.6,-34 C6,-38 -6,-38 -8.6,-34 Z" fill="#3A3226"/>`;
+    o += `<circle cx="-8" cy="-40" r="3.4" fill="#3A3226"/><circle cx="8" cy="-40" r="3.4" fill="#3A3226"/>`;
+  }
+  o += `<circle cx="-3" cy="-31" r="1.1" fill="#3A3226"/><circle cx="3" cy="-31" r="1.1" fill="#3A3226"/>`;
+  o += `<circle cx="-5" cy="-27.5" r="2" fill="#E8A99A" opacity=".7"/><circle cx="5" cy="-27.5" r="2" fill="#E8A99A" opacity=".7"/>`;
+  return o + '</g>';
+}
+
+/* —— 动物 —— */
+function cow(x, base, s) {
+  const c = '#B8956A', cd = '#8E6F4C', cl = '#D6BC92';
+  const body = 'M-36,-22 C-36,-34 -24,-40 -10,-40 C0,-45 14,-46 22,-40 C32,-38 36,-30 34,-22 C34,-14 28,-9 18,-9 L-22,-9 C-32,-9 -36,-14 -36,-22 Z';
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-28,-10 L-28,0 M-16,-10 L-16,0 M10,-10 L10,0 M22,-10 L22,0" stroke="${cd}" stroke-width="5.5" stroke-linecap="round"/>`;
+  o += `<path d="${body}" fill="${c}"/><path d="${body}" fill="none" ${ink(1, .3)}/>`;
+  o += `<path d="M30,-36 C38,-41 49,-39 53,-31 C55,-24 51,-18 45,-18 C38,-18 32,-22 30,-30 Z" fill="${c}" ${ink(.9, .28)}/>`;
+  o += `<path d="M40,-18 C44,-14 51,-14 53,-19" fill="${cl}"/>`;
+  o += `<path d="M34,-39 C28,-47 20,-49 14,-47 M48,-37 C56,-43 62,-43 66,-39" stroke="${cd}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  o += `<circle cx="45" cy="-28" r="1.9" fill="#3A3226"/>`;
+  o += `<path d="M-36,-26 C-48,-24 -52,-14 -50,-5" stroke="${cd}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-50" cy="-4" r="2.6" fill="${cd}"/>`;
+  return o + '</g>';
+}
+function horse(x, base, s, dark) {
+  const c = dark ? '#3E3830' : '#8A6B4A', cd = dark ? '#2C2822' : '#6E5438';
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-24,-24 L-26,0 M-12,-24 L-10,0 M12,-24 L14,0 M24,-24 L26,0" stroke="${cd}" stroke-width="4.2" stroke-linecap="round"/>`;
+  o += `<path d="M-28,-30 C-28,-42 -12,-44 0,-42 C12,-44 26,-42 28,-32 C28,-22 20,-18 8,-18 L-16,-18 C-24,-18 -28,-22 -28,-30 Z" fill="${c}"/>`;
+  o += `<path d="M20,-38 C26,-46 30,-54 34,-62 L44,-58 C40,-50 36,-42 28,-32 Z" fill="${c}"/>`;
+  o += `<path d="M34,-62 C40,-70 46,-70 50,-64 C52,-60 48,-54 44,-56 Z" fill="${c}"/>`;
+  o += `<path d="M46,-66 L50,-74 L52,-64" fill="${c}"/>`;
+  o += `<path d="M-28,-34 C-40,-32 -46,-22 -44,-8" stroke="${cd}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M26,-44 C30,-52 34,-58 38,-62" stroke="${cd}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  return o + '</g>';
+}
+function goose(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<ellipse cx="0" cy="4" rx="26" ry="5" fill="none" stroke="${HAZE}" stroke-width="1.1" opacity=".6"/>`;
+  o += `<path d="M-20,0 C-20,-12 -6,-14 4,-12 C12,-12 18,-8 18,-2 C18,6 8,10 -4,10 C-14,10 -20,6 -20,0 Z" fill="#FDFDF7" ${ink(1, .28)}/>`;
+  o += `<path d="M12,-6 C20,-12 20,-26 13,-30" stroke="#FDFDF7" stroke-width="6.4" fill="none" stroke-linecap="round"/>`;
+  o += `<circle cx="13" cy="-32" r="5" fill="#FDFDF7" ${ink(.9, .28)}/>`;
+  o += `<path d="M17,-34 L24,-32 L17,-30 Z" fill="#E0864E"/><circle cx="14.4" cy="-33" r="1" fill="#3A3226"/>`;
+  o += `<path d="M-6,9 L-10,17 M2,9 L4,18" stroke="#E0864E" stroke-width="2.2" stroke-linecap="round"/>`;
+  o += `<path d="M-14,-4 C-8,-8 0,-8 6,-4" stroke="#DCDCCB" stroke-width="1.2" fill="none"/>`;
+  return o + '</g>';
+}
+function duck(x, base, s) {
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<ellipse cx="0" cy="4" rx="20" ry="4" fill="none" stroke="${HAZE}" stroke-width="1" opacity=".55"/>`;
+  o += `<path d="M-15,0 C-15,-8 -6,-10 2,-9 C10,-9 14,-6 14,-1 C14,5 6,8 -3,8 C-11,8 -15,5 -15,0 Z" fill="#B79A72" ${ink(.9, .3)}/>`;
+  o += `<path d="M-10,-3 C-4,-6 4,-6 9,-3" stroke="#8E7448" stroke-width="1.2" fill="none"/>`;
+  o += `<circle cx="11" cy="-11" r="5.6" fill="#6F8A63" ${ink(.9, .3)}/>`;
+  o += `<path d="M16,-11 L22,-9.6 L16,-8.4 Z" fill="#E0864E"/><circle cx="12.4" cy="-12" r=".9" fill="#3A3226"/>`;
+  return o + '</g>';
+}
+function sheep(x, y, s) {
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  [[-12,-5,8],[0,-9,10],[11,-5,9],[-5,-2,8],[6,-1,8]].forEach(([cx, cy, r]) => o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F7F4EA"/>`);
+  o += `<path d="M-12,-5 C-12,-13 11,-13 11,-5" fill="none" ${ink(.8, .25)}/>`;
+  o += `<circle cx="19" cy="-6" r="5" fill="#8E8264"/>`;
+  o += `<path d="M-8,3 L-8,10 M-1,4 L-1,10 M6,4 L6,10" stroke="#8E8264" stroke-width="2.4" stroke-linecap="round"/>`;
+  return o + '</g>';
+}
+function yurt(x, y, s) {
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  o += `<path d="M-34,0 L-34,-16 Q0,-34 34,-16 L34,0 Z" fill="#F4EEDF" ${ink(1, .3)}/>`;
+  o += `<path d="M-34,-16 Q0,-24 34,-16" fill="none" stroke="#B98C4E" stroke-width="2.4"/>`;
+  o += `<path d="M-34,-9 Q0,-15 34,-9" fill="none" stroke="#B98C4E" stroke-width="1.2" opacity=".7"/>`;
+  o += `<path d="M-9,0 L-9,-13 Q0,-19 9,-13 L9,0 Z" fill="#A9744E"/>`;
+  o += `<path d="M0,-30 L0,-40" stroke="#8A6B4E" stroke-width="2"/><path d="M-4,-40 L4,-40" stroke="#B98C4E" stroke-width="2"/>`;
+  return o + '</g>';
+}
+function bird(x, y, s, c) {
+  const col = c || INK;
+  return `<g transform="translate(${x},${y}) scale(${s})" opacity=".78">
+    <path d="M-13,1 C-8,-5 -3,-5 0,0 C3,-5 8,-5 13,1" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="1" rx="2.6" ry="1.6" fill="${col}"/></g>`;
+}
+function crow(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <ellipse cx="0" cy="0" rx="7" ry="4.4" fill="#3A3630"/><circle cx="6" cy="-3.4" r="3" fill="#3A3630"/>
+    <path d="M9,-3.4 L14,-2.4 L9,-1.8 Z" fill="#C08A3E"/><path d="M-6,-1 L-14,-5" stroke="#3A3630" stroke-width="2"/></g>`;
+}
+function fish(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})" opacity=".85">
+    <path d="M-11,0 C-6,-6 4,-6 10,0 C4,6 -6,6 -11,0 Z" fill="#7F9A8E"/>
+    <path d="M-11,0 L-19,-5 L-17,0 L-19,5 Z" fill="#7F9A8E"/><circle cx="6" cy="-1" r="1" fill="#2F3A36"/></g>`;
+}
+
+/* —— 花草 —— */
+function lotusLeaf(x, y, s) {
+  const d = 'M-24,0 C-24,-8 -12,-12 0,-12 C12,-12 24,-8 24,0 C24,7 12,10 0,10 C-12,10 -24,7 -24,0 Z';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="${d}" fill="#6F9460"/><path d="${d}" fill="none" ${ink(.9, .25)}/>
+    <path d="M0,0 L-16,-6 M0,0 L0,-11 M0,0 L16,-6 M0,0 L-12,6 M0,0 L12,6" stroke="#9CBB84" stroke-width="1" opacity=".7"/></g>`;
+}
+function lotusFlower(x, y, s) {
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  o += `<path d="M0,8 L0,-2" stroke="#7E9A5E" stroke-width="1.6"/>`;
+  [[-52, '#E9A9AB'], [-26, '#EFB9BB'], [0, '#F6D0CE'], [26, '#EFB9BB'], [52, '#E9A9AB']].forEach(([a, c]) => {
+    o += `<path d="M0,0 C-5,-8 -5,-18 0,-24 C5,-18 5,-8 0,0 Z" fill="${c}" transform="rotate(${a})" ${ink(.7, .25)}/>`;
+  });
+  o += `<path d="M0,0 C-4,-6 -4,-14 0,-19 C4,-14 4,-6 0,0 Z" fill="#FBE9E4"/><circle cx="0" cy="-1" r="2.2" fill="#E3C06A"/>`;
+  return o + '</g>';
+}
+function flowerDot(x, y, s, c) {
+  const col = c || '#E4A0A2';
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  o += `<path d="M0,0 C1,-8 -1,-14 0,-20" stroke="#7E9A5E" stroke-width="1.6" fill="none"/>`;
+  o += `<path d="M0,-6 C-6,-8 -8,-12 -6,-14 C-3,-12 -1,-9 0,-6 Z" fill="#8CA969"/>`;
+  o += `<path d="M0,-9 C6,-11 8,-15 6,-17 C3,-15 1,-12 0,-9 Z" fill="#8CA969"/>`;
+  for (let i = 0; i < 5; i++) o += `<ellipse cx="0" cy="-25" rx="3.4" ry="4.6" fill="${col}" transform="rotate(${i * 72} 0 -20)"/>`;
+  o += `<circle cx="0" cy="-20" r="2.4" fill="#E9C766"/>`;
+  return o + '</g>';
+}
+function butterfly(x, y, s, c) {
+  const col = c || '#E8C46A', cd = shade(col, -16);
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M0,0 C-6,-10 -14,-10 -13,-3 C-12,2 -6,3 0,0 Z" fill="${col}"/>
+    <path d="M0,0 C6,-10 14,-10 13,-3 C12,2 6,3 0,0 Z" fill="${col}"/>
+    <path d="M0,0 C-5,2 -9,8 -6,11 C-3,12 -1,6 0,0 Z" fill="${cd}"/>
+    <path d="M0,0 C5,2 9,8 6,11 C3,12 1,6 0,0 Z" fill="${cd}"/>
+    <path d="M0,-5 L0,6" stroke="#5E5340" stroke-width="1.6" stroke-linecap="round"/></g>`;
+}
+function bee(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <ellipse cx="-1" cy="-5" rx="4.4" ry="2.6" fill="#FFFFFF" opacity=".75"/><ellipse cx="3" cy="-5" rx="4" ry="2.4" fill="#FFFFFF" opacity=".6"/>
+    <ellipse cx="0" cy="0" rx="5.6" ry="3.8" fill="#E0B040"/>
+    <path d="M-2,-3.4 L-2,3.4 M1.6,-3.6 L1.6,3.6" stroke="#4A3C2A" stroke-width="1.4"/></g>`;
+}
+function grassTuft(x, y, s, c) {
+  return `<g transform="translate(${x},${y}) scale(${s})" opacity=".85">
+    <path d="M0,0 C-2,-8 -6,-12 -10,-16 M0,0 C0,-9 1,-14 2,-20 M0,0 C3,-8 7,-12 11,-15 M0,0 C-4,-6 -8,-8 -12,-9"
+      stroke="${c || '#8FA46F'}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
+}
+function reedClump(x, y, s) {
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  [[-14,-52],[-4,-64],[8,-58],[18,-46]].forEach(([dx, h]) => {
+    o += `<path d="M${dx},0 C${dx - 2},${h * .5} ${dx + 2},${h * .8} ${dx},${h}" stroke="#A8A878" stroke-width="1.6" fill="none"/>`;
+    o += `<ellipse cx="${dx}" cy="${h - 4}" rx="2.6" ry="7" fill="#C4BB8E" opacity=".9"/>`;
+  });
+  o += `<path d="M-14,-20 C-22,-28 -28,-30 -34,-28 M18,-18 C24,-26 30,-28 36,-26" stroke="#A8A878" stroke-width="1.4" fill="none"/>`;
+  return o + '</g>';
+}
+function rock(x, y, s, c) {
+  const col = c || '#A9A290';
+  const d = 'M-26,0 C-26,-12 -20,-22 -10,-26 C-4,-34 10,-34 14,-24 C22,-22 28,-12 28,0 Z';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="${d}" fill="${col}"/><path d="${d}" fill="none" ${ink(1, .3)}/>
+    <path d="M-10,-26 C-4,-34 10,-34 14,-24 C6,-22 -4,-20 -10,-26 Z" fill="${shade(col, 14)}"/>
+    <path d="M-16,-6 C-8,-10 6,-10 14,-6" stroke="${shade(col, -18)}" stroke-width="1.2" fill="none" opacity=".6"/></g>`;
+}
+function stonePath(x, base, s) {
+  // 从近处蜿蜒伸向远方的石径：近宽远窄
+  let o = `<g transform="translate(${x},${base}) scale(${s})">`;
+  o += `<path d="M-24,52 C-6,26 -30,2 -8,-14 C4,-22 16,-26 24,-32 L32,-32 C26,-26 16,-20 8,-12 C-12,4 16,26 8,52 Z" fill="#DDD3BC" opacity=".85"/>`;
+  [[-6,40,7,3],[-10,22,6.5,2.8],[-10,4,6,2.6],[-2,-8,5.4,2.3],[10,-18,4.6,2],[22,-26,3.8,1.7]]
+    .forEach(([px, py, rx, ry]) => o += `<ellipse cx="${px}" cy="${py}" rx="${rx}" ry="${ry}" fill="#B9AD94" opacity=".85"/>`);
+  return o + '</g>';
+}
+function lantern(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <circle cx="0" cy="0" r="17" fill="#F7D98A" opacity=".28"/>
+    <path d="M0,-22 L0,-13" stroke="#6B5A42" stroke-width="1.4"/>
+    <path d="M-6,-13 L6,-13 L5,-11 L-5,-11 Z" fill="#C29A52"/>
+    <ellipse cx="0" cy="0" rx="9.5" ry="11" fill="#D4573F"/>
+    <path d="M-9,-3 Q0,-6 9,-3 M-9,3 Q0,6 9,3" stroke="#A83E2E" stroke-width="1" fill="none"/>
+    <path d="M-5,-11 Q-7,0 -5,11 M5,-11 Q7,0 5,11" stroke="#A83E2E" stroke-width=".8" fill="none" opacity=".7"/>
+    <path d="M-5,11 L5,11 L4,13 L-4,13 Z" fill="#C29A52"/>
+    <path d="M-3,13 L-3,20 M0,13 L0,22 M3,13 L3,20" stroke="#D8A93E" stroke-width="1.3"/></g>`;
+}
+function kite(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M0,-16 C10,-8 12,2 8,10 C5,6 3,4 0,4 C-3,4 -5,6 -8,10 C-12,2 -10,-8 0,-16 Z" fill="#D9705A" ${ink(.9, .3)}/>
+    <path d="M0,-16 L0,4 M-10,-2 L10,-2" stroke="#F6E7CE" stroke-width=".9" opacity=".8"/>
+    <circle cx="-4" cy="-5" r="1.6" fill="#F6E7CE"/><circle cx="4" cy="-5" r="1.6" fill="#F6E7CE"/>
+    <path d="M-8,10 C-12,20 -6,26 -10,36 M8,10 C12,20 6,26 10,36" stroke="#8A6B4E" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M0,4 C20,30 44,48 70,60" stroke="#B9B2A0" stroke-width=".9" fill="none" opacity=".7"/></g>`;
+}
+function fireBurst(x, y, s) {
+  let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+  for (let i = 0; i < 12; i++) {
+    const a = i * 30 * Math.PI / 180, r1 = 9, r2 = 20 + (i % 3) * 6;
+    o += `<path d="M${(Math.cos(a) * r1).toFixed(1)},${(Math.sin(a) * r1).toFixed(1)} L${(Math.cos(a) * r2).toFixed(1)},${(Math.sin(a) * r2).toFixed(1)}" stroke="${i % 2 ? '#E0A24E' : '#D9705A'}" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>`;
+    o += `<circle cx="${(Math.cos(a) * (r2 + 3)).toFixed(1)}" cy="${(Math.sin(a) * (r2 + 3)).toFixed(1)}" r="1.4" fill="#F2D08A"/>`;
+  }
+  return o + `<circle cx="0" cy="0" r="3" fill="#F7E2A8"/></g>`;
+}
+function flame(x, y, s) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-14,0 L14,-4 M-14,-4 L14,0" stroke="#6E5B45" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M0,0 C-13,-12 -6,-24 0,-34 C7,-24 14,-12 0,0 Z" fill="#D9703F"/>
+    <path d="M0,-2 C-8,-11 -3,-18 0,-25 C4,-17 9,-11 0,-2 Z" fill="#EBAE5A"/>
+    <path d="M0,-4 C-4,-9 -2,-13 0,-17 C2,-13 4,-9 0,-4 Z" fill="#F7DC9A"/></g>`;
+}
+
+/* —— 天气特效 —— */
+function rainFX(wy) {
+  let o = '';
+  for (let i = 0; i < 40; i++) {
+    const x = (i * 47) % 500, y = (i * 63) % (wy + 30);
+    o += `<path d="M${x},${y} l-5,15" stroke="#FFFFFF" stroke-width="1.1" opacity=".5" stroke-linecap="round"/>`;
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = 30 + (i * 61) % 440, y = wy + 20 + (i * 37) % 110;
+    o += `<ellipse cx="${x}" cy="${y}" rx="9" ry="2.6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".45"/>`;
+  }
+  return o;
+}
+function snowFX() {
+  let o = '';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 61) % 500, y = (i * 89) % 400, r = 1.2 + (i % 3) * .7;
+    o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFFFF" opacity="${(.5 + (i % 3) * .16).toFixed(2)}"/>`;
+  }
+  return o;
+}
+function petalFX() {
+  let o = '';
+  for (let i = 0; i < 18; i++) {
+    const x = (i * 71) % 500, y = (i * 97) % 340;
+    o += `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="1.9" fill="#EFC0BE" opacity=".85" transform="rotate(${(i * 37) % 360} ${x} ${y})"/>`;
+  }
+  return o;
+}
+function leafFX() {
+  let o = '';
+  const cols = ['#B9A26A', '#C9B87A', '#A8B87A'];
+  for (let i = 0; i < 14; i++) {
+    const x = (i * 83) % 470 + 12, y = (i * 59) % 300 + 20;
+    o += `<path d="M0,0 C4,-4 9,-4 12,0 C9,4 4,4 0,0 Z" fill="${cols[i % 3]}" transform="translate(${x},${y}) rotate(${(i * 47) % 360})" opacity=".85"/>`;
+  }
+  return o;
+}
+function windFX() {
+  let o = '';
+  [[40,150,110],[300,120,120],[150,230,90],[360,260,100],[70,290,80]].forEach(([x, y, w]) => {
+    o += `<path d="M${x},${y} q${w / 2},-9 ${w},0" fill="none" stroke="${HAZE}" stroke-width="1.5" opacity=".55" stroke-linecap="round"/>`;
+  });
+  return o;
+}
+function mistFX() {
+  let o = '';
+  [[0,178,500,14],[60,208,420,12],[150,236,380,9]].forEach(([x, y, w, h]) => {
+    o += `<ellipse cx="${x + w / 2}" cy="${y}" rx="${w / 2}" ry="${h}" fill="url(#${UID}hz)" opacity=".6"/>`;
+  });
+  return o;
+}
+
+/* —— 组卷 —— */
+function buildSVG(sc) {
+  sc = sc || {};
+  const T = TONES[sc.tone] || TONES.day;
+  INK = T.ink; HAZE = T.haze;
+  UID = 's' + (++svgSeq);
+  const el = sc.el || [], fx = sc.fx || [];
+  const has = k => el.indexOf(k) >= 0;
+  const fxx = k => fx.indexOf(k) >= 0;
+  const mt = sc.mt || 0;
+  const wy = 250, W = 500, H = 400;
+  const isWater = !!sc.w;
+  const LAND = ['tree', 'willow', 'maple', 'plum', 'peach', 'bamboo', 'pine', 'house', 'gate', 'pavilion', 'path', 'rock', 'child', 'cow', 'horse', 'cattle', 'figure', 'farmer', 'field', 'flower', 'fire'];
+  const hasLand = LAND.some(has);
+  const off = isWater ? (hasLand ? 0 : 46) : 0;
+  const landY = x => isWater ? bankTop(x) + off + 2 : groundTop(x) + 2;
+  const farY = isWater ? 257 : 274;
+  const wY = (x, k) => isWater ? Math.min(bankTop(x) + off - 12, wy + k) : 300;
+  const g = [];
+
+  g.push(`<defs>
+    <linearGradient id="${UID}sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${T.sky[0]}"/><stop offset=".55" stop-color="${T.sky[1]}"/><stop offset="1" stop-color="${T.sky[2]}"/>
+    </linearGradient>
+    <radialGradient id="${UID}gl" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${T.glow}" stop-opacity=".9"/><stop offset="1" stop-color="${T.glow}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="${UID}hz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${HAZE}" stop-opacity=".85"/><stop offset="1" stop-color="${HAZE}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="${UID}wt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${T.wat[0]}"/><stop offset="1" stop-color="${T.wat[1]}"/>
+    </linearGradient>
+    <linearGradient id="${UID}gb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${T.gnd[0]}"/><stop offset="1" stop-color="${T.gnd[1]}"/>
+    </linearGradient>
+    <radialGradient id="${UID}vg" cx="50%" cy="46%" r="72%">
+      <stop offset=".62" stop-color="${INK}" stop-opacity="0"/><stop offset="1" stop-color="${INK}" stop-opacity=".15"/>
+    </radialGradient>
+    <pattern id="${UID}pp" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0,1 H6" stroke="${INK}" stroke-width="1" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#${UID}sky)"/>`);
+
+  g.push(`<ellipse cx="250" cy="${wy - 26}" rx="420" ry="130" fill="url(#${UID}gl)" opacity=".5"/>`);
+  if (sc.tone !== 'night') g.push(cloud(96, 66, .78, .55), cloud(390, 50, .6, .45));
+  if (has('cloud')) g.push(cloud(210, 96, .7, .5), cloud(330, 122, .55, .4), cloud(120, 134, .5, .35));
+  if (sc.moon) g.push(moonDisc(378, 74, 26, sc.moon === 'crescent'));
+  if (sc.sun) g.push(sunDisc(106, 76, 22, T));
+  if (sc.tone === 'night') g.push(starDots());
+
+  if (mt >= 1) g.push(mountainLayer(0, 162, 60, T.mtn[0], .8, 11));
+  if (mt >= 1) g.push(mistBand(250, 196, 300, 20, .5));
+  if (mt >= 2) g.push(mountainLayer(1, 198, 52, T.mtn[1], .88, 23));
+  if (mt >= 2) g.push(mistBand(180, 228, 320, 18, .45));
+  if (mt >= 3) g.push(mountainLayer(2, 232, 42, T.mtn[2], .95, 37));
+  if (mt >= 3) g.push(mistBand(300, 252, 300, 14, .35));
+  if (fxx('mist')) g.push(mistFX());
+
+  if (sc.w === 'waterfall') {
+    g.push(mountainLayer(3, 152, 76, T.mtn[2], .96, 51));
+    g.push(`<path d="M232,98 C240,96 252,96 260,98 C264,150 268,210 272,256 L222,256 C226,210 230,150 232,98 Z" fill="#F4F9F5" opacity=".92"/>`);
+    g.push(`<path d="M240,102 C244,102 248,102 250,102 C252,150 254,210 256,254 L240,254 C240,210 240,150 240,102 Z" fill="#FFFFFF" opacity=".8"/>`);
+    for (let i = 0; i < 5; i++) g.push(`<path d="M${236 + i * 6},${112 + i * 26} v${40 + i * 8}" stroke="#C9DAD4" stroke-width="1" opacity=".5"/>`);
+    g.push(mistBand(248, 258, 90, 22, .8));
+  }
+
+  if (isWater) {
+    g.push(water(wy, T));
+    g.push(`<path d="M0,${wy - 5} C90,${wy - 10} 180,${wy - 3} 280,${wy - 7} C380,${wy - 11} 450,${wy - 4} 500,${wy - 6} L500,${wy + 1} L0,${wy + 1} Z" fill="${T.gnd[0]}" opacity=".85"/>`);
+    if (sc.moon) g.push(reflectCol(378, '#F7FBEE', wy));
+    if (sc.sun) g.push(reflectCol(106, T.glow, wy));
+    g.push(nearBank(T, off));
+  } else {
+    g.push(slope(268, T.gnd[0], .85));
+    g.push(mistBand(250, 272, 320, 14, .3));
+    g.push(nearGround(T));
+  }
+
+  const tuftC = sc.tone === 'autumn' ? '#B4A877' : sc.tone === 'snow' ? '#B9C4BE' : sc.tone === 'night' ? '#4A5E52' : '#8FA46F';
+  for (let i = 0; i < 12; i++) {
+    const x = 12 + i * 42 + (rnd(7, i) - .5) * 24;
+    g.push(grassTuft(x, landY(x) + 4 + rnd(11, i) * 14, .62 + rnd(13, i) * .5, tuftC));
+  }
+
+  if (has('field')) {
+    if (isWater) g.push(fieldRows(6, 170, landY(80) + 12, landY(80) + 70, T));
+    else g.push(fieldRows(20, 480, 310, 372, T));
+  }
+
+  /* —— 远景建筑 —— */
+  if (has('temple')) g.push(temple(408, farY, .8));
+  if (has('pagoda')) g.push(pagoda(410, farY, .78));
+  if (has('wall')) g.push(cityWall(120, farY + 3, .86));
+  if (has('yurt')) g.push(yurt(420, farY + 10, .9));
+
+  /* —— 近景建筑 —— */
+  if (has('pavilion')) g.push(pavilion(206, landY(206), .95));
+  if (has('house')) g.push(house(258, landY(258), .92, true));
+  if (has('gate')) g.push(gatehouse(206, landY(206), .8));
+
+  /* —— 树 —— */
+  if (has('pine')) { g.push(pineTree(84, landY(84), 1)); if (mt >= 3) g.push(pineTree(452, landY(452), .7)); }
+  if (has('bamboo')) g.push(bambooGrove(84, landY(84), .95));
+  if (has('willow')) g.push(willowTree(150, landY(150), .95));
+  if (has('maple')) g.push(mapleTree(98, landY(98), 1));
+  if (has('plum')) g.push(plumTree(92, landY(92), 1, sc.tone === 'mist'));
+  if (has('peach')) g.push(peachTree(96, landY(96), 1));
+  if (has('tree')) g.push(broadTree(96, landY(96), 1));
+
+  /* —— 人物与陆地物件 —— */
+  const kidOnBoat = has('boat') && has('child') && has('lotus');
+  if (has('child') && !kidOnBoat) g.push(child(has('house') ? 178 : 206, landY(has('house') ? 178 : 206), 1.15, T.acc));
+  if (has('cow')) g.push(cow(270, landY(270), .85));
+  if (has('horse')) g.push(horse(240, landY(240), .95, sc.tone === 'night'));
+  if (has('cattle')) {
+    g.push(cow(150, landY(150), .78), cow(330, landY(330), .62), sheep(298, landY(298), .95), sheep(238, landY(238), .8), sheep(72, landY(72), .72), sheep(400, landY(400), .7));
+  }
+  if (has('farmer')) g.push(child(132, landY(132), 1.05, '#8E7E58', true));
+  if (has('figure')) g.push(child(182, landY(182), 1.05, '#7C8A96'));
+  if (has('path')) g.push(stonePath(320, landY(320), 1));
+  if (has('rock')) g.push(rock(424, landY(424), 1.05), rock(70, landY(70) + 8, .82));
+  if (has('flower')) {
+    g.push(flowerDot(214, landY(214), 1.05, T.acc), flowerDot(252, landY(252), .9, '#E8C46A'), flowerDot(306, landY(306), .95, '#D9A6B8'));
+  }
+  if (has('lantern')) g.push(lantern(310, landY(310) - 56, 1), lantern(140, landY(140) - 62, .85));
+  if (has('fire')) g.push(flame(198, landY(198), 1.15), flame(232, landY(232), .85));
+  if (has('star')) g.push(starDots('#F6EFD0'));
+  if (has('window')) {
+    g.push(`<ellipse cx="300" cy="${landY(300) + 14}" rx="120" ry="30" fill="#FFFFFF" opacity=".16"/>`);
+    g.push(`<ellipse cx="292" cy="${landY(292) + 8}" rx="72" ry="18" fill="#FFFFFF" opacity=".13"/>`);
+  }
+
+  /* —— 水面物件 —— */
+  if (has('boat')) g.push(boat(352, wY(352, 42), 1, !has('fisher')));
+  if (has('fisher')) g.push(fisherman(338, wY(352, 42) - 4, .95, true));
+  if (kidOnBoat) g.push(child(346, wY(352, 42) - 4, 1, T.acc));
+  if (has('lotus')) {
+    const L = hasLand
+      ? [[352, 70, 1.05], [424, 52, .9], [300, 88, 1.1], [452, 96, 1], [384, 108, .92]]
+      : [[150, 74, 1.05], [226, 60, .92], [300, 84, 1.1], [372, 58, 1], [440, 78, .95], [196, 104, 1], [420, 108, .9]];
+    L.forEach(([x, k, s]) => g.push(lotusLeaf(x, wY(x, k), s)));
+    const F = hasLand ? [[396, 66, 1.1], [330, 84, .95], [456, 84, .85]] : [[186, 68, 1.1], [262, 74, .95], [340, 66, 1], [412, 86, .88]];
+    F.forEach(([x, k, s]) => g.push(lotusFlower(x, wY(x, k), s)));
+  }
+  if (has('goose')) g.push(goose(250, wY(250, 52), 1.05), goose(312, wY(312, 72), .86));
+  if (has('duck')) g.push(duck(250, wY(250, 54), 1), duck(302, wY(302, 72), .85));
+  if (has('fish')) g.push(fish(196, wY(196, 88), 1.05), fish(280, wY(280, 100), .9));
+  if (has('reed')) g.push(reedClump(466, wY(466, 58), 1.1), reedClump(424, wY(424, 66), .82));
+
+  /* —— 飞鸟与小虫 —— */
+  if (has('bird')) g.push(bird(296, 84, .92), bird(338, 104, .72), bird(266, 116, .62));
+  if (has('crow')) g.push(crow(146, 190, 1.1));
+  if (has('butterfly')) g.push(butterfly(300, landY(300) - 34, 1.4), butterfly(246, landY(246) - 52, 1.05));
+  if (has('bee')) {
+    const by = has('house') ? 84 : 40;
+    g.push(bee(340, landY(340) - by, 1.4), bee(196, landY(196) - by + 8, 1.15), bee(404, landY(404) - by + 14, 1.25));
+  }
+  if (has('kite')) g.push(kite(356, 118, 1));
+
+  /* —— 天气 —— */
+  if (fxx('rain')) g.push(rainFX(wy));
+  if (fxx('snow')) g.push(snowFX());
+  if (fxx('petal')) g.push(petalFX());
+  if (fxx('leaf')) g.push(leafFX());
+  if (fxx('wind')) g.push(windFX());
+  if (fxx('firework')) g.push(fireBurst(300, 84, 1), fireBurst(404, 118, .7));
+
+  /* —— 前景压脚 —— */
+  g.push(foreground(T, isWater, tuftC));
+
+  g.push(`<rect width="${W}" height="${H}" fill="url(#${UID}pp)"/>`);
+  g.push(`<rect width="${W}" height="${H}" fill="url(#${UID}vg)"/>`);
+  g.push(`<rect x="5" y="5" width="490" height="390" fill="none" stroke="${INK}" stroke-width="1" stroke-opacity=".16"/>`);
+  g.push(`<rect x="8" y="8" width="484" height="384" fill="none" stroke="${INK}" stroke-width=".6" stroke-opacity=".12"/>`);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice">${g.join('')}</svg>`;
+}
+
+function svgURL(sc) {
+  let enc = encodeURIComponent(buildSVG(sc));
+  // 括号与单引号在 CSS url() 里容易提前闭合，一并转义，确保 data URI 可用作背景图
+  enc = enc.replace(/[()']/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  return 'data:image/svg+xml,' + enc;
+}
+
+/* ============================================================
+   三、游戏逻辑
+   ============================================================ */
+const KEY = 'gushi75_xunbao_v1';
+const HAN = /[\u4e00-\u9fff]/;
+const COMMON = '山水云风花月日天江春草树鸟人家雨雪松竹梅柳舟石田禾火光明清高远长空寒暖秋夏冬白青红黄绿';
+const BAN = new Set('之乎者也而其为所以于与和了的着矣焉哉兮');
+
+let SAVE = { done: {}, stars: {}, cur: {} };
+try { SAVE = Object.assign(SAVE, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(SAVE)); } catch (e) {} }
+
+function spread(total, n) {
+  if (n >= total) return Array.from({ length: total }, (_, i) => i);
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(Math.round(i * (total - 1) / (n - 1)));
+  return Array.from(new Set(out));
+}
+function pickBlank(unit, freq, used) {
+  const chars = [...unit].map((ch, i) => ({ ch, i })).filter(o => HAN.test(o.ch));
+  if (!chars.length) return null;
+  const cnt = {};
+  chars.forEach(o => { cnt[o.ch] = (cnt[o.ch] || 0) + 1; });
+  const mid = (chars[0].i + chars[chars.length - 1].i) / 2;
+  const cand = chars.filter(o => cnt[o.ch] === 1 && !BAN.has(o.ch));
+  const pool = cand.length ? cand : chars;
+  const scored = pool.map(o => ({
+    o,
+    used: used.has(o.ch) ? 1 : 0,
+    f: freq[o.ch] || 0,
+    d: Math.abs(o.i - mid)
+  }));
+  // 依次优先：本诗未用过的答案字 → 全诗出现次数最少（更有辨识度）→ 靠近句中最像"关键字"
+  scored.sort((a, b) => (a.used - b.used) || (a.f - b.f) || (a.d - b.d));
+  if (!scored.length) return chars[0];
+  used.add(scored[0].o.ch);
+  return scored[0].o;
+}
+function seededShuffle(arr, seed) {
+  let s = (seed * 9301 + 49297) % 233280;
+  const rand = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* 预处理：切句、定题数、挖空位置 */
+const TITLE_CNT = {};
+POEMS.forEach(p => { TITLE_CNT[p.t] = (TITLE_CNT[p.t] || 0) + 1; });
+
+const DATA = POEMS.map((p, pi) => {
+  const units = p.u.split('|');
+  const total = units.length;
+  const n = total <= 4 ? total : (total === 5 ? 4 : 6);
+  const chosen = spread(total, n);
+  // 全诗字频：出现次数越少的字越适合做答案（避免"莲叶东西南北"里反复挖同一个字）
+  const freq = {};
+  units.forEach(u => { for (const c of u) { if (HAN.test(c)) freq[c] = (freq[c] || 0) + 1; } });
+  const used = new Set();
+  const slots = chosen.map((ui, k) => {
+    const unit = units[ui];
+    const b = pickBlank(unit, freq, used);
+    const answer = b ? b.ch : '';
+    const ci = b ? b.i : 0;
+    // 干扰字：优先取同诗字
+    const pool = [];
+    units.forEach(u => { for (const c of u) { if (HAN.test(c) && c !== answer) pool.push(c); } });
+    for (const c of COMMON) { if (c !== answer) pool.push(c); }
+    const uniq = Array.from(new Set(pool)).filter(c => c !== answer);
+    const p2 = seededShuffle(uniq, pi * 31 + k + 1);
+    const picks = p2.slice(0, 3);
+    const options = seededShuffle([answer].concat(picks), pi * 57 + k * 7 + 3);
+    return { k, ui, ci, answer, unit, options };
+  });
+  const first = units[0].replace(/[，。？！、；：]/g, '').replace(/\|/g, '');
+  return { p, pi, units, slots, total, first, dup: (TITLE_CNT[p.t] || 0) > 1 };
+});
+
+/* ---------------- 首页 ---------------- */
+const $ = id => document.getElementById(id);
+let filterMode = 'all';
+
+function renderDir() {
+  const grid = $('dirGrid');
+  let html = '';
+  DATA.forEach((d, i) => {
+    const st = SAVE.stars[i] || 0;
+    const doing = !st && (SAVE.cur[i] || 0) > 0;
+    if (filterMode === 'done' && !st) return;
+    if (filterMode === 'undone' && st) return;
+    const cls = st ? 'done' : (doing ? 'doing' : '');
+    const starTxt = st ? '★'.repeat(st) + '☆'.repeat(3 - st) : (doing ? '进行中' : '');
+    html += `<button class="poem-card ${cls}" data-i="${i}">
+      ${st ? '<span class="badge"></span><span class="check">✓</span>' : ''}
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="ptitle">${d.p.t}${d.dup ? '<i class="dup">·' + d.first + '</i>' : ''}</span>
+      <span class="pauthor">${d.p.d} · ${d.p.a}</span>
+      <span class="stars">${starTxt}</span>
+    </button>`;
+  });
+  grid.innerHTML = html || '<p style="color:#9AA08D;font-family:Noto Sans SC,sans-serif;font-size:14px">这里是空的，去闯几关吧～</p>';
+  grid.querySelectorAll('.poem-card').forEach(b => {
+    b.onclick = () => startLevel(+b.dataset.i);
+  });
+}
+
+function renderStats() {
+  const done = Object.keys(SAVE.done).length;
+  const star = Object.values(SAVE.stars).reduce((a, b) => a + b, 0);
+  $('stDone').textContent = done;
+  $('stStar').textContent = star;
+  $('stPct').textContent = Math.round(done / DATA.length * 100) + '%';
+}
+
+/* ---------------- 关卡 ---------------- */
+let S = null;
+
+function startLevel(i) {
+  const d = DATA[i];
+  S = { idx: i, cur: 0, wrong: 0, filled: {}, lit: 0, over: false };
+  $('lvTitle').textContent = d.p.t;
+  $('lvAuthor').textContent = d.p.d + ' · ' + d.p.a + (d.dup ? '　｜　' + d.first : '');
+  $('artCap').textContent = '答对一句，点亮一块';
+  $('puzzle').innerHTML = '';
+  buildPuzzle();
+  // 续玩：恢复已答对的前若干题
+  const saved = SAVE.done[i] ? 0 : (SAVE.cur[i] || 0);
+  if (saved > 0 && saved < d.slots.length) {
+    for (let k = 0; k < saved; k++) {
+      const sl = d.slots[k];
+      S.filled[k] = sl.answer;
+      S.lit++;
+      const pc = document.querySelector(`.piece[data-k="${k}"]`);
+      if (pc) pc.classList.add('lit');
+    }
+    S.cur = saved;
+  }
+  $('hint').className = 'hint';
+  $('hint').textContent = saved > 0 ? '继续上次的进度，接着寻宝吧～' : '看清句子，选出缺的那个字吧～';
+  renderPoem();
+  renderChoices();
+  updateProg();
+  show('level');
+}
+
+function buildPuzzle() {
+  const d = DATA[S.idx];
+  const n = d.slots.length;
+  const cols = n <= 4 ? 2 : 3;
+  const rows = 2;
+  const url = svgURL(d.p.s);
+  const box = $('puzzle');
+  let html = '';
+  for (let k = 0; k < n; k++) {
+    const c = k % cols, r = Math.floor(k / cols);
+    const left = c * 100 / cols, top = r * 100 / rows;
+    const w = 100 / cols, h = 100 / rows;
+    const bx = cols > 1 ? (c / (cols - 1) * 100) : 0;
+    const by = rows > 1 ? (r / (rows - 1) * 100) : 0;
+    html += `<div class="piece" data-k="${k}" style="left:${left}%;top:${top}%;width:${w}%;height:${h}%;
+      background-image:url('${url}');background-size:${cols*100}% ${rows*100}%;background-position:${bx}% ${by}%;
+      box-shadow:inset 0 0 0 1px rgba(120,108,80,.3)">
+      <span class="no">${k+1}</span><span class="gl"></span></div>`;
+  }
+  box.innerHTML = html;
+}
+
+function renderPoem() {
+  const d = DATA[S.idx];
+  const box = $('poemLines');
+  let html = '';
+  d.units.forEach((u, ui) => {
+    const sl = d.slots.find(x => x.ui === ui);
+    const isCur = sl && sl.k === S.cur && !S.over;
+    if (!sl) {
+      html += `<div class="line"><span class="rest">${u}</span></div>`;
+      return;
+    }
+    const raw = sl.unit;
+    const before = raw.slice(0, sl.ci);
+    const after = raw.slice(sl.ci + 1);
+    const filled = S.filled[sl.k];
+    const cls = filled ? 'filled' : (isCur ? 'ask' : '');
+    html += `<div class="line ${isCur?'cur':''} ${filled?'done':''}">
+      <span class="rest">${before}</span><span class="slot ${cls}">${filled || ''}</span><span class="rest">${after}</span>
+    </div>`;
+  });
+  box.innerHTML = html;
+}
+
+function renderChoices() {
+  const d = DATA[S.idx];
+  const sl = d.slots[S.cur];
+  const box = $('choices');
+  if (!sl) { box.innerHTML = ''; return; }
+  box.innerHTML = sl.options.map(o => `<button class="opt" data-c="${o}">${o}</button>`).join('');
+  box.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => onPick(b, b.dataset.c);
+  });
+}
+
+function onPick(btn, ch) {
+  if (S.over || btn.classList.contains('wrong')) return;
+  const d = DATA[S.idx];
+  const sl = d.slots[S.cur];
+  if (ch === sl.answer) {
+    btn.classList.add('right');
+    const box = $('choices');
+    box.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+    S.filled[sl.k] = ch;
+    S.lit++;
+    const pc = document.querySelector(`.piece[data-k="${sl.k}"]`);
+    if (pc) pc.classList.add('lit');
+    beep(880, .12); setTimeout(() => beep(1320, .16), 90);
+    $('hint').className = 'hint good';
+    $('hint').textContent = '对啦！画卷又亮了一块 ✨';
+    renderPoem();
+    S.cur++;
+    updateProg();
+    if (S.cur >= d.slots.length) {
+      S.over = true;
+      setTimeout(() => finish(), 780);
+    } else {
+      setTimeout(() => { if (S.cur < d.slots.length) renderChoices(); }, 340);
+      setTimeout(() => { if (S.cur < d.slots.length) { $('hint').className = 'hint'; $('hint').textContent = '下一句，继续加油～'; } }, 700);
+    }
+  } else {
+    btn.classList.add('wrong');
+    S.wrong++;
+    beep(200, .16, 'triangle');
+    $('hint').className = 'hint warn';
+    $('hint').textContent = '这个字不太对，再读一遍这句诗～';
+  }
+}
+
+function updateProg() {
+  const d = DATA[S.idx];
+  const n = d.slots.length;
+  $('lvProg').textContent = `第 ${Math.min(S.cur + 1, n)} / ${n} 句`;
+  $('artProg').textContent = `${S.lit} / ${n} 块`;
+  $('wantTip').textContent = `缺 ${n - S.lit} 字`;
+  if (S.lit === n) $('artCap').textContent = '画卷已全部点亮！';
+}
+
+/* ---------------- 通关 ---------------- */
+function finish() {
+  const d = DATA[S.idx];
+  const n = d.slots.length;
+  const score = Math.max(40, 100 - S.wrong * 6);
+  const stars = S.wrong === 0 ? 3 : (S.wrong <= 2 ? 2 : 1);
+  const i = S.idx;
+
+  SAVE.done[i] = true;
+  SAVE.stars[i] = Math.max(SAVE.stars[i] || 0, stars);
+  SAVE.cur[i] = n;
+  persist();
+  renderStats();
+  renderDir();
+
+  $('mdTitle').textContent = d.p.t;
+  $('mdSub').textContent = `${d.p.d} · ${d.p.a}　—　${n} 句全对，画卷完整展开`;
+  $('mdScore').textContent = score;
+  $('mdStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('mdTitleName').textContent = d.p.g;
+  $('mdTitleDesc').textContent = stars === 3
+    ? '一字不差，满星通关！'
+    : (stars === 2 ? '只差一点点，非常棒！' : '多读两遍，下次一定满星～');
+  $('mdArt').innerHTML = buildSVG(d.p.s);
+  $('mdNext').textContent = i < DATA.length - 1 ? '下一首 →' : '回到目录';
+  $('modal').classList.add('on');
+  confetti();
+}
+
+function closeModal() { $('modal').classList.remove('on'); }
+
+/* ---------------- 彩带 ---------------- */
+let cv, ctx, parts = [], raf = null;
+function confetti() {
+  cv = $('confetti');
+  cv.classList.add('on');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ['#C9635A', '#D8A93E', '#7FA87B', '#8FAE72', '#E8C46A', '#B0C7D4', '#D98A63', '#F0E2C0'];
+  parts = [];
+  for (let i = 0; i < 150; i++) {
+    parts.push({
+      x: innerWidth * .5 + (Math.random() - .5) * 180,
+      y: innerHeight * .42 + (Math.random() - .5) * 60,
+      vx: (Math.random() - .5) * 13,
+      vy: -Math.random() * 13 - 3,
+      w: 6 + Math.random() * 8,
+      h: 9 + Math.random() * 12,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - .5) * .3,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      life: 1
+    });
+  }
+  if (raf) cancelAnimationFrame(raf);
+  const t0 = performance.now();
+  (function loop(now) {
+    const dt = (now - t0) / 1000;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(p => {
+      p.vy += .38; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.y > innerHeight + 40) p.vy *= -.2;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = dt > 2.6 ? Math.max(0, 1 - (dt - 2.6) / 1.2) : 1;
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (dt < 3.8) raf = requestAnimationFrame(loop);
+    else { ctx.clearRect(0, 0, innerWidth, innerHeight); cv.classList.remove('on'); }
+  })(t0);
+}
+
+/* ---------------- 音效 ---------------- */
+let AC = null;
+function beep(freq, dur, type) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.value = .05;
+    o.connect(g); g.connect(AC.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + dur);
+    o.stop(AC.currentTime + dur + .02);
+  } catch (e) {}
+}
+
+/* ---------------- 视图 ---------------- */
+function show(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goHome() {
+  closeModal();
+  renderDir(); renderStats();
+  show('home');
+}
+
+/* ---------------- 绑定 ---------------- */
+$('backBtn').onclick = goHome;
+$('mdHome').onclick = goHome;
+$('mdAgain').onclick = () => { closeModal(); startLevel(S.idx); };
+$('mdNext').onclick = () => {
+  const i = S.idx;
+  closeModal();
+  if (i < DATA.length - 1) startLevel(i + 1);
+  else goHome();
+};
+$('fAll').onclick = () => { filterMode = 'all'; setFilter(); };
+$('fUndone').onclick = () => { filterMode = 'undone'; setFilter(); };
+$('fDone').onclick = () => { filterMode = 'done'; setFilter(); };
+function setFilter() {
+  ['fAll', 'fUndone', 'fDone'].forEach(k => $(k).classList.remove('on'));
+  $(filterMode === 'all' ? 'fAll' : (filterMode === 'done' ? 'fDone' : 'fUndone')).classList.add('on');
+  renderDir();
+}
+$('resetBtn').onclick = () => {
+  if (confirm('确定要清空所有闯关进度吗？已点亮的诗画会重新变回碎片。')) {
+    SAVE = { done: {}, stars: {}, cur: {} };
+    persist(); renderDir(); renderStats();
+  }
+};
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('level').classList.contains('on')) return;
+  if ($('modal').classList.contains('on')) return;
+  const k = parseInt(e.key, 10);
+  if (k >= 1 && k <= 4) {
+    const btns = document.querySelectorAll('#choices .opt');
+    if (btns[k - 1]) btns[k - 1].click();
+  }
+});
+
+/* 启动 */
+renderStats();
+renderDir();
+try {
+  const lv = new URLSearchParams(location.search).get('lv');
+  if (lv) {
+    const n = parseInt(lv, 10);
+    if (n >= 1 && n <= DATA.length) startLevel(n - 1);
+  }
+} catch (e) {}
+
+</script>
+</body>
+</html>
