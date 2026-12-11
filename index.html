@@ -230,6 +230,19 @@ h1 .accent{color:var(--green-d)}
 .hint.warn{color:var(--red)}
 .hint.good{color:var(--green-d)}
 
+/* 没有中文语音包时的温和提示（不影响朗读本身） */
+.tts-warn{
+  display:none;margin:10px auto 0;max-width:520px;text-align:center;
+  background:#FFF8E4;border:1px solid #EBD9A6;border-radius:14px;
+  padding:9px 12px;font-size:12.5px;line-height:1.7;color:#8A7638;
+  font-family:"Noto Sans SC",sans-serif;
+}
+.tts-warn b{color:#7A5E22}
+.tts-warn .x{
+  display:inline-block;margin-left:8px;border:0;background:#EFE2BE;color:#7A5E22;
+  border-radius:9px;padding:2px 9px;font-size:12px;cursor:pointer;font-family:inherit;
+}
+
 /* 画卷拼图 */
 .frame{
   position:relative;border-radius:14px;overflow:hidden;
@@ -362,15 +375,15 @@ h1 .accent{color:var(--green-d)}
 /* 响应式 */
 @media(max-width:1000px){
   .wrap{padding:18px 16px 48px}
-  .grid-dir{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:11px}
-  .poem-card{min-height:104px;padding:13px 13px 12px}
-  .poem-card .ptitle{font-size:17px}
+  .grid-dir{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .poem-card{min-height:108px;padding:14px 14px 13px}
+  .poem-card .ptitle{font-size:18px}
 }
 @media(max-width:880px){
   .level-wrap{grid-template-columns:1fr;gap:14px}
   .art-panel{order:-1}
   .poem-lines{min-height:0}
-  .art-panel .frame,.art-panel .art-foot{max-width:460px;margin-left:auto;margin-right:auto}
+  .art-panel .frame,.art-panel .art-foot{max-width:420px;margin-left:auto;margin-right:auto}
   .art-panel .art-foot{margin-top:8px}
   .level-bar{gap:10px}
   .level-bar h2{font-size:21px}
@@ -383,6 +396,10 @@ h1 .accent{color:var(--green-d)}
   .head-stats{gap:9px}
   .panel{padding:15px 15px 17px;border-radius:18px}
   .line{font-size:20px}
+  .grid-dir{grid-template-columns:repeat(2,1fr);gap:9px}
+  .poem-card{min-height:96px;padding:11px 11px 10px}
+  .poem-card .ptitle{font-size:15.5px}
+  .poem-card .pauthor{font-size:11.5px}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
@@ -437,6 +454,10 @@ h1 .accent{color:var(--green-d)}
         <div class="poem-lines" id="poemLines"></div>
         <div class="choices" id="choices"></div>
         <div class="hint" id="hint"></div>
+        <div class="tts-warn" id="ttsWarn">
+          <b>没听到声音？</b>这台设备还没装中文语音包。设置 → 更多设置 → 无障碍 → 文字转语音，装好后刷新页面就能听诗啦。
+          <button class="x" id="ttsWarnX">知道了</button>
+        </div>
       </div>
 
       <div class="panel art-panel">
@@ -1552,6 +1573,7 @@ function startLevel(i) {
   show('level');
   fitArt();
   setTimeout(fitArt, 30);
+  setTimeout(fitArt, 260);
 }
 
 function fitArt() {
@@ -1636,6 +1658,8 @@ function onPick(btn, ch) {
     $('hint').textContent = '对啦！画卷又亮了一块 ✨';
     renderPoem();
     S.cur++;
+    SAVE.cur[S.idx] = S.cur;
+    persist();
     updateProg();
     if (S.cur >= d.slots.length) {
       S.over = true;
@@ -1760,7 +1784,19 @@ function ttsInit() {
     return;
   }
   TTS_VOICE = ttsPickVoice();
-  try { speechSynthesis.onvoiceschanged = () => { TTS_VOICE = ttsPickVoice(); }; } catch (e) {}
+  try { speechSynthesis.onvoiceschanged = () => { TTS_VOICE = ttsPickVoice(); ttsCheckWarn(); }; } catch (e) {}
+  ttsCheckWarn();
+  setTimeout(ttsCheckWarn, 1500);
+}
+/* 没有中文语音时给一句温和提示，但不拦截朗读（有的设备语言标签不规范） */
+function ttsCheckWarn() {
+  const el = document.getElementById('ttsWarn');
+  if (!el || SAVE.ttsWarn) return;
+  let vs = [];
+  try { vs = speechSynthesis.getVoices() || []; } catch (e) { return; }
+  if (!vs.length) return;
+  if (ttsPickVoice()) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
 }
 function ttsStop() {
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
@@ -1823,6 +1859,10 @@ $('ttsBtn').onclick = () => {
 };
 ttsInit();
 $('mdAgain').onclick = () => { closeModal(); startLevel(S.idx); };
+$('ttsWarnX').onclick = () => {
+  SAVE.ttsWarn = 1; persist();
+  const el = $('ttsWarn'); if (el) el.style.display = 'none';
+};
 $('mdNext').onclick = () => {
   const i = S.idx;
   closeModal();
