@@ -139,6 +139,16 @@ h1 .accent{color:var(--green-d)}
 }
 .btn-ghost:hover{background:#fff;color:var(--ink);border-color:var(--green)}
 .bar-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bar-end{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.bar-end .bar-prog{margin-left:0}
+.tts-btn{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 15px;
+  border-radius:999px;cursor:pointer;border:1.5px solid rgba(150,160,130,.45);
+  background:#fff;color:var(--ink-2);font-size:13.5px;letter-spacing:.04em;
+  font-family:"Noto Sans SC",sans-serif;transition:.16s;user-select:none;
+}
+.tts-btn.on{background:var(--green-ll);border-color:var(--green);color:var(--green-d)}
+.tts-btn:active{transform:scale(.97)}
 .bar-title b{font-size:22px;letter-spacing:.06em;font-weight:700}
 .bar-title span{font-size:13px;color:var(--ink-2);font-family:"Noto Sans SC",sans-serif}
 .bar-prog{
@@ -415,7 +425,10 @@ h1 .accent{color:var(--green-d)}
     <div class="bar">
       <button class="btn-ghost" id="backBtn">← 返回目录</button>
       <div class="bar-title"><b id="lvTitle">——</b><span id="lvAuthor"></span></div>
-      <div class="bar-prog" id="lvProg">第 1 / 4 句</div>
+      <div class="bar-end">
+        <button class="tts-btn on" id="ttsBtn" title="点一下可以关掉朗读；没声音时请在平板系统设置里安装中文语音">🔊 朗读</button>
+        <div class="bar-prog" id="lvProg">第 1 / 4 句</div>
+      </div>
     </div>
 
     <div class="level-wrap">
@@ -463,6 +476,7 @@ h1 .accent{color:var(--green-d)}
     </div>
     <div class="modal-acts">
       <button class="btn-main" id="mdNext">下一首 →</button>
+      <button class="btn-second" id="mdSpeak">🔊 再听一遍</button>
       <button class="btn-second" id="mdAgain">再玩一次</button>
       <button class="btn-second" id="mdHome">回目录</button>
     </div>
@@ -1509,6 +1523,7 @@ let S = null;
 
 function startLevel(i) {
   const d = DATA[i];
+  ttsStop();
   S = { idx: i, cur: 0, wrong: 0, filled: {}, lit: 0, over: false };
   $('lvTitle').textContent = d.p.t;
   $('lvAuthor').textContent = d.p.d + ' · ' + d.p.a + (d.dup ? '　｜　' + d.first : '');
@@ -1532,6 +1547,8 @@ function startLevel(i) {
   renderPoem();
   renderChoices();
   updateProg();
+  $('ttsBtn').classList.toggle('on', ttsOn());
+  $('ttsBtn').textContent = ttsOn() ? '🔊 朗读' : '🔇 静音';
   show('level');
   fitArt();
   setTimeout(fitArt, 30);
@@ -1614,7 +1631,7 @@ function onPick(btn, ch) {
     S.lit++;
     const pc = document.querySelector(`.piece[data-k="${sl.k}"]`);
     if (pc) pc.classList.add('lit');
-    beep(880, .12); setTimeout(() => beep(1320, .16), 90);
+    if (!ttsSay(poemLine(d, sl.ui), .78)) { beep(880, .12); setTimeout(() => beep(1320, .16), 90); }
     $('hint').className = 'hint good';
     $('hint').textContent = '对啦！画卷又亮了一块 ✨';
     renderPoem();
@@ -1673,9 +1690,11 @@ function finish() {
   $('modal').classList.add('on');
   fitArt();
   confetti();
+  ttsLastIdx = i;
+  setTimeout(() => ttsSay(poemAll(d), .78), 850);
 }
 
-function closeModal() { $('modal').classList.remove('on'); }
+function closeModal() { $('modal').classList.remove('on'); ttsStop(); }
 
 /* ---------------- 彩带 ---------------- */
 let cv, ctx, parts = [], raf = null;
@@ -1720,6 +1739,50 @@ function confetti() {
   })(t0);
 }
 
+/* ---------------- 朗读（把诗念出来） ---------------- */
+let TTS_VOICE = null, ttsLastIdx = 0, ttsSpoken = false;
+function ttsOn() { return SAVE.say !== false; }
+function ttsPickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  let vs = [];
+  try { vs = speechSynthesis.getVoices() || []; } catch (e) { return null; }
+  const zh = vs.filter(v => /^zh/i.test(v.lang));
+  if (!zh.length) return null;
+  const cn = zh.filter(v => /zh[-_]CN/i.test(v.lang));
+  const pool = cn.length ? cn : zh;
+  const fem = pool.filter(v => /Xiaoxiao|Xiaoyi|Yaoyao|Huihui|Tingting|female|Google/i.test(v.name));
+  return fem[0] || pool[0];
+}
+function ttsInit() {
+  if (!('speechSynthesis' in window)) {
+    const b = document.getElementById('ttsBtn');
+    if (b) b.style.display = 'none';
+    return;
+  }
+  TTS_VOICE = ttsPickVoice();
+  try { speechSynthesis.onvoiceschanged = () => { TTS_VOICE = ttsPickVoice(); }; } catch (e) {}
+}
+function ttsStop() {
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+}
+function ttsSay(text, rate) {
+  if (!text || !ttsOn() || !('speechSynthesis' in window)) return false;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = TTS_VOICE || ttsPickVoice();
+    if (v) u.voice = v;
+    u.lang = (v && v.lang) || 'zh-CN';
+    u.rate = rate || .8;
+    u.pitch = 1.03;
+    u.volume = 1;
+    speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+function poemLine(d, ui) { return (d.units[ui] || '').replace(/\s+/g, ''); }
+function poemAll(d) { return d.units.join(''); }
+
 /* ---------------- 音效 ---------------- */
 let AC = null;
 function beep(freq, dur, type) {
@@ -1750,6 +1813,15 @@ function goHome() {
 /* ---------------- 绑定 ---------------- */
 $('backBtn').onclick = goHome;
 $('mdHome').onclick = goHome;
+$('mdSpeak').onclick = () => { ttsSay(poemAll(DATA[ttsLastIdx || (S ? S.idx : 0)]), .78); };
+$('ttsBtn').onclick = () => {
+  SAVE.say = !ttsOn();
+  persist();
+  $('ttsBtn').classList.toggle('on', ttsOn());
+  $('ttsBtn').textContent = ttsOn() ? '🔊 朗读' : '🔇 静音';
+  if (ttsOn()) ttsSay('朗读已打开，一起念诗吧', .95); else ttsStop();
+};
+ttsInit();
 $('mdAgain').onclick = () => { closeModal(); startLevel(S.idx); };
 $('mdNext').onclick = () => {
   const i = S.idx;
