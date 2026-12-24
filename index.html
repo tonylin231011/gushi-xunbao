@@ -2441,19 +2441,59 @@ window.POEMS = [
   var filter = 'all';
   var topKind = 'home';
 
-  /* ---------- 存档 ---------- */
+  /* ---------- 存档（逐字段校验，损坏时回退默认值） ---------- */
+  function normNum(v, min, max, def) {
+    var n = Number(v);
+    if (!isFinite(n)) return def;
+    if (min != null && n < min) n = min;
+    if (max != null && n > max) n = max;
+    return Math.floor(n);
+  }
+  function normDone(o) {
+    var out = {};
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+    Object.keys(o).forEach(function (k) {
+      var n = parseInt(k, 10), v = o[k];
+      if (!(n >= 1 && n <= POEMS.length) || String(n) !== String(k)) return;
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+      var sc = Number(v.score), st = Number(v.stars), wr = Number(v.wrong), at = Number(v.at);
+      if (!isFinite(sc) || sc < 0 || sc > 100) return;
+      out[n] = {
+        score: sc,
+        stars: isFinite(st) ? Math.max(0, Math.min(3, Math.round(st))) : 1,
+        wrong: isFinite(wr) && wr >= 0 ? Math.floor(wr) : 0,
+        at: isFinite(at) ? at : 0
+      };
+    });
+    return out;
+  }
+  function normStrMap(o, asBest) {
+    var out = {};
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
+    Object.keys(o).forEach(function (k) {
+      if (!/^[a-z0-9_-]{2,16}$/i.test(k)) return;
+      var v = o[k];
+      if (asBest) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          var t = Number(v.time);
+          out[k] = { score: normNum(v.score, 0, 8, 0), time: isFinite(t) && t >= 0 ? t : 0 };
+        }
+      } else if (v === 1 || v === true) out[k] = 1;
+    });
+    return out;
+  }
   function load() {
     var d = { done: {}, sound: true, last: 0, pk: { fame: 0, streak: 0, bestStreak: 0, wins: 0, losses: 0, draws: 0, sealed: {}, best: {}, read: true, pool: 'learned' } };
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && typeof o === 'object') {
-          d.done = o.done || {}; d.sound = o.sound !== false; d.last = o.last || 0;
-          if (o.pk && typeof o.pk === 'object') {
-            ['fame', 'streak', 'bestStreak', 'wins', 'losses', 'draws'].forEach(function (k) { if (typeof o.pk[k] === 'number') d.pk[k] = o.pk[k]; });
-            d.pk.sealed = (o.pk.sealed && typeof o.pk.sealed === 'object') ? o.pk.sealed : {};
-            d.pk.best = (o.pk.best && typeof o.pk.best === 'object') ? o.pk.best : {};
+        if (o && typeof o === 'object' && !Array.isArray(o)) {
+          d.done = normDone(o.done); d.sound = o.sound !== false; d.last = normNum(o.last, 0, POEMS.length, 0);
+          if (o.pk && typeof o.pk === 'object' && !Array.isArray(o.pk)) {
+            ['fame', 'streak', 'bestStreak', 'wins', 'losses', 'draws'].forEach(function (k) { d.pk[k] = normNum(o.pk[k], 0, 999999, 0); });
+            d.pk.sealed = normStrMap(o.pk.sealed, false);
+            d.pk.best = normStrMap(o.pk.best, true);
             d.pk.read = o.pk.read !== false;
             d.pk.pool = o.pk.pool === 'all' ? 'all' : 'learned';
           }
@@ -2520,6 +2560,9 @@ window.POEMS = [
   function setTopbar(kind) {
     topKind = kind;
     var tt = $('topTreasure'), tp = $('topPk');
+    $('btnSound').textContent = store.sound ? '声音：开' : '声音：关';
+    $('btnRead').textContent = store.pk.read !== false ? '朗读：开' : '朗读：关';
+    $('btnPkSound').textContent = store.sound ? '声音：开' : '声音：关';
     if (kind === 'pkBattle') { tt.classList.add('hidden'); tp.classList.remove('hidden'); return; }
     tp.classList.add('hidden'); tt.classList.remove('hidden');
     $('btnBack').classList.toggle('hidden', kind !== 'level');
@@ -2530,9 +2573,6 @@ window.POEMS = [
       b.classList.toggle('on', on);
       b.classList.toggle('red', on && cur === 'pk');
     });
-    $('btnSound').textContent = store.sound ? '声音：开' : '声音：关';
-    $('btnRead').textContent = store.pk.read !== false ? '朗读：开' : '朗读：关';
-    $('btnPkSound').textContent = store.sound ? '声音：开' : '声音：关';
   }
   function showTreasure() {
     if (window.PK) window.PK.stop();
@@ -2540,6 +2580,7 @@ window.POEMS = [
     $('mainWrap').classList.remove('hidden');
   }
   function enterPk() {
+    clearPickTimer();
     closeModal();
     $('mainWrap').classList.add('hidden');
     $('home').classList.add('hidden'); $('level').classList.add('hidden');
@@ -2576,6 +2617,7 @@ window.POEMS = [
 
   /* ---------- 首页 ---------- */
   function renderHome() {
+    clearPickTimer();
     if (window.PK) window.PK.stop();
     $('pkWrap').classList.add('hidden'); $('pkB').classList.add('hidden');
     $('mainWrap').classList.remove('hidden');
@@ -2634,6 +2676,7 @@ window.POEMS = [
 
   /* ---------- 闯关 ---------- */
   function startLevel(n) {
+    clearPickTimer();
     var poem = POEMS[n - 1];
     state = { n: n, poem: poem, wrong: 0, cur: 0, q: [], lock: false };
     for (var i = 0; i < poem.l.length; i++) {
@@ -2696,16 +2739,19 @@ window.POEMS = [
     var box = $('opts'); box.innerHTML = '';
     q.opts.forEach(function (ch, k) {
       var b = el('button', 'opt' + (q.tried[ch] ? ' wrong' : ''), ch);
+      if (q.tried[ch]) b.disabled = true;
       b.setAttribute('data-k', k + 1);
       b.onclick = function () { pick(ci, ch, b); };
       box.appendChild(b);
     });
   }
 
+  var pickTimer = null;
+  function clearPickTimer() { if (pickTimer) { clearTimeout(pickTimer); pickTimer = null; } }
   function pick(i, ch, btn) {
     if (state.lock) return;
     var q = state.q[i];
-    if (q.solved) return;
+    if (q.solved || q.tried[ch]) return;
     var msg = $('msg');
     if (ch === q.ans) {
       q.solved = true;
@@ -2715,7 +2761,11 @@ window.POEMS = [
       var cov = document.querySelector('#pzWrap .cover[data-i="' + i + '"]');
       if (cov) cov.classList.add('off');
       state.lock = true;
-      setTimeout(function () {
+      var st = state;
+      clearPickTimer();
+      pickTimer = setTimeout(function () {
+        pickTimer = null;
+        if (state !== st) return;
         state.lock = false;
         msg.textContent = '';
         refresh();
@@ -2725,6 +2775,7 @@ window.POEMS = [
       q.tried[ch] = true;
       state.wrong++;
       btn.classList.add('wrong');
+      btn.disabled = true;
       sfx('bad');
       msg.className = 'msg bad'; msg.textContent = '再想一想，这块拼图先不解锁';
     }
@@ -4145,7 +4196,8 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
 
   /* ================= 语音：朗读 + 识别 ================= */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var rec = null, listening = false;
+  var rec = null, listening = false, recSeq = 0, recGuard = null;
+  function clearRecGuard() { if (recGuard) { clearTimeout(recGuard); recGuard = null; } }
 
   function ttsOn() { return !!(pkStore() && pkStore().read !== false) && !!window.speechSynthesis; }
   function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { } }
@@ -4182,34 +4234,71 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
     if (listening) { btn.classList.add('listening'); if (lbl) lbl.textContent = '正在听… 请说出答案'; }
     else { btn.classList.remove('listening'); if (lbl) lbl.textContent = '按住说话 · 说出答案'; }
   }
-  function stopRec() {
-    if (rec) { try { rec.onresult = rec.onerror = rec.onend = null; rec.stop(); } catch (e) { } rec = null; }
-    if (listening) { listening = false; updateMicBtn(); }
+  /* keepResult=true：松手结束录音，保留 onresult/onend 回调等最终识别结果；
+     keepResult=false：切页/重开/作答后强制取消，旧回调全部失效，绝不再触发提交 */
+  function stopRec(keepResult) {
+    var r = rec;
+    rec = null;
+    if (r) {
+      if (!keepResult) {
+        recSeq++;
+        clearRecGuard();
+        try { r.onresult = r.onerror = r.onend = null; } catch (e) { }
+      }
+      try { r.stop(); } catch (e) { }
+    }
+    if (!keepResult) {
+      if (listening) { listening = false; updateMicBtn(); }
+      return;
+    }
+    /* 兜底：个别浏览器 stop() 后不发 onend，3 秒后复位按钮 */
+    if (listening) {
+      var seq = recSeq;
+      clearRecGuard();
+      recGuard = setTimeout(function () {
+        if (recSeq === seq && listening) { listening = false; updateMicBtn(); }
+      }, 3000);
+    }
   }
   function startRec() {
     if (!M || M.phase !== 'ask' || M.answered) return;
     if (!SR) { setVoiceTip('这个浏览器不支持语音识别，直接点选项或按键盘 1~4 作答也一样快', true); return; }
     stopRec();
     try {
-      rec = new SR(); rec.lang = 'zh-CN'; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 3;
+      var r = new SR();
+      rec = r;
+      var seq = ++recSeq;
+      r.lang = 'zh-CN'; r.continuous = false; r.interimResults = false; r.maxAlternatives = 3;
       listening = true; updateMicBtn();
-      rec.onresult = function (ev) {
+      r.onresult = function (ev) {
+        if (seq !== recSeq) return;
+        clearRecGuard();
         var texts = [];
         for (var i = 0; i < ev.results.length; i++) for (var j = 0; j < ev.results[i].length; j++) texts.push(ev.results[i][j].transcript);
         listening = false; updateMicBtn();
+        if (rec === r) rec = null;
         handleHeard(texts);
       };
-      rec.onerror = function (ev) {
+      r.onerror = function (ev) {
+        if (seq !== recSeq) return;
+        clearRecGuard();
         listening = false; updateMicBtn();
+        if (rec === r) rec = null;
         var err = ev && ev.error;
         if (err === 'not-allowed' || err === 'service-not-allowed') setVoiceTip('麦克风没开权限：点地址栏允许麦克风，或直接点选项作答', true);
         else if (err === 'no-speech') setVoiceTip('没听到声音，靠近一点按住再说一次～', true);
         else if (err === 'network') setVoiceTip('语音识别需要联网，没网时直接点选项作答', true);
         else if (err !== 'aborted') setVoiceTip('语音没听清，按住再说一次，或直接点选项', true);
       };
-      rec.onend = function () { listening = false; updateMicBtn(); };
-      rec.start();
+      r.onend = function () {
+        if (seq !== recSeq) return;
+        clearRecGuard();
+        listening = false; updateMicBtn();
+        if (rec === r) rec = null;
+      };
+      r.start();
     } catch (e) {
+      recSeq++; clearRecGuard();
       listening = false; rec = null; updateMicBtn();
       setVoiceTip('语音启动失败，请直接点选项作答', true);
     }
@@ -4250,10 +4339,20 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
   }
   function bindVoice() {
     var btn = $('btnMic'); if (!btn) return;
-    btn.onpointerdown = function (e) { e.preventDefault(); startRec(); };
-    btn.onpointerup = function (e) { e.preventDefault(); stopRec(); };
-    btn.onpointerleave = function () { if (listening) stopRec(); };
-    btn.onpointercancel = function () { if (listening) stopRec(); };
+    btn.onpointerdown = function (e) {
+      e.preventDefault();
+      if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) { } }
+      startRec();
+    };
+    btn.onpointerup = function (e) {
+      e.preventDefault();
+      if (btn.hasPointerCapture) { try { if (btn.hasPointerCapture(e.pointerId)) btn.releasePointerCapture(e.pointerId); } catch (err) { } }
+      if (listening) stopRec(true);
+    };
+    /* 不再用 pointerleave 取消：孩子手指稍微滑出按钮也能等到最终结果 */
+    btn.onpointercancel = function () { if (listening) stopRec(true); };
+    btn.addEventListener('lostpointercapture', function () { if (listening) stopRec(true); });
+    btn.addEventListener('touchend', function (e) { e.preventDefault(); if (listening) stopRec(true); }, { passive: false });
     btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     btn.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
     var rep = $('btnRepeat'); if (rep) rep.onclick = function () { stopSpeech(); readQuestion(true); };
@@ -4261,7 +4360,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
 
   /* ---------- 清理 ---------- */
   function stopAll() {
-    clearTimer(); stopRec(); stopSpeech();
+    clearTimer(); stopRec(); clearRecGuard(); stopSpeech();
     if (window.GSX && window.GSX.stopConfetti) try { window.GSX.stopConfetti(); } catch (e) { }
   }
   function stop() { stopAll(); M = null; $('pkB').innerHTML = ''; }
@@ -4270,6 +4369,9 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
   /* ---------- 初始化 ---------- */
   function init() {
     var back = $('btnPkBack'); if (back) back.onclick = function () { GSX().sfx('tap'); leaveToLobby(); };
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stopRec(); clearRecGuard(); stopSpeech(); }
+    });
     document.addEventListener('keydown', function (e) {
       if (!M || !$('pkB') || $('pkB').classList.contains('hidden')) return;
       if (M.phase === 'ask') {
@@ -4281,7 +4383,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       }
     });
   }
-  window.PK = { showLobby: showLobby, stop: stop, _debug: function () { return M; }, _match: matchOption, _buildPool: buildPool, _genJie: genJie, _genFHL: genFHL };
+  window.PK = { showLobby: showLobby, stop: stop, _debug: function () { return M; }, _match: matchOption, _buildPool: buildPool, _genJie: genJie, _genFHL: genFHL, _voice: function () { return { listening: listening, recSeq: recSeq, hasRec: !!rec }; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
