@@ -316,6 +316,26 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .pool-bar.all .pool-switch button.on { background: var(--red); box-shadow: 0 2px 6px rgba(200, 85, 61, .25); }
 .vs-pool { display: inline-block; margin-top: 2px; font-size: 12px; color: #857C66; background: #FBF3E2; border-radius: 999px; padding: 1px 10px; }
 
+/* ---------- 练习模式 / 读选项中 ---------- */
+.practice-bar { display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 11px 16px; background: #F3F9F6; border: 1px dashed #A9C9B8; border-radius: 18px; }
+.practice-bar.on { background: #EAF6FF; border-color: #9DCDEB; border-style: solid; }
+.practice-info { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.practice-bar b { font-family: var(--kai); font-size: 19px; color: var(--g700); letter-spacing: 1px; }
+.practice-bar .pool-tag { background: #EAF6E8; color: #4A7C56; border-color: #C5E2C4; }
+.practice-bar.on .pool-tag { background: #D8EEFF; color: #2B6E9C; border-color: #B6DCF5; }
+.practice-bar .pool-desc { flex-basis: 100%; font-size: 13px; color: #6A6150; line-height: 1.55; }
+.switch-btn { flex: none; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--g600); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(94, 154, 92, .22); }
+.switch-btn.on { background: #2F7FB0; box-shadow: 0 2px 6px rgba(47, 127, 176, .25); }
+.vs-practice { display: inline-block; margin-top: 2px; font-size: 12px; color: #2B6E9C; background: #E5F4FF; border: 1px solid #B6DCF5; border-radius: 999px; padding: 1px 10px; }
+.hud-practice { display: inline-block; font-size: 11px; font-weight: 700; color: #2B6E9C; background: #E5F4FF; border: 1px solid #B6DCF5; border-radius: 999px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
+.incense.reading .tleft { color: #2B6E9C; font-weight: 600; font-size: 13px; }
+.incense.reading .tbar { opacity: .55; }
+.incense.free .tleft { color: #2B6E9C; font-weight: 600; font-size: 13px; }
+.incense.free .tleft b { color: #2B6E9C; font-size: 14px; }
+.res-modal.practice .res-title { font-family: var(--kai); font-size: 30px; letter-spacing: 2px; color: #2F7FB0; text-shadow: none; line-height: 1.35; }
+.res-modal.practice .res-stamp { color: #2F7FB0; border-color: #2F7FB0; }
+.res-modal.practice .fame-line .bar i { background: linear-gradient(90deg, #8AC6E8, #BFE4F8); }
+
 /* ---------- 对战 · 格斗 HUD ---------- */
 .sf-wrap { position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; padding: 12px 20px 20px; }
 .sf-hud { display: grid; grid-template-columns: 1fr 226px 1fr; gap: 14px; align-items: stretch; }
@@ -657,6 +677,12 @@ button { font-family: inherit; cursor: pointer; border: none; }
   .pool-switch { align-self: stretch; }
   .pool-switch button { flex: 1; height: 38px; font-size: 13.5px; }
   .vs-pool { font-size: 11px; }
+  .practice-bar { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 8px; padding: 10px 12px; border-radius: 16px; }
+  .practice-bar b { font-size: 18px; }
+  .practice-bar .pool-desc { font-size: 12px; }
+  .switch-btn { align-self: stretch; height: 40px; font-size: 14px; }
+  .incense.reading .tleft, .incense.free .tleft { font-size: 11.5px; }
+  .res-modal.practice .res-title { font-size: 24px; }
 
   /* 对战页手机版：立绘缩到上方，题板占满下方 */
   .sf-wrap { padding: 8px 6px 14px; }
@@ -2483,7 +2509,7 @@ window.POEMS = [
     return out;
   }
   function load() {
-    var d = { done: {}, sound: true, last: 0, pk: { fame: 0, streak: 0, bestStreak: 0, wins: 0, losses: 0, draws: 0, sealed: {}, best: {}, read: true, pool: 'learned' } };
+    var d = { done: {}, sound: true, last: 0, pk: { fame: 0, streak: 0, bestStreak: 0, wins: 0, losses: 0, draws: 0, sealed: {}, best: {}, read: true, pool: 'learned', practice: false } };
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
@@ -2496,6 +2522,7 @@ window.POEMS = [
             d.pk.best = normStrMap(o.pk.best, true);
             d.pk.read = o.pk.read !== false;
             d.pk.pool = o.pk.pool === 'all' ? 'all' : 'learned';
+            d.pk.practice = o.pk.practice === true;
           }
         }
       }
@@ -3685,6 +3712,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
 
   /* ---------- 存档读写 ---------- */
   function pkStore() { return GSX().store.pk; }
+  function isPractice() { return pkStore().practice === true; }
   function rankOf(fame) {
     var cur = RANKS[0], next = null;
     for (var i = 0; i < RANKS.length; i++) {
@@ -3750,6 +3778,14 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<div class="pool-switch"><button type="button" data-pool="learned" class="' + (pMode === 'learned' ? 'on' : '') + '">学过的诗</button>' +
       '<button type="button" data-pool="all" class="' + (pMode === 'all' ? 'on' : '') + '">全部 75 首</button></div></div>';
 
+    var practice = isPractice();
+    var practiceBar = '<div class="practice-bar' + (practice ? ' on' : '') + '">' +
+      '<div class="practice-info"><span class="pool-tag">' + (practice ? '练习中' : '练习模式') + '</span><b>' + (practice ? '已开启练习' : '正式对战') + '</b>' +
+      '<span class="pool-desc">' + (practice
+        ? '不限时、不计声望和连胜、不盖印章，答错也没关系，适合宝贝先熟悉擂台与语音作答。'
+        : '答对得声望、争段位和印章；想放松练题、不限时慢慢答，可开启练习模式。') + '</span></div>' +
+      '<button type="button" class="switch-btn' + (practice ? ' on' : '') + '" data-practice="toggle">' + (practice ? '切回正式对战' : '开启练习模式') + '</button></div>';
+
     $('pk').innerHTML =
       '<div class="pk-hero"><div class="bg">' + GSX().scene(66) + '</div><div class="veil"></div>' +
       '<div class="hleft"><div class="pk-kicker">园区诗会 · 五题定胜负</div><h1>诗会擂台</h1>' +
@@ -3762,7 +3798,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<div class="me-stats"><div><b>' + (pk.streak || 0) + '</b><span>当前连胜</span></div><div><b>' + (pk.bestStreak || 0) + '</b><span>最高连胜</span></div><div><b>' + totalGames + '</b><span>已对局</span></div></div>' +
       '<div class="seals"><span>印章 ' + sealedN + ' / 4</span>' + sealBox + '</div>' +
       '</div></div>' +
-      poolBar +
+      poolBar + practiceBar +
       '<div class="sec-head"><h2>四位守擂人</h2><span class="sec-sub">难度递进 · 第一次可以先挑战最左边的阿墨</span></div>' +
       '<div class="pk-grid">' + cards + '</div>' +
       '<div class="rules"><span><b>5 题</b>同题同答</span><span><b>1 分</b>每题答对 1 分</span><span><b>平局</b>比答对题目的总用时</span><span><b>飞花令</b>第 5 题压轴 · 选含令字的诗句</span></div>';
@@ -3783,6 +3819,12 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
         showLobby();
       };
     });
+    var pb = $('pk').querySelector('[data-practice]');
+    if (pb) pb.onclick = function () {
+      GSX().sfx('tap');
+      pkStore().practice = !isPractice(); GSX().save();
+      showLobby();
+    };
   }
 
   /* ================= 开擂 · VS ================= */
@@ -3793,7 +3835,8 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
     showBattleDom();
     var bi = BOSSES.indexOf(boss);
     var vsPool = buildPool(poolMode());
-    $('pkB').innerHTML = '<div class="vs-wrap"><div class="vs-arena">' +
+    var vsPrac = isPractice();
+    $('pkB').innerHTML = '<div class="vs-wrap"><div class="vs-arena' + (vsPrac ? ' practice' : '') + '">' +
       '<div class="bg">' + PA.arenaBg(600, false, true) + '</div><div class="shade"></div>' +
       '<div class="vs-plate left"><b>艾莎公主</b><span>你 · ' + rankOf(pkStore().fame || 0).cur.name + ' · 声望 ' + (pkStore().fame || 0) + '</span></div>' +
       '<div class="vs-plate right"><b>' + boss.name + '</b><span>' + boss.role + ' · ' + star4(boss.stars).replace(/<[^>]+>/g, '') + ' · 每题 ' + boss.sec + ' 秒</span></div>' +
@@ -3802,8 +3845,9 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<div class="vs-mid"><span class="vs-kicker">第 ' + (bi + 1) + ' 位擂主</span>' +
       '<div class="vs-big">VS</div>' +
       '<div class="vs-quote">「' + boss.quote + '」</div>' +
-      '<div class="vs-rules">5 题定胜负 · 前 4 题接句 · 第 5 题飞花令<br><b>语音答题</b>：按住说话，说出你的答案<br><span class="vs-pool">题池：' + vsPool.label + (vsPool.mode === 'all' ? '' : ' · 不出倒接题') + '</span></div>' +
-      '<button class="btn red big vs-go" id="vsGo">开擂！</button>' +
+      '<div class="vs-rules">5 题' + (vsPrac ? '练一练' : '定胜负') + ' · 前 4 题接句 · 第 5 题飞花令<br><b>语音答题</b>：按住说话，说出你的答案<br><span class="vs-pool">题池：' + vsPool.label + (vsPool.mode === 'all' ? '' : ' · 不出倒接题') + '</span>' +
+      (vsPrac ? '<br><span class="vs-practice">练习模式 · 不限时 · 不计声望和连胜</span>' : '') + '</div>' +
+      '<button class="btn ' + (vsPrac ? 'primary' : 'red') + ' big vs-go" id="vsGo">' + (vsPrac ? '开始练习！' : '开擂！') + '</button>' +
       '<div class="vs-ready">预备 —— 三 · 二 · 一</div></div>' +
       '</div></div>';
     $('vsGo').onclick = function () { GSX().sfx('gong'); startMatch(boss); };
@@ -3819,6 +3863,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
     M = {
       boss: boss, qs: [], idx: -1, pScore: 0, oScore: 0, pTime: 0, oTime: 0, combo: 0, maxCombo: 0,
       plog: [], olog: [], used: {}, usedPoems: {}, phase: 'idle', secs: 10, answered: false,
+      practice: isPractice(), reading: false,
       pool: buildPool(poolMode())
     };
     for (var i = 0; i < 4; i++) M.qs.push(genJie(boss, boss.stars >= 3 && (i === 2 || i === 3), M.used, M.usedPoems, M.pool));
@@ -3835,14 +3880,15 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       if (!decideEnd()) { /* 已追加加赛题，继续 */ } else { finishMatch(); return; }
     }
     var q = M.qs[M.idx];
-    q.secs = qSeconds(M.boss, M.idx, q.type);
-    M.answered = false; M.phase = 'ask'; M.qStart = Date.now(); M.lastHeard = '';
+    q.secs = M.practice ? 0 : qSeconds(M.boss, M.idx, q.type);
+    M.secs = q.secs;
+    M.answered = false; M.phase = 'ask'; M.qStart = 0; M.lastHeard = '';
     renderBattle();
-    startTimer(q.secs);
-    setTimeout(function () { if (M && M.phase === 'ask' && M.idx === M.qs.indexOf(q)) readQuestion(false); }, 420);
+    beginQuestion(q);
   }
 
   function decideEnd() {
+    if (M.practice) return true;   /* 练习局固定 5 题，不加赛 */
     var p = M.pScore, o = M.oScore;
     if (p !== o) return true;
     if (Math.abs(M.pTime - M.oTime) > 0.05) return true;
@@ -3855,7 +3901,8 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
 
   /* ---------- 渲染 ---------- */
   function timerHtml(secs, pct) {
-    return '<div class="incense">' +
+    if (M && M.practice) return '<div class="incense free"><span class="tleft"><b>练习模式 · 不限时</b>，慢慢来</span></div>';
+    return '<div class="incense' + (M && M.reading ? ' reading' : '') + '">' +
       '<div class="tbar"><svg class="smoke" style="left:' + pct + '%;top:-31px" viewBox="0 0 20 34" width="20" height="34"><path d="M10 32 C4 25 15 21 9 14 C5 9 13 6 10 1" fill="none" stroke="#B9AE96" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>' +
       '<div class="track"><i style="width:' + pct + '%"></i><b style="left:' + pct + '%"></b></div></div>' +
       '<span class="tleft">还剩 <b>' + secs + '</b> 秒</span></div>';
@@ -3872,12 +3919,13 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       return '<div class="hp ' + cls + '">' + s + '</div>';
     }
     var comboHtml = M.combo >= 2 ? '<span class="hud-combo">' + flameSvg() + '连对 ×' + M.combo + ' · ' + (M.combo >= 3 ? '势如破竹' : '手感正好') + '</span>' : '';
+    var pracTag = M.practice ? '<span class="hud-practice">练习</span>' : '';
     var meNote = M.answered ? '目前答对 <b>' + M.pScore + '</b> 题' : '已得 <b>' + M.pScore + '</b> / 5 分';
     return '<div class="sf-hud" id="sfHud">' +
       '<div class="hud-side me"><div class="hud-av">' + PA.av('you', M.combo >= 2 ? 'happy' : 'normal') + '</div>' +
       '<div class="hud-main"><div class="hud-top"><span class="hud-name">艾莎公主 · 你</span>' + comboHtml + '</div>' +
       seg(M.pScore, 'me') + '<div class="hp-note">' + meNote + '</div></div></div>' +
-      '<div class="hud-mid' + (isFhl || q.sudden ? ' red' : '') + '"><div class="hud-round">' + roundLabel + '</div>' +
+      '<div class="hud-mid' + (isFhl || q.sudden ? ' red' : '') + '"><div class="hud-round">' + pracTag + roundLabel + '</div>' +
       '<div class="hud-score"><b>' + M.pScore + '</b><em>:</em><i>' + M.oScore + '</i></div></div>' +
       '<div class="hud-side foe"><div class="hud-av">' + PA.av(b.id, 'normal') + '</div>' +
       '<div class="hud-main"><div class="hud-top"><span class="hud-name">' + b.role + ' · ' + b.name + '</span></div>' +
@@ -3904,6 +3952,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<div class="q-hint">' + (q.reverse ? '请从下面选出正确的上一句' : '请从下面选出正确的下一句') + '</div></div>';
   }
   function voiceTipDefault() {
+    if (M && M.practice) return '练习模式：不限时、不计声望，按住说话或点选项都可以，慢慢来～';
     if (!SR) return '当前浏览器不支持语音识别，直接点选项或按键盘 1~4 作答也一样快';
     return '语音答题：按住按钮说出答案，识别到会自动选中；也可以直接点选项或键盘 1~4';
   }
@@ -3923,7 +3972,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<div class="voice-bar" id="voiceBar">' +
       '<button class="mic-btn" id="btnMic" type="button">' + micSvg() + '<span id="micLabel">按住说话 · 说出答案</span></button>' +
       '<span class="voice-tip" id="voiceTip">' + voiceTipDefault() + '</span>' +
-      '<div class="voice-right"><button class="btn" id="btnRepeat" type="button">' + spkSvg() + '重读题目</button></div>' +
+      '<div class="voice-right"><button class="btn" id="btnRepeat" type="button">' + spkSvg() + (pkStore().read !== false ? '重读题目' : '朗读本题') + '</button></div>' +
       '</div></div>';
     $('pkB').innerHTML = html;
     Array.prototype.forEach.call($('pkB').querySelectorAll('.pk-opt'), function (btn) {
@@ -3946,6 +3995,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
   function startTimer(secs) {
     if (M.timerId) clearInterval(M.timerId);
     M.secs = secs; M.tEnd = performance.now() + secs * 1000; M.lastTick = Math.ceil(secs);
+    if (M.practice) { updateTimer(secs); return; }
     updateTimer(secs);
     M.timerId = setInterval(function () {
       if (!M) return;
@@ -3960,11 +4010,13 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
   /* ---------- 玩家作答 ---------- */
   function answer(k, viaVoice, timeUp) {
     if (!M || M.phase !== 'ask') return;
-    clearTimer(); stopRec();
-    M.phase = 'judge'; M.answered = true;
+    clearTimer(); stopSpeech(); stopRec();
+    M.phase = 'judge'; M.answered = true; M.reading = false;
     var q = M.qs[M.idx], b = M.boss;
     var ok = !timeUp && k === q.ans;
-    var elapsed = timeUp ? M.secs : Math.min(M.secs, Math.max(0.1, (Date.now() - M.qStart) / 1000));
+    var elapsed = timeUp ? (M.secs || 0) : (M.practice
+      ? Math.max(0.1, (Date.now() - (M.qStart || Date.now())) / 1000)
+      : Math.min(M.secs, Math.max(0.1, (Date.now() - (M.qStart || Date.now())) / 1000)));
     M.answered = true;
 
     var btns = $('pkB').querySelectorAll('.pk-opt');
@@ -4056,7 +4108,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
     var q = M.qs[M.idx], b = M.boss;
     var ok = Math.random() < b.rate;
     var t = r2(1.6 + Math.random() * 3.2);
-    if (t > M.secs - 0.3) t = Math.max(1.1, M.secs - 0.5);
+    if (!M.practice && t > M.secs - 0.3) t = Math.max(1.1, M.secs - 0.5);
     if (ok) { M.oScore++; M.oTime += t; }
     M.olog[M.idx] = { ok: ok, t: t };
     var mood = ok ? 'normal' : b.failMood;
@@ -4096,12 +4148,48 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       '<span class="word">' + word + '</span></div>';
   }
 
+  function reportRows() {
+    var html = '<div class="rep-row head"><span></span><span></span><span>题目</span><span>你</span><span>对手</span></div>';
+    M.qs.forEach(function (q, i) {
+      var pl = M.plog[i] || { ok: false, t: 0, timeout: true }, ol = M.olog[i] || { ok: false, t: 0 };
+      var type = q.sudden ? '加赛' : (q.type === 'fhl' ? '飞花令' : (q.reverse ? '倒接' : '接句'));
+      var tCls = q.sudden ? ' sd' : (q.type === 'fhl' ? ' red' : '');
+      html += '<div class="rep-row"><span class="rep-no">' + (i + 1) + '</span><span class="rep-type' + tCls + '">' + type + '</span>' +
+        '<span class="rep-q">' + q.report + '</span>' +
+        '<span class="rep-mark ' + (pl.ok ? 'ok' : 'bad') + '">' + (pl.ok ? '✓' : '✗') + '<i>' + (pl.timeout ? '超时' : fmt1(pl.t) + ' 秒') + '</i></span>' +
+        '<span class="rep-mark ' + (ol.ok ? 'ok' : 'bad') + '">' + (ol.ok ? '✓' : '✗') + '<i>' + fmt1(ol.t) + ' 秒</i></span></div>';
+    });
+    return html;
+  }
   /* ================= 结算 ================= */
   function finishMatch() {
     if (!M) return;
     clearTimer(); stopRec(); stopSpeech();
     M.phase = 'done';
     var b = M.boss, p = M.pScore, o = M.oScore, res;
+    if (M.practice) {
+      var praise = p >= 4 ? '太棒啦！这几句背得又准又熟！' : (p >= 2 ? '练得真不错，再多读两遍就更熟啦～' : '没关系，跟着读一遍，再来一次就更厉害啦～');
+      var rewards = '<div class="reward"><span class="k">答对</span><span class="v green">' + p + ' / ' + M.qs.length + '</span><span class="s">不限时 · 答错不扣分</span></div>' +
+        '<div class="reward"><span class="k">声望</span><span class="v green">不变</span><span class="s">不计声望、连胜与印章</span></div>';
+      $('pkB').innerHTML = '<div class="rmask" id="resMask"><div class="res-modal practice">' +
+        '<div class="res-stamp draw">练</div>' +
+        '<div class="res-head"><div class="res-kicker">练习局 · ' + b.role + ' ' + b.name + '</div>' +
+        '<div class="res-title">' + praise + '</div>' +
+        '<div class="res-vs">你答对<b>' + p + '</b>题<i>·</i>' + b.name + '答对<b class="opp">' + o + '</b>题' +
+        '<span class="res-vs-note">五题练一练 · 不限时 · 不计声望与连胜</span></div></div>' +
+        '<div class="res-body"><div class="res-left"><div class="rep-head"><b>五题战报</b><span>每题 1 分 · 你 ✓ ' + p + ' 题 · ' + b.name + ' ✓ ' + o + ' 题</span></div>' + reportRows() + '</div>' +
+        '<div class="res-right"><div class="lost-box"><div class="lost-av">' + PA.av(b.id, 'happy') + '</div><div><div class="lost-bubble">慢慢来，多练几遍，诗句就记牢啦！</div><div class="lost-name">' + b.role + ' · ' + b.name + '</div></div></div>' +
+        '<div class="reward-row">' + rewards + '</div>' +
+        '<div class="fame-line"><span>练习提示</span><div class="bar"><i style="width:100%"></i></div><b>想正式比一比，回大厅关闭「练习模式」即可</b></div>' +
+        '</div></div>' +
+        '<div class="res-btns"><button class="btn primary big" id="resAgain">再练一局</button><button class="btn ghost big" id="resLobby">回擂台大厅</button></div>' +
+        '</div></div>';
+      if (p >= 4) { GSX().sfx('win'); GSX().confetti(); } else GSX().sfx('ok');
+      $('resAgain').onclick = function () { GSX().sfx('tap'); GSX().stopConfetti(); stopSpeech(); startMatch(b); };
+      $('resLobby').onclick = function () { GSX().sfx('tap'); showLobby(); };
+      speak('练习完成，你答对了' + p + '题。' + praise);
+      return;
+    }
     var tieByTime = false;
     if (p > o) res = 'win';
     else if (p < o) res = 'lose';
@@ -4130,16 +4218,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
 
     var rk = rankOf(pk.fame), sealedN = BOSSES.filter(function (x) { return pk.sealed[x.id]; }).length;
     var extraN = M.qs.length - 5;
-    var rows = '<div class="rep-row head"><span></span><span></span><span>题目</span><span>你</span><span>对手</span></div>';
-    M.qs.forEach(function (q, i) {
-      var pl = M.plog[i] || { ok: false, t: 0, timeout: true }, ol = M.olog[i] || { ok: false, t: 0 };
-      var type = q.sudden ? '加赛' : (q.type === 'fhl' ? '飞花令' : (q.reverse ? '倒接' : '接句'));
-      var tCls = q.sudden ? ' sd' : (q.type === 'fhl' ? ' red' : '');
-      rows += '<div class="rep-row"><span class="rep-no">' + (i + 1) + '</span><span class="rep-type' + tCls + '">' + type + '</span>' +
-        '<span class="rep-q">' + q.report + '</span>' +
-        '<span class="rep-mark ' + (pl.ok ? 'ok' : 'bad') + '">' + (pl.ok ? '✓' : '✗') + '<i>' + (pl.timeout ? '超时' : fmt1(pl.t) + ' 秒') + '</i></span>' +
-        '<span class="rep-mark ' + (ol.ok ? 'ok' : 'bad') + '">' + (ol.ok ? '✓' : '✗') + '<i>' + fmt1(ol.t) + ' 秒</i></span></div>';
-    });
+    var rows = reportRows();
 
     var bossMood = res === 'win' ? b.loseMood : (res === 'draw' ? 'normal' : b.winMood);
     var bossLine = res === 'win' ? b.loseLine : (res === 'draw' ? '平局！后生可畏，再战一局如何？' : b.winLine);
@@ -4200,27 +4279,68 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
   function clearRecGuard() { if (recGuard) { clearTimeout(recGuard); recGuard = null; } }
 
   function ttsOn() { return !!(pkStore() && pkStore().read !== false) && !!window.speechSynthesis; }
-  function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { } }
-  function speak(text) {
-    if (!window.speechSynthesis || !ttsOn()) return;
+  var speakSeq = 0, readGuard = null, lastReadText = '';
+  function clearReadGuard() { if (readGuard) { clearTimeout(readGuard); readGuard = null; } }
+  function stopSpeech() { speakSeq++; clearReadGuard(); try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { } }
+  /* 朗读完成（onend/onerror 或超时兜底）后才触发 onDone，供「读完再计时」使用 */
+  function speak(text, onDone) {
+    if (!ttsOn()) { if (onDone) onDone(); return false; }
+    var seq = ++speakSeq;
+    clearReadGuard();
+    lastReadText = text;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1.05;
+      u.lang = 'zh-CN'; u.rate = 1.02; u.pitch = 1.05;
+      var fired = false;
+      function done() {
+        if (fired || seq !== speakSeq) return;
+        fired = true; clearReadGuard();
+        if (onDone) onDone();
+      }
+      u.onend = done; u.onerror = done;
       window.speechSynthesis.speak(u);
-    } catch (e) { }
+      /* 个别安卓 / 无音频输出内核不发 onend，按字数给一个兜底时限 */
+      readGuard = setTimeout(done, Math.min(16000, 2000 + text.length * 210));
+      return true;
+    } catch (e) { if (onDone && seq === speakSeq) onDone(); return false; }
   }
-  function readQuestion(force) {
-    if (!M) return;
-    if (!force && !ttsOn()) return;
-    if (!window.speechSynthesis) { setVoiceTip('这个浏览器不支持朗读，直接看题作答吧', true); return; }
-    var q = M.qs[M.idx], text;
-    if (q.type === 'fhl') text = '飞花令！令字是，' + q.char + '。下面哪一句诗里有' + q.char + '字？';
-    else if (q.reverse) text = '选出上一句。下句是：' + q.prompt + '。';
-    else text = '选出下一句。上句是：' + q.prompt + '。';
-    if (q.sudden) text = '加赛题。' + text;
-    stopSpeech();
-    setTimeout(function () { if (M && M.qs[M.idx] === q && M.phase === 'ask') speak(text); }, 60);
+  function questionText(q, withOptions) {
+    var text;
+    if (q.type === 'fhl') text = (q.sudden ? '加赛题。' : '飞花令！') + '令字是' + q.char + '。下面哪一句诗里有' + q.char + '字？';
+    else text = (q.sudden ? '加赛题。' : '') + (q.reverse ? '选出上一句。下句是，' : '选出下一句。上句是，') + q.prompt + '。';
+    if (withOptions) ['第一个', '第二个', '第三个', '第四个'].forEach(function (no, i) { text += no + '，' + q.options[i] + '。'; });
+    return text;
+  }
+  function markReading(on) {
+    if (M) M.reading = !!on;
+    var inc = document.querySelector('#pkB .incense');
+    if (!inc || (M && M.practice)) return;
+    inc.classList.toggle('reading', !!on);
+    var lb = inc.querySelector('.tleft');
+    if (lb) lb.innerHTML = on ? '正在读题和选项…听完开始计时' : '还剩 <b>' + Math.ceil(M.secs) + '</b> 秒';
+  }
+  /* 每题：先朗读题干 + 四个选项，读完再启动倒计时；练习模式同样先读题，但不倒计时 */
+  function beginQuestion(q) {
+    var expected = q, started = false;
+    function go() {
+      if (!M || M.qs[M.idx] !== expected || M.phase !== 'ask' || M.answered || started) return;
+      started = true;
+      markReading(false);
+      M.qStart = Date.now();
+      startTimer(expected.secs);
+      setVoiceTip(voiceTipDefault());
+    }
+    if (ttsOn()) {
+      markReading(true);
+      setVoiceTip('正在读题和选项…听完' + (M.practice ? '就可以慢慢作答啦' : '开始计时，不着急'));
+      if (!speak(questionText(expected, true), go)) go();
+    } else go();
+  }
+  function readQuestion() {
+    if (!M || M.phase !== 'ask') return;
+    if (!ttsOn()) { setVoiceTip('朗读已关闭，可在右上角开启；直接点选项或按住说话作答', true); return; }
+    speak(questionText(M.qs[M.idx], true));
   }
   function setVoiceTip(text, warn) {
     var tip = $('voiceTip'); if (!tip) return;
@@ -4355,7 +4475,23 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
     btn.addEventListener('touchend', function (e) { e.preventDefault(); if (listening) stopRec(true); }, { passive: false });
     btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     btn.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
-    var rep = $('btnRepeat'); if (rep) rep.onclick = function () { stopSpeech(); readQuestion(true); };
+    var rep = $('btnRepeat'); if (rep) rep.onclick = function () {
+      if (!M || M.phase !== 'ask' || M.answered) return;
+      var q = M.qs[M.idx], expected = q;
+      var hadTimer = !!M.timerId, remain = hadTimer ? Math.max(1, (M.tEnd - performance.now()) / 1000) : q.secs;
+      if (hadTimer) clearTimer();
+      var spent = M.qStart ? Math.max(0, (Date.now() - M.qStart) / 1000) : 0;
+      markReading(true);
+      setVoiceTip('正在重读题和选项…听完继续计时');
+      var ok = speak(questionText(q, true), function () {
+        if (!M || M.qs[M.idx] !== expected || M.phase !== 'ask' || M.answered) return;
+        markReading(false);
+        M.qStart = Date.now() - spent * 1000;
+        startTimer(remain);
+        setVoiceTip(voiceTipDefault());
+      });
+      if (!ok) { markReading(false); if (hadTimer) startTimer(remain); setVoiceTip('朗读已关闭，可在右上角开启自动朗读', true); }
+    };
   }
 
   /* ---------- 清理 ---------- */
@@ -4383,7 +4519,7 @@ window.PKART = { av: av, fighter: fighterOf, arenaBg: arenaBg };
       }
     });
   }
-  window.PK = { showLobby: showLobby, stop: stop, _debug: function () { return M; }, _match: matchOption, _buildPool: buildPool, _genJie: genJie, _genFHL: genFHL, _voice: function () { return { listening: listening, recSeq: recSeq, hasRec: !!rec }; } };
+  window.PK = { showLobby: showLobby, stop: stop, _debug: function () { return M; }, _match: matchOption, _buildPool: buildPool, _genJie: genJie, _genFHL: genFHL, _voice: function () { return { listening: listening, recSeq: recSeq, hasRec: !!rec }; }, _lastRead: function () { return lastReadText; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
