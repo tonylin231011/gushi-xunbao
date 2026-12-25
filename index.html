@@ -967,7 +967,7 @@ button, .card, .pk-card, .opt, .opt-card, .pcard { touch-action: manipulation; -
   /* 对战：HUD + 舞台 + 选项 + 判定条 + 麦克风同屏可见 */
   .sf-wrap { padding-top: 6px; padding-bottom: 8px; }
   .sf-hud { padding: 5px 10px; }
-  .sf-stage { height: clamp(240px, calc(100vh - 372px), 420px); margin-top: 7px; height: clamp(240px, calc(100dvh - 372px), 420px); }
+  .sf-stage { height: clamp(240px, calc(100vh - 382px), 420px); margin-top: 7px; height: clamp(240px, calc(100dvh - 382px), 420px); }
   .sf-fighter { width: 210px; height: 296px; bottom: 14px; }
   .sf-fighter.me { left: 24px; }
   .sf-fighter.foe { right: 24px; }
@@ -991,6 +991,85 @@ button, .card, .pk-card, .opt, .opt-card, .pcard { touch-action: manipulation; -
   .res-modal { padding: 12px 16px; }
   .res-title { font-size: 38px; }
   .res-btns { position: sticky; bottom: 0; background: #FFFDF6; padding-top: 8px; }
+}
+
+/* --- 平板擂台大厅：横竖屏一屏内看全四位擂主与题池，不用上下滑 --- */
+@media (min-width: 721px) and (max-width: 1400px) {
+  #pkWrap { padding-top: 8px; padding-bottom: 8px; }
+  .pk-hero { flex-direction: row; min-height: 0; border-radius: 18px; }
+  .pk-hero .veil { background: linear-gradient(90deg, rgba(255, 247, 232, .97) 0%, rgba(255, 247, 232, .9) 45%, rgba(255, 247, 232, .2) 80%, rgba(255, 247, 232, .05) 100%); }
+  .pk-hero .hleft { padding: 10px 10px 10px 18px; }
+  .pk-kicker { font-size: 11px; padding: 1px 9px; }
+  .pk-hero h1 { font-size: 28px; letter-spacing: 3px; line-height: 1.2; margin: 3px 0 2px; }
+  .pk-hero p { font-size: 12px; line-height: 1.4; }
+  .how { margin-top: 6px; gap: 5px; }
+  .how span { font-size: 11px; padding: 2px 7px 2px 4px; }
+  .how i { width: 16px; height: 16px; font-size: 10px; }
+  .pk-hero .hright { width: 250px; margin: 8px; padding: 8px 10px; border-radius: 14px; }
+  .me-top { gap: 8px; }
+  .me-av { width: 36px; height: 36px; }
+  .me-hi, .me-rank { font-size: 11px; line-height: 1.3; }
+  .me-rank b { font-size: 16px; }
+  .fame-row { margin-top: 4px; font-size: 11px; }
+  .fame-row b { font-size: 18px; }
+  .fame-row .next { font-size: 10.5px; }
+  .me-stats { margin-top: 4px; gap: 12px; }
+  .me-stats > div > b { font-size: 16px; }
+  .me-stats > div > span { font-size: 10.5px; }
+  .seals { margin-top: 4px; gap: 3px; }
+  .seals > span:first-child { font-size: 10.5px; }
+  .seal.sm { width: 24px; height: 24px; font-size: 9px; border-radius: 6px; }
+
+  .pool-bar { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 8px; margin-top: 7px; padding: 6px 10px; border-radius: 13px; }
+  .pool-bar .pool-info { flex: 1; display: flex; align-items: center; flex-wrap: nowrap; gap: 4px 8px; min-width: 0; }
+  .pool-tag { font-size: 10.5px; padding: 1px 7px; }
+  .pool-bar b, .practice-bar b { font-size: 15px; white-space: nowrap; }
+  .pool-desc, .pool-names, .practice-bar .pool-desc { flex-basis: auto; font-size: 11px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pool-bar .pool-info .pool-desc { max-width: 46%; }
+  .pool-switch { padding: 2px; }
+  .pool-switch button { height: 28px; padding: 0 10px; font-size: 12px; }
+  .vs-pool { font-size: 10.5px; margin-top: 0; }
+
+  .practice-bar { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 8px; margin-top: 6px; padding: 5px 10px; border-radius: 13px; }
+  .practice-info { flex: 1; flex-wrap: nowrap; min-width: 0; gap: 4px 8px; }
+  .practice-bar .pool-desc { max-width: 55%; }
+  .switch-btn { align-self: center; flex: none; height: 30px; padding: 0 10px; font-size: 12px; }
+  .vs-practice { font-size: 10.5px; margin-top: 0; }
+
+  .sec-head { margin: 8px 2px 6px; }
+  .sec-head h2 { font-size: 21px; line-height: 1.25; }
+  .sec-sub { font-size: 12px; }
+  .pk-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pk-card { padding: 8px 10px 9px; border-radius: 14px; }
+  .pk-card .ribbon { left: 8px; top: 8px; font-size: 10px; padding: 1px 6px; }
+  .pk-card .diff { right: 6px; top: 5px; font-size: 12px; }
+  .pk-card .stage { height: 70px; margin-bottom: 4px; border-radius: 11px; }
+  .pk-card .avatar { width: 66px; height: 66px; margin-top: 2px; }
+  .pk-card .role { font-size: 10.5px; line-height: 1.3; }
+  .pk-card .nm { font-size: 19px; letter-spacing: 1px; line-height: 1.25; }
+  .pk-card .quote { font-size: 10.5px; line-height: 1.35; min-height: 28px; margin-top: 2px; }
+  .pk-card .chips { margin-top: 4px; gap: 4px; }
+  .pk-card .chips span { font-size: 10px; padding: 1px 5px; }
+  .pk-card .foot { margin-top: 5px; padding-top: 5px; gap: 5px; }
+  .pk-card .best { font-size: 10.5px; line-height: 1.3; }
+  .pk-card .best b { font-size: 10px; }
+  .pk-card .foot .btn.sm { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+  .pk-card .foot .seal.sm { width: 24px; height: 24px; font-size: 9px; }
+  .rules { margin-top: 7px; gap: 6px; }
+  .rules span { font-size: 11px; padding: 4px 9px; }
+  .rules b { font-size: 14px; }
+}
+
+/* --- 矮屏平板（如 982×678 / 1024×768）：大厅再收紧约 25px --- */
+@media (min-width: 721px) and (max-height: 720px) {
+  .pk-hero .hleft { padding: 8px 10px 8px 16px; }
+  .pk-hero h1 { font-size: 25px; }
+  .pk-hero p { font-size: 11.5px; }
+  .pk-hero .hright { width: 230px; margin: 6px; padding: 6px 9px; }
+  .pk-card .stage { height: 58px; }
+  .pk-card .avatar { width: 56px; height: 56px; }
+  .pk-card .quote { min-height: 26px; }
+  .rules { margin-top: 5px; }
 }
 
 </style>
