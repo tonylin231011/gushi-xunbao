@@ -168,6 +168,60 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .cover .no { font-family: var(--kai); font-size: 40px; fill: #CFC6AC; text-anchor: middle; }
 .cover .qm { font-family: var(--kai); font-size: 18px; fill: #D8D0B8; text-anchor: middle; }
 .pz-foot { margin-top: 10px; text-align: center; font-size: 14px; color: var(--ink2); }
+.pz-replay { text-align: center; margin-top: 12px; }
+
+/* ---------- 闯关页紧凑自适应：按题数与屏高排布，长诗也不用下滑 ---------- */
+#level {
+  --lv-n: 4;
+  --row-h: clamp(30px, calc((100vh - 356px) / var(--lv-n)), 54px);
+}
+@supports (height: 100dvh) {
+  #level { --row-h: clamp(30px, calc((100dvh - 356px) / var(--lv-n)), 54px); }
+}
+body.in-level .wrap { padding-top: 10px; padding-bottom: 10px; }
+body.in-level .level { gap: 14px; }
+body.in-level .panel { padding: 12px 16px; }
+body.in-level .poem-head { padding-bottom: 5px; margin-bottom: 6px; }
+body.in-level .poem-head .t { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; letter-spacing: 2px; }
+body.in-level .poem-head .a { font-size: 13px; line-height: 1.35; margin-top: 1px; }
+body.in-level .poem-head .q { margin-top: 3px; padding: 1px 10px; font-size: 12px; line-height: 1.4; }
+body.in-level .lines { gap: 3px; }
+body.in-level .line {
+  font-size: calc(var(--row-h) * .60);
+  line-height: 1.12;
+  min-height: var(--row-h);
+  padding: 1px 6px;
+}
+body.in-level .blank {
+  width: calc(var(--row-h) * .72);
+  height: calc(var(--row-h) * .72);
+  margin: 0 2px;
+  border-radius: 8px;
+  font-size: inherit;
+}
+body.in-level .ask { margin: 5px 0 4px; font-size: 14px; line-height: 1.35; }
+body.in-level .ask b { font-size: 18px; }
+body.in-level .opts { gap: 10px; }
+body.in-level .opt {
+  min-height: clamp(52px, 7.5vh, 70px);
+  font-size: clamp(26px, 4vh, 34px);
+}
+body.in-level .msg { min-height: 22px; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+body.in-level .tip { display: none; }
+body.in-level .pz-head { margin-bottom: 8px; }
+body.in-level .pz-head .h { font-size: 20px; }
+body.in-level .pz-foot { margin-top: 8px; font-size: 13px; }
+body.in-level .pz-replay { margin-top: 8px; }
+body.in-level .pz-replay .btn { min-height: 40px; }
+
+/* 横屏平板 / 短高宽屏：拼图按可用高度限宽，右侧面板也不撑出屏幕 */
+@media (min-width: 901px) and (max-height: 900px) {
+  body.in-level .level > .panel:last-child { position: static; }
+  body.in-level .pz-wrap { width: min(100%, calc(100vh - 196px)); margin: 0 auto; }
+  @supports (height: 100dvh) {
+    body.in-level .pz-wrap { width: min(100%, calc(100dvh - 196px)); }
+  }
+}
 
 /* ---------- 通关弹窗 ---------- */
 .mask { position: fixed; inset: 0; z-index: 60; background: rgba(60, 54, 40, .5); display: grid; place-items: center; padding: 16px; animation: fade .25s; }
@@ -992,7 +1046,7 @@ button, .card, .pk-card, .opt, .opt-card, .pcard { touch-action: manipulation; -
         <div class="pz-head"><span class="h" id="pzTitle"></span><span class="s" id="pzSub"></span></div>
         <div class="pz-wrap" id="pzWrap"></div>
         <div class="pz-foot">每答对一句，就点亮一块拼图；答错可以重来。</div>
-        <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="btnReplay">重玩本关</button></div>
+        <div class="pz-replay"><button class="btn ghost" id="btnReplay">重玩本关</button></div>
       </div>
     </div>
   </section>
@@ -2714,6 +2768,7 @@ window.POEMS = [
   /* ---------- 顶栏与模式切换 ---------- */
   function setTopbar(kind) {
     topKind = kind;
+    document.body.classList.toggle('in-level', kind === 'level');
     var tt = $('topTreasure'), tp = $('topPk');
     $('btnSound').textContent = store.sound ? '声音：开' : '声音：关';
     $('btnRead').textContent = store.pk.read !== false ? '朗读：开' : '朗读：关';
@@ -2855,6 +2910,7 @@ window.POEMS = [
 
   function renderLevel() {
     var p = state.poem, n = p.l.length;
+    $('level').style.setProperty('--lv-n', n);
     $('lvTitle').textContent = '第 ' + state.n + ' 关 / 共 75 关';
     $('lvName').textContent = p.t;
     $('lvAuthor').textContent = '［' + p.d + '］' + p.a;
