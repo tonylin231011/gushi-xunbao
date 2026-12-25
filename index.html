@@ -80,7 +80,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .hero p { margin: 0; color: var(--ink2); font-size: 15px; }
 .hero .right { flex: 0 1 380px; min-width: 260px; }
 .rank { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.rank .badge { font-family: var(--kai); font-size: 22px; color: var(--red); background: #FFF3E8; border: 1px dashed #E8C3A8; border-radius: 14px; padding: 6px 14px; }
+.rank .badge { font-family: var(--kai); font-size: 22px; color: var(--red); background: #FFF3E8; border: 1px dashed #E8C3A8; border-radius: 14px; padding: 6px 14px; white-space: nowrap; }
 .rank .num { font-size: 15px; color: var(--ink2); }
 .bar { height: 16px; border-radius: 10px; background: #E9E2CF; overflow: hidden; }
 .bar > i { display: block; height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, var(--g400), var(--g600)); transition: width .5s; }
@@ -100,17 +100,21 @@ button { font-family: inherit; cursor: pointer; border: none; }
   min-height: 138px; display: flex; flex-direction: column;
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(90, 80, 50, .14); border-color: var(--g400); }
-.card .no { position: absolute; right: 12px; top: 10px; font-size: 13px; color: #B9B29C; font-weight: 700; }
-.card .t { font-family: var(--kai); font-size: 22px; color: var(--ink); margin: 2px 44px 2px 0; line-height: 1.3; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; margin-bottom: 2px; }
+.card .no { font-size: 12.5px; color: #A8A08B; font-weight: 600; }
+.done-badge { font-size: 12.5px; font-weight: 700; color: #fff; background: var(--g600); border-radius: 999px; padding: 1px 10px; line-height: 1.6; letter-spacing: .5px; box-shadow: 0 2px 6px rgba(94, 154, 92, .3); }
+.card .t { font-family: var(--kai); font-size: 22px; color: var(--ink); margin: 0 0 2px; line-height: 1.3; }
 .card .a { font-size: 13px; color: var(--ink2); }
-.card .l { font-family: var(--kai); font-size: 15px; color: #9A947F; margin-top: 8px; line-height: 1.5; }
-.card .foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink2); }
+.card .l { font-family: var(--kai); font-size: 15px; color: #8E8873; margin-top: 5px; line-height: 1.45; }
+.card .foot { margin-top: auto; padding-top: 7px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink2); }
 .stars { letter-spacing: 2px; color: #DAD3BF; font-size: 17px; }
 .stars b { color: var(--gold); font-weight: 400; }
-.card.done { background: linear-gradient(160deg, #F6FBF2, #FFFFFF); border-color: var(--g200); }
-.card.done .t { color: var(--g700); }
+.card.done { background: linear-gradient(165deg, #DDF0D3 0%, #F3FAEE 100%); border: 2px solid #83B97A; }
+.card.done .t { color: #2B693A; font-size: 23px; font-weight: 700; }
+.card.done .no { color: var(--g700); }
+.card.done .foot .sc { color: #2E6E3A; font-weight: 700; }
 .card.next { border: 2px solid var(--gold); box-shadow: 0 6px 18px rgba(232, 169, 58, .25); }
-.card .tag { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--g600); background: var(--g50); border-radius: 8px; padding: 1px 8px; }
+.card .tag { align-self: flex-start; margin-top: 4px; font-size: 11.5px; line-height: 1.4; color: #3B7A44; background: #CFEAC5; border-radius: 7px; padding: 1px 8px; }
 
 /* ---------- 闯关页 ---------- */
 .level { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
@@ -1099,9 +1103,9 @@ button, .card, .pk-card, .opt, .opt-card, .pcard { touch-action: manipulation; -
   <section id="home">
     <div class="hero" id="hero"></div>
     <div class="tabs">
-      <button class="tab on" data-f="all">全部</button>
+      <button class="tab on" data-f="all">全部 75</button>
       <button class="tab" data-f="todo">未通关</button>
-      <button class="tab" data-f="done">已通关</button>
+      <button class="tab" data-f="done">✓ 已学</button>
       <span class="count" id="count"></span>
     </div>
     <div class="grid" id="grid"></div>
@@ -2943,21 +2947,24 @@ window.POEMS = [
       if (filter === 'done') return !!store.done[p.n];
       return true;
     });
-    $('count').textContent = '共 ' + list.length + ' 首';
+    $('count').textContent = '已学 ' + done + ' / ' + total + ' 首 · 当前显示 ' + list.length + ' 首';
     var box = $('grid'); box.innerHTML = '';
     list.forEach(function (p) {
       var d = store.done[p.n];
       var c = el('button', 'card' + (d ? ' done' : '') + (p.n === next ? ' next' : ''));
-      c.innerHTML = '<span class="no">' + p.n + '</span>' +
+      c.innerHTML = '<div class="card-top"><span class="no">第 ' + p.n + ' 关</span>' + (d ? '<span class="done-badge">✓ 已学</span>' : '') + '</div>' +
         '<div class="t">' + p.t + '</div><div class="a">［' + p.d + '］' + p.a + '</div>' +
         '<div class="l">' + p.l[0] + '</div>' +
+        (d ? '<div class="tag">称号 · ' + p.k + '</div>' : '') +
         '<div class="foot"><span class="stars">' + starsHtml(d ? d.stars : 0) + '</span>' +
-        (d ? '<span style="margin-left:auto">' + d.score + ' 分</span>' : '<span style="margin-left:auto">' + p.l.length + ' 块拼图</span>') + '</div>' +
-        (d ? '<span class="tag">' + p.k + '</span>' : '');
+        (d ? '<span class="sc" style="margin-left:auto">' + d.score + ' 分</span>' : '<span style="margin-left:auto">' + p.l.length + ' 块拼图</span>') + '</div>';
       c.onclick = function () { sfx('tap'); startLevel(p.n); };
       box.appendChild(c);
     });
     document.querySelectorAll('.tab').forEach(function (t) {
+      if (t.dataset.f === 'all') t.textContent = '全部 ' + total;
+      else if (t.dataset.f === 'todo') t.textContent = '未通关 ' + (total - done);
+      else if (t.dataset.f === 'done') t.textContent = '✓ 已学 ' + done;
       t.classList.toggle('on', t.dataset.f === filter);
       t.onclick = function () { filter = t.dataset.f; renderHome(); };
     });
