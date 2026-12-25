@@ -811,6 +811,134 @@ button { font-family: inherit; cursor: pointer; border: none; }
   .res-btns .btn.big { min-height: 48px; font-size: 15px; padding: 0 14px; border-radius: 14px; }
 }
 
+/* ================= 平板专门适配（竖屏双栏 / 横屏一屏内） ================= */
+/* 触摸与刘海安全区 */
+body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, .card, .pk-card, .opt, .opt-card, .pcard { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.topbar { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.wrap, .sf-wrap, .vs-wrap { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+
+/* --- 竖屏平板 721~1040：不再当手机排单栏，恢复寻宝双栏，PK 铺满竖屏 --- */
+@media (min-width: 721px) and (max-width: 1040px) and (orientation: portrait) {
+  /* 寻宝闯关：题目与拼图并排，一屏看全 */
+  .level { grid-template-columns: 1.04fr 1fr; gap: 16px; }
+  .level > .panel:last-child { position: sticky; top: 78px; }
+  .panel { padding: 18px 18px; }
+  .poem-head .t { font-size: 32px; }
+  .line { font-size: 24px; }
+  .blank { width: 44px; height: 44px; font-size: 24px; }
+  .opt { min-height: 80px; font-size: 32px; }
+  @media (max-width: 780px) {
+    .line { font-size: 21px; letter-spacing: 0; }
+    .blank { width: 40px; height: 40px; font-size: 21px; }
+    .opt { min-height: 74px; font-size: 30px; }
+  }
+
+  /* 擂台大厅：横向 hero + 紧凑题池/练习条，第一排擂主更早出现 */
+  .pk-hero { flex-direction: row; min-height: 210px; }
+  .pk-hero .hleft { padding: 18px 8px 18px 24px; }
+  .pk-hero h1 { font-size: 40px; margin: 6px 0 4px; }
+  .pk-hero p { font-size: 14.5px; }
+  .pk-hero .hright { width: 300px; margin: 12px; padding: 12px 14px; }
+  .pool-bar { flex-direction: row; align-items: center; flex-wrap: wrap; margin-top: 10px; padding: 9px 14px; }
+  .pool-bar .pool-info { flex: 1 1 60%; }
+  .pool-desc, .pool-names { flex-basis: 100%; font-size: 12px; }
+  .practice-bar { flex-direction: row; align-items: center; margin-top: 8px; padding: 9px 14px; }
+  .practice-bar .pool-desc { font-size: 12px; }
+  .switch-btn { align-self: center; flex: none; }
+  .pk-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pk-card .stage { height: 116px; }
+  .pk-card .avatar { width: 104px; height: 104px; }
+  .pk-card .quote { min-height: 32px; font-size: 12.5px; }
+
+  /* VS 与对战：用足竖屏高度、放大字样与触控目标 */
+  .vs-arena { height: min(62vh, 620px); }
+  .vs-side { width: min(30vw, 300px); height: min(42vh, 420px); }
+  .sf-wrap { padding: 12px 18px 20px; }
+  .sf-stage { height: clamp(420px, 48vh, 600px); }
+  .sf-fighter { width: clamp(210px, 26vw, 260px); height: clamp(280px, 34vh, 380px); }
+  .sf-board { width: min(560px, calc(100% - 20px)); }
+  .sf-board .q-upper { font-size: 34px; }
+  .opt-card { min-height: 78px; font-size: 25px; }
+  .opts4 { gap: 12px; margin-top: 12px; }
+  .mic-btn { height: 58px; font-size: 17px; }
+  .voice-right .btn { min-height: 48px; font-size: 15px; }
+  .voice-tip { font-size: 13px; }
+  .verdict { padding: 10px 14px; }
+}
+
+/* --- 横屏平板 / 短高宽屏 ≥900 宽、≤900 高：所有操作压进一屏，不滚屏 --- */
+@media (min-width: 900px) and (max-height: 900px) and (orientation: landscape) {
+  /* 大厅：首屏就能看到四位擂主与挑战按钮 */
+  .pk .wrap, #pk .wrap { padding-top: 10px; }
+  .pk-hero { min-height: 0; }
+  .pk-hero .hleft { padding: 12px 10px 12px 22px; }
+  .pk-hero h1 { font-size: 34px; letter-spacing: 4px; margin: 4px 0; }
+  .pk-hero p { font-size: 13px; }
+  .how { margin-top: 8px; gap: 6px; }
+  .how span { font-size: 12px; padding: 2px 9px 2px 4px; }
+  .how i { width: 18px; height: 18px; font-size: 11px; }
+  .pk-hero .hright { width: 300px; margin: 8px; padding: 8px 12px; }
+  .me-av { width: 44px; height: 44px; }
+  .me-rank b { font-size: 18px; }
+  .fame-row { margin-top: 6px; }
+  .fame-row b { font-size: 21px; }
+  .me-stats { margin-top: 6px; gap: 18px; }
+  .me-stats > div > b { font-size: 19px; }
+  .seals { margin-top: 6px; }
+  .seal.sm { width: 28px; height: 28px; font-size: 10px; }
+  .pool-bar { flex-direction: row; align-items: center; margin-top: 8px; padding: 7px 12px; }
+  .pool-bar .pool-info { flex: 1; display: flex; align-items: center; gap: 6px 10px; }
+  .pool-bar b, .practice-bar b { font-size: 16px; }
+  .pool-desc, .pool-names, .practice-bar .pool-desc { flex-basis: auto; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pool-bar .pool-info .pool-desc { max-width: 52%; }
+  .practice-bar { margin-top: 6px; padding: 6px 12px; }
+  .switch-btn { height: 32px; font-size: 13px; }
+  .sec-head { margin-top: 10px; margin-bottom: 8px; }
+  .pk-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .pk-card { padding: 10px 12px 12px; border-radius: 16px; }
+  .pk-card .stage { height: 90px; margin-bottom: 6px; }
+  .pk-card .avatar { width: 84px; height: 84px; }
+  .pk-card .nm { font-size: 22px; }
+  .pk-card .quote { font-size: 11.5px; min-height: 28px; margin-top: 2px; }
+  .pk-card .chips { margin-top: 5px; }
+  .pk-card .foot { margin-top: 5px; padding-top: 5px; }
+  .rules { margin-top: 10px; }
+
+  /* VS 开擂屏 */
+  .vs-wrap { padding-top: 6px; }
+  .vs-arena { height: min(74vh, 560px); }
+  .vs-side { width: min(26vw, 290px); height: min(52vh, 400px); }
+
+  /* 对战：HUD + 舞台 + 选项 + 判定条 + 麦克风同屏可见 */
+  .sf-wrap { padding-top: 6px; padding-bottom: 8px; }
+  .sf-hud { padding: 5px 10px; }
+  .sf-stage { height: clamp(240px, calc(100vh - 372px), 420px); margin-top: 7px; height: clamp(240px, calc(100dvh - 372px), 420px); }
+  .sf-fighter { width: 210px; height: 296px; bottom: 14px; }
+  .sf-fighter.me { left: 24px; }
+  .sf-fighter.foe { right: 24px; }
+  .sf-say { top: 8px; right: 240px; font-size: 15px; padding: 6px 12px; }
+  .sf-board { bottom: 8px; padding: 6px 14px 7px; }
+  .sf-board .q-upper { font-size: 30px; }
+  .sf-board .q-blank { height: 30px; line-height: 28px; font-size: 23px; }
+  .opts4 { gap: 10px; margin-top: 6px; }
+  .opt-card { min-height: 56px; font-size: 23px; }
+  .verdict { margin-top: 6px; padding: 5px 10px; }
+  .verdict .v-ok { width: 30px; height: 30px; font-size: 17px; }
+  .verdict .v-main { font-size: 13.5px; }
+  .verdict .v-main b { font-size: 18px; }
+  .verdict .v-src { font-size: 12px; }
+  .voice-bar { margin-top: 6px; min-height: 44px; }
+  .mic-btn { height: 44px; font-size: 15px; }
+  .voice-right .btn { min-height: 40px; }
+  .voice-tip { font-size: 11.5px; }
+  /* 结算：内容可滚，按钮行始终可见 */
+  .rmask { padding: 8px; align-items: flex-start; }
+  .res-modal { padding: 12px 16px; }
+  .res-title { font-size: 38px; }
+  .res-btns { position: sticky; bottom: 0; background: #FFFDF6; padding-top: 8px; }
+}
+
 </style>
 </head>
 <body>
