@@ -1207,7 +1207,98 @@ body.duel {background:radial-gradient(ellipse at top,#203e50,#091a2a 75%);min-he
 .challenger.amo{--portrait:url(art/amo-9fafbd6f9e.webp)}
 .challenger.liu{--portrait:url(art/liu-5e80e3062b.webp)}
 .challenger.jin{--portrait:url(art/jin-3ff8876719.webp)}
-.challenger.weng{--portrait:url(art/weng-e8121f2caf.webp)}</style>
+.challenger.weng{--portrait:url(art/weng-e8121f2caf.webp)}
+/* Use the visible viewport, including changes to tablet browser chrome. */
+.duel #btnMic { -webkit-touch-callout: none; }
+.duel #btnMic.listening { background: #126b61; }
+@media (min-width:560px) {
+  .duel #topPk { padding-block:5px; flex-wrap:nowrap; }
+  .duel #topPk .btn { min-height:42px; }
+  .duel #topPk small { display:none; }
+  .duel .vs-wrap, .duel .sf-wrap {
+    box-sizing:border-box;
+    height:calc(var(--play-height,100dvh) - var(--bar-height,53px));
+    padding:6px 12px max(6px,env(safe-area-inset-bottom));
+  }
+  .duel .vs-arena { height:100%; min-height:300px; max-height:780px; }
+  .duel .sf-wrap { display:flex; flex-direction:column; gap:7px; max-height:1050px; }
+  .duel .sf-wrap > * { flex:none; margin:0; }
+  .duel .sf-wrap .sf-stage { flex:1; height:auto; min-height:185px; }
+  .duel .sf-stage:has(.slim) { min-height:240px; }
+  .duel .sf-wrap .voice-bar { display:grid; grid-template-columns:auto 1fr auto; gap:10px; min-height:44px; }
+  .duel .voice-bar .voice-tip { order:0; font-size:13px; line-height:1.3; }
+  .duel .voice-bar button { height:46px; min-height:44px; padding:0 14px; font-size:16px; }
+  .duel .sf-wrap .opts4 { grid-template-columns:repeat(2,1fr); gap:8px; }
+  .duel .sf-wrap .opt-card { min-height:54px; font-size:21px; }
+  .duel .sf-wrap .opt-card i { position:static; margin-right:6px; }
+  .duel .sf-wrap .sf-board { width:min(560px,94%); }
+  .duel #verdictBox:empty,.duel #verdictBox:not(:empty) + .voice-bar { display:none; }
+  .duel .verdict { margin:0; padding:5px 10px; }
+}
+@media (min-width:560px) and (max-height:760px) {
+  .duel .vs-arena .vs-mid { top:52%; bottom:auto; transform:translate(-50%,-50%); padding:10px; width:min(350px,51%); }
+  .duel .vs-arena .vs-side { top:auto; bottom:3%; height:71%; width:25%; }
+  .duel .vs-big { font-size:36px; }
+  .duel .vs-quote { font-size:16px; }
+  .duel .vs-rules { font-size:12px; margin-top:4px; }
+  .duel .vs-mid .vs-go { margin-top:6px; min-height:48px; }
+  .duel .sf-hud .hp-note,.duel .sf-hud .hud-combo,.duel .sf-hud .hud-av { display:none; }
+  .duel .sf-hud .hud-side,.duel .sf-hud .hud-mid { padding:0 4px; }
+  .duel .sf-hud .hud-round { font-size:11px; white-space:nowrap; }
+  .duel .sf-hud .hud-score { font-size:24px; }
+  .duel .sf-wrap .sf-hud { grid-template-columns:1fr 132px 1fr!important; }
+  .duel .sf-wrap .opts4 { grid-template-columns:repeat(4,1fr); }
+  .duel .sf-wrap .opt-card { min-height:48px; font-size:clamp(16px,2vw,22px); padding:4px; letter-spacing:0; }
+  .duel .sf-wrap .opt-card i { display:none; }
+  .duel .sf-stage .sf-board { padding:5px 12px; bottom:5px; width:min(570px,75%); }
+  .duel .sf-stage .sf-board.slim { width:min(620px,85%); }
+  .duel .sf-board .fh-tip,.duel .sf-board .fh-sub { display:none; }
+  .duel .sf-board .fh-wrap { padding:0; gap:8px; }
+  .duel .sf-board .fh-cards { margin-top:3px; gap:6px; }
+  .duel .sf-board .pcard { font-size:17px; min-height:44px; padding:3px 4px 3px 20px; }
+  .duel .sf-board .fh-seal { width:64px; height:64px; font-size:38px; }
+  .duel .sf-board .q-upper { font-size:24px; margin:0; }
+  .duel .sf-board .q-blank { height:26px; line-height:24px; }
+  .duel .sf-stage .sf-say { top:5px; bottom:auto; right:auto; left:50%; transform:translateX(-50%); font-size:13px; max-width:65%; padding:3px 8px; }
+  .duel .sf-stage:has(.slim) .sf-say { display:none; }
+  .duel .sf-stage .sf-fighter { width:20%; top:auto; bottom:5%; height:80%; }
+  .duel .sf-stage .sf-fighter.me { left:0; }
+  .duel .sf-stage .sf-fighter.foe { right:0; }
+  .duel .sf-stage:has(.slim) .duel-note { top:12%; font-size:20px; }
+}
+@media (min-width:560px) and (max-height:660px), (min-width:560px) and (max-width:720px) {
+  #pkWrap { padding:5px 10px; }
+  #pk .pk-hero { min-height:0; flex-direction:row; align-items:center; }
+  #pk .pk-hero .hleft { padding:6px 14px; }
+  #pk .pk-hero h1 { margin:0; font-size:25px; }
+  #pk .pk-hero .hright { width:auto; margin:5px; padding:4px 12px; }
+  #pk .how,#pk .bar,#pk .pk-hero p,#pk .pool-desc,#pk .pool-names,#pk .sec-head,#pk .pk-card .quote { display:none; }
+  #pk .pk-hero .hright { display:flex; align-items:center; gap:12px; }
+  #pk .me-stats,#pk .seals,#pk .fame-row { margin:0; }
+  #pk .fame-row .next { display:none; }
+  #pk .pk-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:7px; }
+  #pk .pk-card { min-width:0; padding:5px; }
+  #pk .pk-card .stage { height:58px; margin-bottom:2px; }
+  #pk .pk-card .avatar { width:55px; height:55px; }
+  #pk .pk-card .foot { margin:4px 0 0; padding:0; }
+  #pk .pk-card .foot .btn { min-height:42px; }
+  #pk .pool-bar,#pk .practice-bar { flex-direction:row; align-items:center; padding:3px 7px; margin-top:4px; }
+}
+@media (min-width:560px) and (max-width:760px) {
+  #pk .me-stats,#pk .seals,#pk .pk-kicker,#pk .me-av { display:none; }
+  #pk .pk-hero .hleft { padding:3px 8px; }
+  #pk .pk-hero h1 { font-size:21px; }
+  #pk .pk-hero .hright { padding:3px 8px; margin:2px; }
+  #pk .practice-bar .practice-info,#pk .pool-info { font-size:12px; }
+  #pk .pk-card .role { display:none; }
+  #pk .pk-card .nm { margin:0; }
+  #pk .pk-card .best,#pk .pk-card .chips,#pk .pk-card .ribbon,#pk .pool-tag { display:none; }
+  #pk .pk-card .foot button { width:100%; }
+  #pk .pk-card .nm { font-size:18px; }
+  #pk .pool-switch button { font-size:12px; padding:4px 7px; }
+  .duel .sf-wrap .voice-bar button { font-size:14px; padding:0 9px; }
+}
+</style>
 </head>
 <body>
 <header class="topbar" id="topTreasure">
@@ -3936,11 +4027,21 @@ function avYou() {
     GSX().setTopbar('pkHome');
     window.scrollTo(0, 0);
   }
+  function fitBattle() {
+    if (!document.body.classList.contains('duel')) return;
+    var view = window.visualViewport;
+    var height = view && view.scale === 1 ? view.height : window.innerHeight;
+    $('pkB').style.setProperty('--play-height', Math.floor(height) + 'px');
+    $('pkB').style.setProperty('--bar-height', $('topPk').offsetHeight + 'px');
+  }
+  window.addEventListener('resize', fitBattle);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitBattle);
   function showBattleDom() {
     $('mainWrap').classList.add('hidden');
     $('pkWrap').classList.add('hidden');
     $('pkB').classList.remove('hidden');
     GSX().setTopbar('pkBattle');
+    fitBattle();
     window.scrollTo(0, 0);
   }
 
@@ -4047,11 +4148,12 @@ function avYou() {
       '<div class="vs-mid"><span class="vs-kicker">第 ' + (bi + 1) + ' 位擂主</span>' +
       '<div class="vs-big">VS</div>' +
       '<div class="vs-quote">「' + boss.quote + '」</div>' +
-      '<div class="vs-rules">5 题' + (vsPrac ? '练一练' : '定胜负') + ' · 前 4 题接句 · 第 5 题飞花令<br><b>语音答题</b>：按住说话，说出你的答案<br><span class="vs-pool">题池：' + vsPool.label + (vsPool.mode === 'all' ? '' : ' · 不出倒接题') + '</span>' +
+      '<div class="vs-rules">5 题' + (vsPrac ? '练一练' : '定胜负') + ' · 前 4 题接句 · 第 5 题飞花令<br><b>语音答题</b>：点一下，读出答案<br><span class="vs-pool">题池：' + vsPool.label + (vsPool.mode === 'all' ? '' : ' · 不出倒接题') + '</span>' +
       (vsPrac ? '<br><span class="vs-practice">练习模式 · 不限时 · 不计声望和连胜</span>' : '') + '</div>' +
       '<button class="btn ' + (vsPrac ? 'primary' : 'red') + ' big vs-go" id="vsGo">' + (vsPrac ? '开始练习！' : '开擂！') + '</button>' +
       '<div class="vs-ready"></div></div>' +
       '</div></div>';
+    window.scrollTo(0,0);
     $('vsGo').onclick = function () { GSX().sfx('gong'); startMatch(boss); };
   }
 
@@ -4086,6 +4188,7 @@ function avYou() {
     M.secs = q.secs;
     M.answered = false; M.phase = 'ask'; M.qStart = 0; M.pausedElapsed = 0; M.lastHeard = '';
     renderBattle();
+    window.scrollTo(0,0);
     if (q.sudden) announce('加赛 · 一决高下');
     else if (q.type === 'fhl') announce('飞花令');
     else if (!M.idx) announce('开擂');
@@ -4157,9 +4260,8 @@ function avYou() {
       '<div class="q-hint">' + (q.reverse ? '请从下面选出正确的上一句' : '请从下面选出正确的下一句') + '</div></div>';
   }
   function voiceTipDefault() {
-    if (M && M.practice) return '练习模式：不限时、不计声望，按住说话或点选项都可以，慢慢来～';
-    if (!SR) return '当前浏览器不支持语音识别，直接点选项或按键盘 1~4 作答也一样快';
-    return '语音答题：按住按钮说出答案，识别到会自动选中；也可以直接点选项或键盘 1~4';
+    if (!SR) return '浏览器不支持语音识别，请点选答案';
+    return '点一下读出诗句，停顿后自动提交，也可以直接点选。';
   }
   function renderBattle() {
     var q = M.qs[M.idx], b = M.boss;
@@ -4175,8 +4277,8 @@ function avYou() {
       (q.type === 'fhl' ? '' : '<div class="opts4" id="sfOpts">' + q.options.map(function (o, i) { return optHtml(q, i, 'opt-card'); }).join('') + '</div>') +
       '<div id="verdictBox"></div>' +
       '<div class="voice-bar" id="voiceBar">' +
-      '<button class="mic-btn" id="btnMic" type="button">' + micSvg() + '<span id="micLabel">按住说话 · 说出答案</span></button>' +
-      '<span class="voice-tip" id="voiceTip">' + voiceTipDefault() + '</span>' +
+      '<button class="mic-btn" id="btnMic" type="button">' + micSvg() + '<span id="micLabel">点一下说话</span></button>' +
+      '<span class="voice-tip" id="voiceTip" role="status" aria-live="polite">' + voiceTipDefault() + '</span>' +
       '<div class="voice-right"><button class="btn" id="btnRepeat" type="button">' + spkSvg() + (pkStore().read !== false ? '重读题目' : '朗读本题') + '</button></div>' +
       '</div></div>';
     $('pkB').innerHTML = html;
@@ -4566,7 +4668,7 @@ function avYou() {
   }
   function readQuestion() {
     if (!M || M.phase !== 'ask') return;
-    if (!ttsOn()) { setVoiceTip('朗读已关闭，可在右上角开启；直接点选项或按住说话作答', true); return; }
+    if (!ttsOn()) { setVoiceTip('朗读已关闭，可在右上角开启；直接点选项或点击语音作答', true); return; }
     speak(questionText(M.qs[M.idx], true));
   }
   function setVoiceTip(text, warn) {
@@ -4578,77 +4680,89 @@ function avYou() {
     var btn = $('btnMic'); if (!btn) return;
     var lbl = $('micLabel');
     if (btn.disabled) return;
-    if (listening) { btn.classList.add('listening'); if (lbl) lbl.textContent = '正在听… 请说出答案'; }
-    else { btn.classList.remove('listening'); if (lbl) lbl.textContent = '按住说话 · 说出答案'; }
+    btn.classList.toggle('listening', listening);
+    btn.setAttribute('aria-pressed', String(listening));
+    lbl.textContent = listening ? '正在听 · 点此结束' : (SR ? '点一下说话' : '语音不可用');
   }
-  /* keepResult=true：松手结束录音，保留 onresult/onend 回调等最终识别结果；
-     keepResult=false：切页/重开/作答后强制取消，旧回调全部失效，绝不再触发提交 */
   function stopRec(keepResult) {
     var r = rec;
-    if (!keepResult && !r) { recSeq++; clearRecGuard(); }
-    rec = null;
-    if (r) {
-      if (!keepResult) {
-        recSeq++;
-        clearRecGuard();
-        try { r.onresult = r.onerror = r.onend = null; } catch (e) { }
-      }
-      try { r.stop(); } catch (e) { }
-    }
-    if (!keepResult) {
-      if (listening) { listening = false; updateMicBtn(); }
+    clearRecGuard();
+    if (keepResult && r) {
+      setVoiceTip('正在识别…');
+      recGuard = setTimeout(function () {
+        if (rec !== r) return;
+        stopRec();
+        setVoiceTip('没收到识别结果，请重试或点选。', true);
+      }, 3000);
+      try { r.stop(); } catch (e) { stopRec(); setVoiceTip('请重新点一下说话', true); }
       return;
     }
-    /* 兜底：个别浏览器 stop() 后不发 onend，3 秒后复位按钮 */
-    if (listening) {
-      var seq = recSeq;
-      clearRecGuard();
-      recGuard = setTimeout(function () {
-        if (recSeq === seq && listening) { listening = false; updateMicBtn(); }
-      }, 3000);
+    recSeq++;
+    rec = null;
+    listening = false;
+    updateMicBtn();
+    if (r) {
+      r.onresult = r.onend = r.onerror = r.onstart = null;
+      try { r.abort(); } catch (e) {}
     }
   }
   function startRec() {
     if (!M || M.phase !== 'ask' || M.answered) return;
-    if (!SR) { setVoiceTip('这个浏览器不支持语音识别，直接点选项或按键盘 1~4 作答也一样快', true); return; }
+    if (!SR) { setVoiceTip('此浏览器不支持语音识别，请点选答案。', true); return; }
     stopRec();
+    stopSpeech();
+    if (M.reading) {
+      markReading(false);
+      M.qStart = Date.now() - M.pausedElapsed * 1000;
+      startTimer(Math.max(0, M.secs - M.pausedElapsed));
+    }
     try {
       var r = new SR();
       rec = r;
-      var seq = ++recSeq, recordingQuestion = M.qs[M.idx];
+      var seq = ++recSeq, question = M.qs[M.idx];
+      function current() {
+        return seq === recSeq && rec === r && M && M.phase === 'ask' && M.qs[M.idx] === question;
+      }
+      function finishVoice(message) {
+        if (!current()) return;
+        stopRec();
+        if (message) setVoiceTip(message, true);
+      }
       r.lang = 'zh-CN'; r.continuous = false; r.interimResults = false; r.maxAlternatives = 3;
-      listening = true; updateMicBtn();
+      listening = true;
+      updateMicBtn();
+      $('micLabel').textContent = '正在启动…';
+      setVoiceTip('首次使用请允许麦克风和语音识别。');
+      r.onstart = function () {
+        if (!current()) return;
+        updateMicBtn();
+        setVoiceTip('请说出答案，停顿后自动识别。');
+      };
       r.onresult = function (ev) {
-        if (seq !== recSeq) return;
-        clearRecGuard();
+        if (!current()) return;
         var texts = [];
-        for (var i = 0; i < ev.results.length; i++) for (var j = 0; j < ev.results[i].length; j++) texts.push(ev.results[i][j].transcript);
-        listening = false; updateMicBtn();
-        if (rec === r) rec = null;
-        if (M && M.qs[M.idx] === recordingQuestion) handleHeard(texts);
+        for (var i = 0; i < ev.results.length; i++) {
+          for (var j = 0; j < ev.results[i].length; j++) texts.push(ev.results[i][j].transcript);
+        }
+        finishVoice();
+        handleHeard(texts);
       };
       r.onerror = function (ev) {
-        if (seq !== recSeq) return;
-        clearRecGuard();
-        listening = false; updateMicBtn();
-        if (rec === r) rec = null;
-        var err = ev && ev.error;
-        if (err === 'not-allowed' || err === 'service-not-allowed') setVoiceTip('麦克风没开权限：点地址栏允许麦克风，或直接点选项作答', true);
-        else if (err === 'no-speech') setVoiceTip('没听到声音，靠近一点按住再说一次～', true);
-        else if (err === 'network') setVoiceTip('语音识别需要联网，没网时直接点选项作答', true);
-        else if (err !== 'aborted') setVoiceTip('语音没听清，按住再说一次，或直接点选项', true);
+        var hints = {
+          'not-allowed': '请在浏览器的网站设置中允许麦克风和语音识别。',
+          'service-not-allowed': '语音服务不可用，请检查浏览器的语音识别权限。',
+          'audio-capture': '无法使用麦克风，请检查是否被占用。',
+          'no-speech': '没听到声音，点一下再说一次。',
+          'network': '语音服务连接失败，请检查网络或点选答案。'
+        };
+        finishVoice(hints[ev.error] || '语音识别中断，请重试或点选。');
       };
-      r.onend = function () {
-        if (seq !== recSeq) return;
-        clearRecGuard();
-        listening = false; updateMicBtn();
-        if (rec === r) rec = null;
-      };
+      r.onend = function () { finishVoice('没听清，请点一下重试。'); };
+      recGuard = setTimeout(function () { finishVoice('语音超时，请重试或点选。'); }, 12000);
       r.start();
     } catch (e) {
-      recSeq++; clearRecGuard();
-      listening = false; rec = null; updateMicBtn();
-      setVoiceTip('语音启动失败，请直接点选项作答', true);
+      stopRec();
+      setVoiceTip('语音启动失败，请检查权限或点选答案。', true);
     }
   }
   function norm(s) { return String(s || '').replace(/[^\u4e00-\u9fa5]/g, ''); }
@@ -4682,30 +4796,37 @@ function avYou() {
       M.lastHeard = norm(heard).slice(0, 12);
       answer(k, true);
     } else {
-      setVoiceTip('听到「' + esc((texts[0] || '').slice(0, 14)) + '」，没对上选项，按住再说一次', true);
+      setVoiceTip('听到「' + esc((texts[0] || '').slice(0, 14)) + '」，没对上选项，点一下再说一次', true);
     }
   }
   function bindVoice() {
     var btn = $('btnMic'); if (!btn) return;
+    updateMicBtn();
+    btn.disabled = !SR;
+    var pressedAt = 0, startedHere = false;
     btn.onpointerdown = function (e) {
-      e.preventDefault();
-      if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) { } }
-      startRec();
+      if (!e.isPrimary || e.button !== 0) return;
+      pressedAt = performance.now();
+      startedHere = !listening;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      if (startedHere) startRec();
+      else stopRec(true);
     };
     btn.onpointerup = function (e) {
-      e.preventDefault();
-      if (btn.hasPointerCapture) { try { if (btn.hasPointerCapture(e.pointerId)) btn.releasePointerCapture(e.pointerId); } catch (err) { } }
-      if (listening) stopRec(true);
+      if (e.isPrimary && startedHere && listening && performance.now() - pressedAt >= 500) stopRec(true);
+      startedHere = false;
     };
-    /* 不再用 pointerleave 取消：孩子手指稍微滑出按钮也能等到最终结果 */
-    btn.onpointercancel = function () { if (listening) stopRec(true); };
-    btn.addEventListener('lostpointercapture', function () { if (listening) stopRec(true); });
-    btn.addEventListener('touchend', function (e) { e.preventDefault(); if (listening) stopRec(true); }, { passive: false });
-    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    btn.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+    btn.onpointercancel = function () { if (startedHere) stopRec(); startedHere = false; };
+    btn.onclick = function (e) {
+      if (!window.PointerEvent || e.detail === 0) {
+        if (listening) stopRec(true); else startRec();
+      }
+    };
+    btn.oncontextmenu = function (e) { e.preventDefault(); };
     var rep = $('btnRepeat'); if (rep) rep.onclick = function () {
       if (!M || M.phase !== 'ask' || M.answered) return;
       var q = M.qs[M.idx], expected = q;
+      if (listening) stopRec();
       if (M.reading || !ttsOn()) { setVoiceTip(M.reading ? '正在朗读' : '请先开启朗读'); return; }
       var hadTimer = !!M.timerId, remain = hadTimer ? Math.max(0, (M.tEnd - performance.now()) / 1000) : q.secs;
       if (hadTimer && remain <= 0) { answer(-1,false,true); return; }
