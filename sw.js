@@ -1,6 +1,6 @@
 /* 数据只属于本站。页面联网优先，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='atelier-01';
+const VERSION='atelier-02';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[

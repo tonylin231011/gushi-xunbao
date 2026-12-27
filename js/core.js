@@ -254,7 +254,11 @@ window.GSX = (function(){
     document.body.classList.toggle('night',night);
     document.body.classList.toggle('duel',pk);
     document.querySelector('meta[name="theme-color"]').content=night?'#0b202e':'#faf7ee';
-    for(const el of document.querySelectorAll('#mainWrap>section'))el.hidden=el.id!==view;
+    for(const el of document.querySelectorAll('#mainWrap>section')){
+      el.hidden=el.id!==view;
+      // Release old scenes, including the pool picker that is shared across modes.
+      if(el.hidden&&el.id!=='home')el.replaceChildren();
+    }
     const mode=[['home','book','诗画闯关','treasure'],['pk','flag','诗会擂台','pk'],['album','art','我的画册','album']];
     const brand=`<button id="brand" aria-label="古诗寻宝首页"><img src="seal.svg" alt="">古诗寻宝</button>`;
     const nav=`<nav id="modeTabs" aria-label="主导航">${mode.map(([id,k,name,m])=>`<button data-mode="${m}" ${view===id?'aria-current="page"':''}>${icon(k)}${name}</button>`).join('')}</nav>`;

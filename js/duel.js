@@ -82,7 +82,8 @@ window.PK = (function(){
   function rules(){
     sheet(`<h2 id="sheetTitle">月下诗会 · 规则</h2>
       <h3>四题接句，一题飞花令</h3><p>听读或看题选诗句。正式对战逐题缩短时间，飞花令在当题基础上加 2 秒。和高阶对手挑战全部诗篇时，还会遇到倒接题。</p>
-      <h3>飞花令还能自由对诗</h3><p>末题可以直接点选，也可以按麦克风，说出全卷中含令字的另一句完整诗。只要和原文相符，同样得 1 分。</p>
+      <h3>飞花令还能自由对诗</h3><p>末题可以直接点选，也可以口述或写出全卷中含令字的另一句完整诗。只要和原文相符，同样得 1 分。</p>
+      <h3>语音与听写</h3><p>开擂前可先试音。对战中点一下麦克风，说完停顿即可。也可以点「听写」，用系统键盘的麦克风或直接输入。正式局输入期间仍然计时。</p>
       <h3>怎样获胜</h3><p>对手是游戏角色。每答对一题得 1 分，平分时答对题的总用时更短者胜。若仍相同，最多加赛 3 题。朗读期间不倒计时。</p>
       <h3>印章与声望</h3><p>正式对战胜、平、负分别得 30、20、10 声望。获胜时，首次击败擂主另得印章和 20 声望，连对 2 题加 3，连对 3 题及以上加 6。</p>
       <h3>双人同屏</h3><p>两人共用一台设备，分别点自己一侧的答案。练习和双人局不改变段位、连胜和印章。</p>`,'info');
@@ -117,10 +118,11 @@ window.PK = (function(){
         <h2>${pk.practice?'不限时练习':'五题定胜负'}</h2>
         <p>${pool.label}<span> · </span>${pk.practice?'不计战绩':'首题 '+b.sec+' 秒'}</p>
         <button class="btn cinnabar" id="vsGo">${pk.practice?'开始练习':'开 擂'}${icon('arrow')}</button>
-        <small>可点选答案，也可用语音作答</small>
+        <button class="mic-trial" id="testVoice">${icon('mic')}${SR?'开擂前试音':'如何用语音答题'}${icon('right')}</button>
        </div>
       </div>
     </div>`;
+    $('testVoice').onclick=trial;
     $('vsGo').onclick=()=>{sfx('gong');startMatch(b)};
   }
   function startMatch(b){
@@ -181,7 +183,8 @@ window.PK = (function(){
      <div id="pkOpts" class="pk-opts">${q.options.map((o,i)=>`<button class="pk-opt" data-k="${i+1}"><small>${i+1}</small><span>${o}</span></button>`).join('')}</div>
      <div class="respond">
       <div class="voice-bar" id="voiceBar">
-        <button class="btn cinnabar" id="btnMic" aria-pressed="false">${icon('mic')}<span id="micLabel">点一下说话</span></button>
+        <button class="btn cinnabar" id="btnMic" aria-pressed="false">${icon(SR?'mic':'brush')}<span id="micLabel">点一下说话</span></button>
+        ${SR?'<button class="btn ghost" id="voiceWrite" aria-label="键盘听写或输入诗句" title="键盘听写或输入诗句">'+icon('brush')+'<span>听写</span></button>':''}
         <span id="voiceTip" aria-live="polite" role="status"></span>
         <button class="btn ghost" id="btnRepeat">${icon('audio')}朗读本题</button>
       </div>
@@ -206,12 +209,13 @@ window.PK = (function(){
     const remain=M.practice?0:Math.max(0,M.secs-elapsed());
     const t=Math.ceil(remain);
     $('tick').textContent=M.practice?'不限时':M.reading?'朗读中':t+' 秒';
+    if($('writeTime'))$('writeTime').textContent=$('tick').textContent;
     $('wick').style.transform='scaleX('+(M.practice?1:remain/M.secs)+')';
     const rush=!M.practice&&!M.reading&&remain<=3.2;
     $('sfStage').classList.toggle('rush',rush);
     if(rush&&t!==M.lastTick&&t>0)sfx('tick');
     M.lastTick=t;
-    if(!M.practice&&remain<=0)answer(-1,false,true);
+    if(!M.practice&&remain<=0){if($('writeForm'))closeSheet();answer(-1,false,true)}
   }
   function startClock(){
     if(!M||M.phase!=='ask'||M.paused)return;
@@ -219,7 +223,7 @@ window.PK = (function(){
     tick();if(M.phase!=='ask')return;
     if(!M.practice)M.timerId=setInterval(tick,75);
     const q=M.qs[M.idx];
-    tip(SR?(q.type==='fhl'?`可点选，也可说出 75 首中任意含「${q.char}」的完整诗句。`:'读出诗句，或直接点选答案。'):'此浏览器无法识别语音，请点选答案。',!SR);
+    tip(SR?(q.type==='fhl'?`可点选，也可说出 75 首中任意含「${q.char}」的完整诗句。`:'读出诗句，或直接点选答案。'):'可直接点选，或用键盘听写诗句。',false);
     $('btnRepeat').innerHTML=icon('audio')+'朗读本题';
   }
   function questionText(q){
@@ -280,7 +284,7 @@ window.PK = (function(){
     $('verdictBox').hidden=false;
     $('verdictBox').innerHTML=`<div class="verdict ${ok?'pass':'miss'}">
       <span class="judge">${ok?'答对了':timeout?'时间到':'再记记'}</span>
-      <div class="verdict-line"><b>${free?'选项中的答案是「'+q.correct+'」':full}</b><small>${who(q.poem)}${voice?' · 语音作答':''}</small></div>
+      <div class="verdict-line"><b>${free?'选项中的答案是「'+q.correct+'」':full}</b><small>${who(q.poem)}${voice==='written'?' · 听写输入':voice?' · 语音作答':''}</small></div>
       <span id="opState">对手思考中…</span>
       <button class="btn ghost next" id="nextQ" hidden>${M.idx>=4?'看结果':'下一题'}${icon('right')}</button>
     </div>`;
@@ -323,6 +327,7 @@ window.PK = (function(){
   function pause(exiting){
     if(!M||M.phase==='done'||M.paused)return;
     const m=M;
+    if($('writeForm'))closeSheet(false);
     M.paused=true;
     const reRead=M.reading;
     if(M.phase==='ask'){freeze();stopRec();G.hush();M.reading=false}
@@ -429,7 +434,7 @@ window.PK = (function(){
   }
   function setMic(text){
     if(!$('btnMic'))return;
-    $('micLabel').textContent=text||(SR?'点一下说话':'语音帮助');
+    $('micLabel').textContent=text||(SR?'点一下说话':'键盘听写');
     $('btnMic').setAttribute('aria-pressed',String(listening));
     $('btnMic').classList.toggle('listening',listening);
   }
@@ -447,49 +452,123 @@ window.PK = (function(){
     r.onerror=r.onend=r.onresult=r.onstart=null;
     try{r.abort()}catch(e){}
   }
-  function startRec(){
-    if(!M||M.phase!=='ask'||M.paused)return;
-    if(!SR){tip('浏览器不支持语音识别。可换用系统浏览器，或直接点选。',true);return}
-    stopRec();G.hush();
-    if(M.reading)startClock();
-    if(M.phase!=='ask')return;
-    const seq=++recSeq,m=M,q=M.qs[M.idx];
-    const valid=()=>m===M&&M.phase==='ask'&&M.qs[M.idx]===q&&seq===recSeq&&!M.paused;
-    const fail=s=>{if(valid()){stopRec();tip(s,true)}};
+
+  // One recognition session per tap. A delayed callback may only update its own question.
+  const speechErrors={
+    'not-allowed':'请在网站设置中允许麦克风和语音识别，或改用听写。',
+    'service-not-allowed':'语音服务被禁用，可用键盘听写。',
+    'audio-capture':'麦克风被占用或不可用，请重试或听写。',
+    'no-speech':'没听到声音，点一下再说一次。',
+    'network':'语音连接失败，可点选或用键盘听写。',
+    'language-not-supported':'设备暂不支持普通话识别，请点选或听写。'
+  };
+  function recognize({current,status,started,received}){
+    stopRec();
+    const seq=++recSeq;
+    const valid=()=>seq===recSeq&&current();
+    const fail=s=>{if(valid()){stopRec();status(s,true)}};
     try{
       const r=rec=new SR();
       r.lang='zh-CN';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;
       listening=true;
-      setMic('正在启动…');tip('首次使用请允许麦克风和语音识别。');
-      r.onstart=()=>{if(valid()){setMic('正在听 · 点此结束');tip(q.type==='fhl'?`请说含「${q.char}」的完整诗句，也可说选项序号。`:'读出诗句或选项序号，停顿后提交。')}};
+      status('正在启动，首次使用请允许麦克风和语音识别。');
+      r.onstart=()=>{if(valid())started()};
       r.onresult=ev=>{
         if(!valid())return;
         const list=[];
         for(const result of Array.from(ev.results))for(const a of Array.from(result))list.push(a.transcript||'');
-        stopRec();
+        stopRec();received(list);
+      };
+      r.onerror=e=>fail(speechErrors[e.error]||'语音识别中断，请重试或用键盘听写。');
+      r.onend=()=>fail('没听清，请再点一下说话。');
+      recGuard=setTimeout(()=>fail('没有收到识别结果，请重试或用键盘听写。'),12000);
+      r.start();
+    }catch(e){stopRec();status('请检查语音权限，或改用键盘听写。',true)}
+  }
+  function trial(){
+    const example='床前明月光';
+    sheet(`<h2 id="sheetTitle">开擂前试音</h2>
+      <p>${SR?'点「开始试音」，说一句“床前明月光”。试音不计时，也不计分。':'此浏览器没有提供语音识别。答题时点「键盘听写」，再用系统键盘上的麦克风，或直接输入诗句。'}</p>
+      <div id="trialStatus" role="status">${SR?'准备好再开口，不急。':'也可以直接点选答案。'}</div>
+      <p>游戏不保存录音。语音识别由浏览器或输入法提供，部分设备需要联网。</p>
+      <div class="tool-row">${SR?'<button class="btn jade" id="tryStart">'+icon('mic')+'开始试音</button>':''}<button class="btn paper" id="tryBack">返回</button></div>`,'info trial',()=>stopRec());
+    function status(text){
+      $('trialStatus').textContent=text;
+      $('tryStart').innerHTML=listening?icon('pause')+'停止试音':icon('mic')+'再试一次';
+    }
+    if(SR)$('tryStart').onclick=()=>{
+      if(listening){stopRec();status('试音已停止。');return}
+      const el=$('trialStatus');
+      recognize({current:()=>$('trialStatus')===el,status,
+        started:()=>status('正在听，请说“床前明月光”。'),
+        received:list=>{
+          const right=list.some(t=>norm(t).includes(example));
+          status(right?'听清了！床前明月光。可以开擂了。':list[0]?'听到「'+list[0].slice(0,17)+'」，再试一次吧。':'没听清，再试一次吧。');
+        }});
+    };
+    $('tryBack').onclick=()=>closeSheet();
+  }
+  function startRec(){
+    if(!M||M.phase!=='ask'||M.paused||$('sheet').open)return;
+    if(!SR || !window.isSecureContext && location.protocol!=='file:'){writeAnswer();return}
+    G.hush();
+    if(M.reading)startClock();
+    if(M.phase!=='ask')return;
+    const m=M,q=M.qs[M.idx];
+    recognize({
+      current:()=>m===M&&M.phase==='ask'&&M.qs[M.idx]===q&&!M.paused,
+      status:(text,warn)=>{if(listening)setMic('正在启动…');tip(text,warn)},
+      started:()=>{
+        setMic('正在听 · 点此结束');
+        tip(q.type==='fhl'?`请说含「${q.char}」的诗句或选项序号。`:'读出诗句或选项序号，停顿后提交。');
+      },
+      received:list=>{
         for(const text of list){
-          if(q.type==='fhl'){
-            const spoken=Q.findVerse(text,q.char);
-            if(spoken&&spoken.line!==q.correct){answer(-2,true,false,spoken);return}
-            if(spoken){answer(q.ans,true);return}
-          }
-          const k=matchOption(text,q.options);
-          if(k>=0){M.lastHeard=text.slice(0,14);answer(k,true);return}
+          const choice=interpret(text,q,true);
+          if(choice){answer(choice.k,true,false,choice.free);return}
         }
         tip(list[0]?'听到「'+list[0].slice(0,10)+'」，请再说一次完整答案。':'没听清，请再说一次。',true);
-      };
-      r.onerror=e=>fail(({
-        'not-allowed':'请在浏览器的网站设置中允许麦克风和语音识别。',
-        'service-not-allowed':'语音服务被禁用，请检查浏览器设置。',
-        'audio-capture':'无法使用麦克风，请检查是否被占用。',
-        'no-speech':'没听到声音，点一下再说一次。',
-        'network':'语音服务连接失败，请检查网络或点选答案。',
-        'language-not-supported':'设备暂不支持普通话识别，请直接点选。'
-      })[e.error]||'语音识别中断，请重试或点选。');
-      r.onend=()=>fail('没听清，请再点一下说话。');
-      recGuard=setTimeout(()=>fail('语音超时，请重试或点选。'),12000);
-      r.start();
-    }catch(e){stopRec();tip('请检查语音权限，或直接点选。',true)}
+      }
+    });
+  }
+  function interpret(text,q,byVoice){
+    const idx=ordinal(text);
+    if(idx>=0)return {k:idx};
+    if(q.type==='fhl'){
+      const spoken=Q.findVerse(text,q.char);
+      if(spoken)return spoken.line===q.correct?{k:q.ans}:{k:-2,free:spoken};
+      // An imprecise transcript must never turn a verse without the required character into a win.
+      const wrong=q.options.findIndex(s=>norm(text)===s);
+      return wrong>=0&&wrong!==q.ans?{k:wrong}:null;
+    }
+    const k=byVoice?matchOption(text,q.options):q.options.findIndex(s=>norm(text).replace(/^(?:我的答案是|我选择|我选|答案是)/,'')===s);
+    return k>=0?{k}:null;
+  }
+  function writeAnswer(){
+    if(!M||M.phase!=='ask'||M.paused||$('sheet').open)return;
+    G.hush();stopRec();
+    if(M.reading)startClock();
+    if(M.phase!=='ask')return;
+    const m=M,q=M.qs[M.idx];
+    sheet(`<form id="writeForm">
+      <h2 id="sheetTitle">${type(q)} <span id="writeTime">${$('tick').textContent}</span></h2>
+      <label for="typed">${q.type==='fhl'?'说出或写下含「'+q.char+'」的诗句':attempt(q)}</label>
+      <input id="typed" autofocus autocomplete="off" spellcheck="false" type="text" maxlength="100" enterkeyhint="done" placeholder="输入诗句或选项序号">
+      <p id="writeTip" role="status">可点系统键盘上的麦克风听写。${q.type==='fhl'?'全卷 75 首都能用。':''}</p>
+      <div class="tool-row"><button class="btn paper" id="writeCancel" type="button">返回点选</button><button class="btn jade" type="submit" id="writeSend">提交答案</button></div>
+    </form>`,'info writing',()=>{window.scrollTo(0,0)});
+    $('typed').focus();
+    $('writeCancel').onclick=()=>closeSheet();
+    $('writeForm').onsubmit=e=>{
+      e.preventDefault();
+      if(m!==M||M.phase!=='ask'||M.paused||M.qs[M.idx]!==q)return;
+      const choice=interpret($('typed').value,q,false);
+      if(!choice){
+        $('writeTip').textContent=q.type==='fhl'?'本卷里没找到这句，请检查令字和原文。':'请写出完整选项，或输入 1 至 4。';
+        $('typed').focus();return;
+      }
+      closeSheet();answer(choice.k,'written',false,choice.free);
+    };
   }
   function norm(s) { return String(s || '').replace(/[^\u4e00-\u9fa5]/g, ''); }
   function lcsLen(a, b) {
@@ -498,11 +577,15 @@ window.PK = (function(){
     for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
     return dp[m][n];
   }
-  function matchOption(text,opts){
+  function ordinal(text){
     const clean=String(text||'').replace(/[\s，。！？、.!?]/g,'');
     const idx=clean.match(/^(?:我选|选择|答案是|选|选项)?第?([一二三四两1234ABCDabcd])(?:个|项|个选项|号|句)?$/);
     if(idx){const x=idx[1].toUpperCase().replace('两','二');return '一二三四1234ABCD'.indexOf(x)%4}
-    const t=norm(clean);
+    return -1;
+  }
+  function matchOption(text,opts){
+    const idx=ordinal(text);if(idx>=0)return idx;
+    const t=norm(text);
     if(t.length<3)return -1;
     const scores=opts.map((o,i)=>{
       const s=norm(o);
@@ -512,20 +595,34 @@ window.PK = (function(){
   }
   function bindVoice(){
     const btn=$('btnMic');setMic();
-    let pressedAt=0,startedHere=false;
+    if($('voiceWrite'))$('voiceWrite').onclick=writeAnswer;
+    let pressedAt=0,startedHere=false,hold=0;
+    const toggle=()=>{if(listening)stopRec(true);else startRec()};
+    // A short touch starts recognition on release, while browser user activation is available.
     btn.onpointerdown=e=>{
-      if(!e.isPrimary||e.button!==0)return;
-      pressedAt=performance.now();startedHere=!listening;
+      if(!e.isPrimary||e.button!==0||!SR)return;
+      pressedAt=performance.now();startedHere=false;
       try{btn.setPointerCapture(e.pointerId)}catch(err){}
-      if(startedHere)startRec();else stopRec(true);
+      const begin=()=>{if(btn.isConnected&&!M?.paused){startedHere=true;startRec()}};
+      if(!listening){
+        if(e.pointerType==='mouse')begin();
+        else hold=setTimeout(begin,350);
+      }
     };
     btn.onpointerup=e=>{
-      if(e.isPrimary&&startedHere&&listening&&performance.now()-pressedAt>=500)stopRec(true);
+      if(!e.isPrimary||e.button!==0||!SR)return;
+      clearTimeout(hold);
+      if(!startedHere)toggle();
+      else if(listening&&performance.now()-pressedAt>=500)stopRec(true);
       startedHere=false;
     };
-    btn.onpointercancel=()=>{if(startedHere)stopRec();startedHere=false};
+    btn.onpointercancel=()=>{
+      clearTimeout(hold);startedHere=false;
+      if(!listening&&SR)tip('请再点一下说话，或改用听写。',true);
+    };
     btn.onclick=e=>{
-      if(!window.PointerEvent||e.detail===0){if(listening)stopRec(true);else startRec()}
+      if(!SR){writeAnswer();return}
+      if(!window.PointerEvent||e.detail===0)toggle();
     };
     btn.oncontextmenu=e=>e.preventDefault();
     $('btnRepeat').onclick=readRound;
