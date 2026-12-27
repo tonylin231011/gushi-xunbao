@@ -1,0 +1,38 @@
+/* Single-colour line icons take on the surrounding ink colour. */
+window.inkIcon = (function () {
+ const paths = {
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6Zm0 0v14M5 9l4 1M5 12l4 1m10-4-4 1m4 2-4 1',
+  roll:'M4 4h15a2 2 0 0 1 2 2v2h-4m0 9H2v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V6a2 2 0 1 1 4 0M4 17V6a2 2 0 0 1 2-2m2 5h5m-5 4h4',
+  flag:'M5 21V3m0 1c5-5 10 4 16 0l-3 5 3 4c-7 4-10-5-16 0M2 21h6',
+  art:'M3 4h18M3 20h18M5 4v16M19 4v16M6 16l4-5 3 4 2-2 3 3M14 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+  search:'M17 17l4 4m-2-10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
+  star:'m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',
+  arrow:'M4 12h16m-7-7 7 7-7 7',
+  right:'m10 6 6 6-6 6',
+  back:'M20 12H4m7-7-7 7 7 7',
+  down:'m6 9 6 6 6-6',
+  x:'m6 6 12 12m0-12L6 18',
+  audio:'M3 9h4l5-4v14l-5-4H3ZM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12',
+  mute:'M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5',
+  fullscreen:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+  small:'M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5',
+  mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0Zm-4 5a7 7 0 0 0 14 0m-7 7v3m-3 0h6',
+  check:'m4 12 5 5L20 6',
+  replay:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+  save:'M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12l-5-5m5 5 5-5',
+  pause:'M8 5v14m8-14v14',
+  play:'M7 4v16l13-8Z',
+  duo:'M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M9 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6M16 4a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v2',
+  brush:'M8 14 18 3q4-3 2 2L11 16m-2-2q-4-1-5 4l-2 3q11 0 9-5Z',
+  lamp:'M5 12a7 7 0 1 1 14 0c0 2-1 3-3 5H8q-3-3-3-5ZM8 3h8M9 20h6m-3-3v-5m-2-1 2 1 2-1',
+  clock:'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0ZM12 7v5l3 2',
+  lotus:'M12 19q-9 0-10-10 9 0 10 10Zm0 0q9 0 10-10-9 0-10 10Zm-4-9q1-5 4-8 3 3 4 8M2 20q5 2 10-1 5 3 10 1',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9a3 3 0 0 1 6 0c0 3-3 2-3 5m0 3v.1',
+  medal:'M9 15 6 22l-1-4-4 1 4-8m10 4 3 7 1-4 4 1-4-8M19 9A7 7 0 1 1 5 9a7 7 0 0 1 14 0ZM10 9l2 2 3-3',
+  rotate:'M3 10l7-7 11 11-7 7ZM17 3q4 0 4 5m0 0-2-2m2 2 1-3M3 16q0 5 5 5m-5-5-1 3m1-3 2 2',
+  settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  eye:'M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
+  hide:'M3 3l18 18M8 6.1Q10 5 12 5q6 0 10 7l-3 4M5 8q-2 2-3 4 4 7 10 7 3 0 4-1M10 10a3 3 0 0 0 4 4',
+ };
+ return (k,cls='')=>`<svg viewBox="0 0 24 24" class="ic ${cls}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+})();
