@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>古诗寻宝 · 一诗一画</title>
+<meta name="gushi-version" content="tablet-03">
+<meta name="description" content="填字点亮75幅诗画，和四位擂主月下对诗，或邀请朋友在同一块屏幕上比一场飞花令。">
+<meta name="application-name" content="古诗寻宝">
+<meta property="og:title" content="古诗寻宝 · 一诗一画">
+<meta property="og:description" content="填字让诗画显色，在同一台平板上对诗，或用自己的答案接飞花令。">
+<meta property="og:image" content="https://tonylin231011.github.io/gushi-xunbao/art/river.webp">
+<meta name="theme-color" content="#f9f6ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="art/icon192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="fonts/brush.woff2" crossorigin>
+<link rel="preload" as="image" href="art/river.webp">
+<link rel="stylesheet" href="ink.css?v=tablet-03">
+<link rel="stylesheet" href="arena.css?v=tablet-03">
+<link rel="stylesheet" href="tablet.css?v=tablet-03">
+</head>
+<body data-view="home">
+<div id="opening" role="status" style="padding:17vh 24px;text-align:center;color:#193b35">
+  <img src="seal.svg" alt="" width="64" height="64">
+  <h1 style="margin-top:18px">古诗寻宝</h1>
+  <p id="waiting" style="margin:16px">正在展开诗画长卷…</p>
+  <a id="retryBoot" class="btn paper" href="./" hidden>重新加载</a>
+</div>
+<script>
+(function(){
+  var seen=false;
+  function recover(reason){
+    var panel=document.getElementById('opening');
+    if(!panel || seen)return;
+    seen=true;
+    var retry=document.getElementById('retryBoot');
+    var note=document.getElementById('waiting');
+    document.body.className='';
+    var main=document.getElementById('mainWrap');
+    if(main)main.hidden=true;
+    var mast=document.getElementById('mast');
+    if(mast)mast.hidden=true;
+    note.textContent=reason;
+    retry.href='light.html'+location.hash;
+    retry.textContent='打开轻量版';
+    retry.hidden=false;
+    var a=document.createElement('a');
+    a.href='./index.html?v='+Date.now()+location.hash;
+    a.className='btn paper';a.style.margin='8px';a.textContent='重试完整版';
+    panel.appendChild(a);
+    var s=document.createElement('small');s.style.display='block';s.style.marginTop='18px';
+    s.textContent='如仍无法进入，请提供这一行和浏览器名称。版本 '+document.querySelector('meta[name="gushi-version"]').content+' · '+(window.startIssue||'加载超时');
+    panel.appendChild(s);
+  }
+  window.addEventListener('error',function(e){
+    if(!document.getElementById('opening')||!e.message)return;
+    window.startIssue=String(e.message).slice(0,90);
+    recover('当前浏览器未能启动完整版，可用轻量版继续。');
+  });
+  window.setTimeout(function(){recover('页面还没加载完整，可以先打开轻量版。')},12000);
+})();
+</script>
+<header class="mast" id="mast"></header>
+<main id="mainWrap" tabindex="-1">
+ <section id="home" hidden>
+   <div class="hero" id="hero"></div>
+   <div class="shelf frame" id="shelf">
+     <div class="filters">
+       <h2>诗画长卷</h2>
+       <div class="tabs" role="group" aria-label="闯关进度">
+         <button class="tab" data-f="all">全部<span>75</span></button>
+         <button class="tab" data-f="todo">未通关</button>
+         <button class="tab" data-f="done">已通关</button>
+       </div>
+       <div class="search-box">
+         <label for="search" id="glass" aria-label="搜索"></label>
+         <input type="search" id="search" autocomplete="off" enterkeyhint="search" placeholder="搜诗名、诗人或诗句" aria-label="搜索诗名、诗人或诗句">
+         <button id="clearSearch" aria-label="清除搜索" hidden></button>
+       </div>
+     </div>
+     <div id="count" class="sr-only" aria-live="polite"></div>
+     <div class="grid" id="grid"></div>
+   </div>
+ </section>
+ <section id="album" hidden></section>
+ <section id="level" hidden></section>
+ <section id="pk" hidden></section>
+ <section id="pkB" hidden></section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在浏览器中启用 JavaScript 再打开诗画长卷。</noscript>
+<script src="js/poems.js?v=tablet-03"></script>
+<script src="js/notes.js?v=tablet-03"></script>
+<script src="js/icons.js?v=tablet-03"></script>
+<script src="js/questions.js?v=tablet-03"></script>
+<script src="js/core.js?v=tablet-03"></script>
+<script src="js/gallery.js?v=tablet-03"></script>
+<script src="js/duel.js?v=tablet-03"></script>
+<script src="js/tandem.js?v=tablet-03"></script>
+<script src="js/start.js?v=tablet-03"></script>
+</body>
+</html>

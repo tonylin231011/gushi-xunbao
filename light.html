@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#154b43">
+<title>古诗寻宝 · 轻量版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193c35;background:#f9f5e9;font:17px/1.55 sans-serif;text-align:center}
+h1,h2,p{margin:0}
+button,a,input{color:inherit;font:inherit;border-radius:7px;border:1px solid #b7aa88;background:#fffcf2;min-height:45px;padding:7px 14px;margin:4px;text-decoration:none;display:inline-block;vertical-align:middle}
+button{cursor:pointer;touch-action:manipulation}button:disabled{color:#986458;background:#efe1d9}
+header{background:#133e37;color:#fff0c6;padding:9px 4%;overflow:hidden;text-align:left}
+header b{font:bold 23px/46px KaiTi,serif;letter-spacing:2px}header small{font-size:13px;font-weight:400;letter-spacing:0}header a{float:right;color:#ffe1a0;background:transparent;font-size:15px;border-color:#a28f6e;line-height:28px;margin:0}
+main{max-width:1000px;margin:auto;padding:15px}
+.banner{background:#e9ebcf;position:relative;overflow:hidden;border:1px solid #b2b391;border-radius:12px;padding:20px 12px}
+.banner svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.banner div{position:relative}
+h1{font:normal 44px/1.4 KaiTi,serif;letter-spacing:.12em}
+.banner p{margin:0 0 14px}
+.main{background:#136358;color:white;border-color:#136358}
+.red{background:#973f2d;color:#fff6dc;border-color:#863426}
+#list{text-align:left;margin-top:8px}
+#list button{width:32%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-align:left;font-size:18px;margin:4px .6%;padding:9px 12px}
+#list button small{color:#a74731;font-size:15px;margin-right:10px}
+.bar{margin-top:17px;text-align:left}
+.bar b{font:24px KaiTi,serif}
+input{float:right;min-height:40px;font-size:16px;width:52%;max-width:310px;margin:0}
+.bar p{font-size:14px;color:#735f42;margin-top:4px}
+.card{background:#fffdf5;border:1px solid #cdb88d;padding:16px 10px;border-radius:11px;max-width:880px;margin:auto}
+.top{margin-bottom:8px;overflow:hidden}
+.top button{float:left;margin:0}.top b{float:right;line-height:45px}
+.card h2{font:normal 31px/1.45 KaiTi,serif}
+#question{font:normal 34px/1.55 KaiTi,serif;margin:18px 0;color:#155646}
+#question em{color:#ae3825;font-style:normal;border:1px solid #cdb894;border-radius:6px;padding:0 5px}
+.option{width:46%;font-size:23px;min-height:57px}
+.letter{width:21%;font-size:31px}
+#response{min-height:40px;color:#8a3827;padding:5px}
+#more{min-width:136px}
+#verse{font:24px/1.7 KaiTi,serif;padding:10px 0}
+#version{font-size:13px;line-height:1.5;margin:15px;color:#776a56}
+@media(max-width:630px){main{padding:10px}header b{font-size:20px}h1{font-size:34px}.option{font-size:17px;padding:5px;margin:3px}.letter{font-size:26px}#list button{font-size:16px;width:48%}#question{font-size:23px}.card h2{font-size:24px}#verse{font-size:21px}}
+@media(max-height:540px){main{padding:6px}header{padding:4px 12px}header b{font-size:18px}.top{margin:0 0 5px}.card{padding:7px 5px}#question{margin:4px;font-size:24px}.card h2{font-size:21px}#response{padding:1px;min-height:29px}.option{min-height:45px;margin:3px;font-size:19px}.letter{font-size:24px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html?v=tablet-03">回完整版</a><b>古诗寻宝 <small>轻量版</small></b></header>
+<main id="game"><p>正在展开诗卷…</p><noscript>请在浏览器设置中启用 JavaScript。</noscript></main>
+<script>
+/* 《义务教育语文课程标准（2022年版）》附录·优秀诗文背诵推荐篇目 1~6年级 75 篇
+   字段：n 序号 | t 题目 | d 朝代 | a 作者 | l 诗句行 | b 每行挖字题 "答案|干扰1|干扰2|干扰3" | k 通关称号 */
+window.POEMS = [
+{n:1,t:"江南",d:"汉",a:"汉乐府",k:"采莲小达人",
+ l:["江南可采莲，莲叶何田田。","鱼戏莲叶间。","鱼戏莲叶东，鱼戏莲叶西，","鱼戏莲叶南，鱼戏莲叶北。"],
+ b:["莲|花|叶|草","间|中|里|旁","东|南|西|北","南|东|西|北"]},
+
+{n:2,t:"长歌行",d:"汉",a:"汉乐府",k:"惜时小行家",
+ l:["青青园中葵，","朝露待日晞。","阳春布德泽，","万物生光辉。","常恐秋节至，","焜黄华叶衰。","百川东到海，","何时复西归？","少壮不努力，老大徒伤悲。"],
+ b:["葵|花|草|叶","晞|干|晒|露","泽|光|恩|雨","辉|光|荣|色","恐|怕|忧|恨","衰|黄|落|枯","川|河|水|江","归|回|来|还","努|勤|奋|勉"]},
+
+{n:3,t:"敕勒歌",d:"北朝",a:"北朝民歌",k:"草原小牧人",
+ l:["敕勒川，阴山下。","天似穹庐，笼盖四野。","天苍苍，野茫茫，","风吹草低见牛羊。"],
+ b:["川|原|野|山","庐|帐|屋|盖","苍|蓝|青|白","牛|马|羊|驼"]},
+
+{n:4,t:"咏鹅",d:"唐",a:"骆宾王",k:"咏鹅小诗人",
+ l:["鹅，鹅，鹅，","曲项向天歌。","白毛浮绿水，","红掌拨清波。"],
+ b:["鹅|鸭|鸡|鸟","曲|弯|直|长","毛|羽|色|头","掌|脚|爪|翅"]},
+
+{n:5,t:"风",d:"唐",a:"李峤",k:"追风小使者",
+ l:["解落三秋叶，","能开二月花。","过江千尺浪，","入竹万竿斜。"],
+ b:["叶|花|草|木","花|叶|枝|草","浪|水|波|潮","斜|歪|倒|弯"]},
+
+{n:6,t:"咏柳",d:"唐",a:"贺知章",k:"春风小裁缝",
+ l:["碧玉妆成一树高，","万条垂下绿丝绦。","不知细叶谁裁出，","二月春风似剪刀。"],
+ b:["碧|绿|青|白","丝|线|柳|条","裁|剪|画|绣","剪|刀|裁|针"]},
+
+{n:7,t:"回乡偶书",d:"唐",a:"贺知章",k:"归乡小游子",
+ l:["少小离家老大回，","乡音无改鬓毛衰。","儿童相见不相识，","笑问客从何处来。"],
+ b:["离|别|出|归","衰|白|老|霜","识|认|知|见","客|人|友|邻"]},
+
+{n:8,t:"凉州词",d:"唐",a:"王之涣",k:"边塞小卫士",
+ l:["黄河远上白云间，","一片孤城万仞山。","羌笛何须怨杨柳，","春风不度玉门关。"],
+ b:["河|江|水|湖","城|山|关|楼","笛|琴|箫|鼓","关|山|城|门"]},
+
+{n:9,t:"登鹳雀楼",d:"唐",a:"王之涣",k:"登高小远眺",
+ l:["白日依山尽，","黄河入海流。","欲穷千里目，","更上一层楼。"],
+ b:["日|月|云|天","海|河|江|流","穷|尽|极|望","层|重|高|级"]},
+
+{n:10,t:"春晓",d:"唐",a:"孟浩然",k:"听春小诗人",
+ l:["春眠不觉晓，","处处闻啼鸟。","夜来风雨声，","花落知多少。"],
+ b:["眠|睡|起|醒","啼|鸣|叫|飞","声|音|响|歌","落|开|飞|谢"]},
+
+{n:11,t:"凉州词",d:"唐",a:"王翰",k:"沙场小勇士",
+ l:["葡萄美酒夜光杯，","欲饮琵琶马上催。","醉卧沙场君莫笑，","古来征战几人回？"],
+ b:["酒|茶|水|杯","琵|琴|笛|鼓","沙|战|边|疆","征|出|从|战"]},
+
+{n:12,t:"出塞",d:"唐",a:"王昌龄",k:"戍边小将军",
+ l:["秦时明月汉时关，","万里长征人未还。","但使龙城飞将在，","不教胡马度阴山。"],
+ b:["月|日|云|星","征|行|战|出","将|军|兵|帅","马|骑|兵|车"]},
+
+{n:13,t:"芙蓉楼送辛渐",d:"唐",a:"王昌龄",k:"冰心小君子",
+ l:["寒雨连江夜入吴，","平明送客楚山孤。","洛阳亲友如相问，","一片冰心在玉壶。"],
+ b:["雨|雪|风|霜","客|友|人|君","问|知|说|闻","冰|玉|清|白"]},
+
+{n:14,t:"鹿柴",d:"唐",a:"王维",k:"空山小隐者",
+ l:["空山不见人，","但闻人语响。","返景入深林，","复照青苔上。"],
+ b:["空|深|青|幽","语|声|音|歌","林|山|树|谷","苔|草|石|藤"]},
+
+{n:15,t:"送元二使安西",d:"唐",a:"王维",k:"送别小知己",
+ l:["渭城朝雨浥轻尘，","客舍青青柳色新。","劝君更尽一杯酒，","西出阳关无故人。"],
+ b:["雨|风|露|尘","柳|草|树|花","酒|茶|水|杯","关|山|城|门"]},
+
+{n:16,t:"九月九日忆山东兄弟",d:"唐",a:"王维",k:"思亲小暖宝",
+ l:["独在异乡为异客，","每逢佳节倍思亲。","遥知兄弟登高处，","遍插茱萸少一人。"],
+ b:["客|人|旅|君","亲|家|母|友","兄|弟|姐|妹","茱|菊|兰|桂"]},
+
+{n:17,t:"静夜思",d:"唐",a:"李白",k:"望月小诗人",
+ l:["床前明月光，","疑是地上霜。","举头望明月，","低头思故乡。"],
+ b:["月|日|星|云","霜|雪|露|冰","举|抬|低|望","故|家|他|归"]},
+
+{n:18,t:"古朗月行",d:"唐",a:"李白",k:"追月小梦想家",
+ l:["小时不识月，","呼作白玉盘。","又疑瑶台镜，","飞在青云端。","仙人垂两足，","桂树何团团。","白兔捣药成，","问言与谁餐。"],
+ b:["识|知|认|见","盘|镜|碗|盆","镜|盘|台|池","云|天|霄|空","仙|神|人|佛","桂|玉|银|花","兔|玉|白|蟾","餐|吃|食|饮"]},
+
+{n:19,t:"望庐山瀑布",d:"唐",a:"李白",k:"飞瀑小画师",
+ l:["日照香炉生紫烟，","遥看瀑布挂前川。","飞流直下三千尺，","疑是银河落九天。"],
+ b:["烟|云|雾|霞","瀑|河|水|流","流|水|飞|直","银|天|云|星"]},
+
+{n:20,t:"赠汪伦",d:"唐",a:"李白",k:"重情小侠客",
+ l:["李白乘舟将欲行，","忽闻岸上踏歌声。","桃花潭水深千尺，","不及汪伦送我情。"],
+ b:["舟|船|帆|车","歌|声|曲|音","潭|水|湖|江","情|心|意|恩"]},
+
+{n:21,t:"黄鹤楼送孟浩然之广陵",d:"唐",a:"李白",k:"孤帆小送别",
+ l:["故人西辞黄鹤楼，","烟花三月下扬州。","孤帆远影碧空尽，","唯见长江天际流。"],
+ b:["鹤|鹳|鸟|楼","烟|花|云|雾","帆|船|舟|影","江|河|水|海"]},
+
+{n:22,t:"早发白帝城",d:"唐",a:"李白",k:"轻舟小快手",
+ l:["朝辞白帝彩云间，","千里江陵一日还。","两岸猿声啼不住，","轻舟已过万重山。"],
+ b:["云|霞|雾|天","还|回|归|返","猿|鸟|兽|猴","舟|船|帆|骑"]},
+
+{n:23,t:"望天门山",d:"唐",a:"李白",k:"碧水小旅行家",
+ l:["天门中断楚江开，","碧水东流至此回。","两岸青山相对出，","孤帆一片日边来。"],
+ b:["江|河|水|湖","碧|绿|清|青","山|峰|岭|崖","帆|船|舟|雁"]},
+
+{n:24,t:"别董大",d:"唐",a:"高适",k:"知音小暖心",
+ l:["千里黄云白日曛，","北风吹雁雪纷纷。","莫愁前路无知己，","天下谁人不识君？"],
+ b:["云|雾|沙|尘","雁|鸟|鹰|鹤","路|程|途|道","君|你|人|客"]},
+
+{n:25,t:"绝句",d:"唐",a:"杜甫",k:"色彩小画家",
+ l:["两个黄鹂鸣翠柳，","一行白鹭上青天。","窗含西岭千秋雪，","门泊东吴万里船。"],
+ b:["鹂|鸟|莺|燕","鹭|鸟|鹤|鸥","雪|霜|云|冰","船|舟|帆|车"]},
+
+{n:26,t:"春夜喜雨",d:"唐",a:"杜甫",k:"听雨小诗人",
+ l:["好雨知时节，","当春乃发生。","随风潜入夜，","润物细无声。","野径云俱黑，","江船火独明。","晓看红湿处，","花重锦官城。"],
+ b:["时|节|季|令","春|秋|夏|冬","夜|晓|晨|晚","声|音|响|语","黑|暗|夜|深","明|亮|光|灯","湿|红|润|露","城|都|京|乡"]},
+
+{n:27,t:"绝句",d:"唐",a:"杜甫",k:"春暖小诗人",
+ l:["迟日江山丽，","春风花草香。","泥融飞燕子，","沙暖睡鸳鸯。"],
+ b:["丽|美|明|好","香|甜|清|芳","燕|鸟|莺|雁","鸳|燕|鸟|鸭"]},
+
+{n:28,t:"江畔独步寻花",d:"唐",a:"杜甫",k:"赏花小闲人",
+ l:["黄师塔前江水东，","春光懒困倚微风。","桃花一簇开无主，","可爱深红爱浅红？"],
+ b:["江|河|水|湖","风|云|雨|光","桃|梨|梅|杏","深|浅|红|粉"]},
+
+{n:29,t:"枫桥夜泊",d:"唐",a:"张继",k:"夜泊小旅人",
+ l:["月落乌啼霜满天，","江枫渔火对愁眠。","姑苏城外寒山寺，","夜半钟声到客船。"],
+ b:["乌|鸟|鸦|雁","渔|灯|火|船","寺|庙|塔|楼","钟|鼓|声|铃"]},
+
+{n:30,t:"滁州西涧",d:"唐",a:"韦应物",k:"野渡小船夫",
+ l:["独怜幽草涧边生，","上有黄鹂深树鸣。","春潮带雨晚来急，","野渡无人舟自横。"],
+ b:["草|花|木|叶","鹂|鸟|莺|燕","潮|水|雨|浪","舟|船|帆|渡"]},
+
+{n:31,t:"渔歌子",d:"唐",a:"张志和",k:"烟波小钓翁",
+ l:["西塞山前白鹭飞，","桃花流水鳜鱼肥。","青箬笠，绿蓑衣，","斜风细雨不须归。"],
+ b:["鹭|鸟|鹤|鸥","鳜|鱼|鲤|虾","笠|衣|帽|蓑","归|回|还|家"]},
+
+{n:32,t:"塞下曲",d:"唐",a:"卢纶",k:"雪夜小骑兵",
+ l:["月黑雁飞高，","单于夜遁逃。","欲将轻骑逐，","大雪满弓刀。"],
+ b:["雁|鸟|鹰|鹤","夜|晓|晨|暗","骑|马|兵|将","弓|箭|刀|剑"]},
+
+{n:33,t:"游子吟",d:"唐",a:"孟郊",k:"感恩小孝星",
+ l:["慈母手中线，","游子身上衣。","临行密密缝，","意恐迟迟归。","谁言寸草心，","报得三春晖。"],
+ b:["线|针|布|丝","衣|裳|衫|服","缝|补|织|绣","归|回|还|家","草|花|木|叶","晖|光|春|阳"]},
+
+{n:34,t:"早春呈水部张十八员外",d:"唐",a:"韩愈",k:"早春小发现家",
+ l:["天街小雨润如酥，","草色遥看近却无。","最是一年春好处，","绝胜烟柳满皇都。"],
+ b:["雨|雪|露|水","草|花|柳|色","春|秋|夏|冬","柳|烟|花|草"]},
+
+{n:35,t:"望洞庭",d:"唐",a:"刘禹锡",k:"洞庭小画师",
+ l:["湖光秋月两相和，","潭面无风镜未磨。","遥望洞庭山水翠，","白银盘里一青螺。"],
+ b:["月|日|云|光","镜|湖|水|面","翠|青|绿|碧","螺|山|岛|峰"]},
+
+{n:36,t:"浪淘沙",d:"唐",a:"刘禹锡",k:"黄河小浪花",
+ l:["九曲黄河万里沙，","浪淘风簸自天涯。","如今直上银河去，","同到牵牛织女家。"],
+ b:["河|江|水|海","浪|波|水|潮","银|天|云|星","牛|织|女|星"]},
+
+{n:37,t:"赋得古原草送别",d:"唐",a:"白居易",k:"草原小诗人",
+ l:["离离原上草，","一岁一枯荣。","野火烧不尽，","春风吹又生。","远芳侵古道，","晴翠接荒城。","又送王孙去，","萋萋满别情。"],
+ b:["草|花|木|原","荣|枯|春|秋","烧|燃|焚|野","生|长|发|出","道|路|途|原","城|都|楼|关","送|别|去|归","情|心|意|恩"]},
+
+{n:38,t:"池上",d:"唐",a:"白居易",k:"采莲小顽童",
+ l:["小娃撑小艇，","偷采白莲回。","不解藏踪迹，","浮萍一道开。"],
+ b:["艇|船|舟|帆","莲|花|叶|藕","藏|隐|躲|埋","萍|草|叶|花"]},
+
+{n:39,t:"忆江南",d:"唐",a:"白居易",k:"江南小向导",
+ l:["江南好，风景旧曾谙。","日出江花红胜火，","春来江水绿如蓝。","能不忆江南？"],
+ b:["谙|知|识|记","红|白|紫|黄","蓝|绿|青|碧","忆|想|念|思"]},
+
+{n:40,t:"小儿垂钓",d:"唐",a:"胡令能",k:"垂钓小专注",
+ l:["蓬头稚子学垂纶，","侧坐莓苔草映身。","路人借问遥招手，","怕得鱼惊不应人。"],
+ b:["纶|钓|鱼|线","苔|草|花|石","招|手|摇|指","惊|怕|慌|吓"]},
+
+{n:41,t:"悯农（其二）",d:"唐",a:"李绅",k:"惜粮小卫士",
+ l:["锄禾日当午，","汗滴禾下土。","谁知盘中餐，","粒粒皆辛苦。"],
+ b:["锄|耕|种|犁","汗|水|泪|雨","餐|饭|食|粮","辛|苦|劳|累"]},
+
+{n:42,t:"悯农（其一）",d:"唐",a:"李绅",k:"悯农小爱心",
+ l:["春种一粒粟，","秋收万颗子。","四海无闲田，","农夫犹饿死。"],
+ b:["粟|米|谷|种","收|获|种|耕","闲|荒|空|田","饿|死|饥|穷"]},
+
+{n:43,t:"江雪",d:"唐",a:"柳宗元",k:"寒江小钓翁",
+ l:["千山鸟飞绝，","万径人踪灭。","孤舟蓑笠翁，","独钓寒江雪。"],
+ b:["鸟|雁|鹰|鹤","踪|迹|影|路","舟|船|帆|艇","钓|垂|鱼|雪"]},
+
+{n:44,t:"寻隐者不遇",d:"唐",a:"贾岛",k:"寻隐小侦探",
+ l:["松下问童子，","言师采药去。","只在此山中，","云深不知处。"],
+ b:["童|子|人|弟","药|草|花|茶","山|林|峰|岭","云|雾|山|深"]},
+
+{n:45,t:"山行",d:"唐",a:"杜牧",k:"登山小诗人",
+ l:["远上寒山石径斜，","白云生处有人家。","停车坐爱枫林晚，","霜叶红于二月花。"],
+ b:["径|路|道|坡","家|户|屋|人","枫|树|林|花","霜|雪|秋|露"]},
+
+{n:46,t:"清明",d:"唐",a:"杜牧",k:"寻杏小牧童",
+ l:["清明时节雨纷纷，","路上行人欲断魂。","借问酒家何处有？","牧童遥指杏花村。"],
+ b:["雨|风|雪|露","魂|心|肠|愁","酒|茶|水|饭","杏|桃|梅|梨"]},
+
+{n:47,t:"江南春",d:"唐",a:"杜牧",k:"江南小导游",
+ l:["千里莺啼绿映红，","水村山郭酒旗风。","南朝四百八十寺，","多少楼台烟雨中。"],
+ b:["莺|鸟|燕|鹂","旗|帆|幡|店","寺|庙|塔|楼","楼|台|亭|阁"]},
+
+{n:48,t:"蜂",d:"唐",a:"罗隐",k:"采蜜小蜜蜂",
+ l:["不论平地与山尖，","无限风光尽被占。","采得百花成蜜后，","为谁辛苦为谁甜？"],
+ b:["地|山|田|原","占|取|得|采","蜜|糖|甜|花","甜|苦|香|酸"]},
+
+{n:49,t:"江上渔者",d:"宋",a:"范仲淹",k:"风浪小渔夫",
+ l:["江上往来人，","但爱鲈鱼美。","君看一叶舟，","出没风波里。"],
+ b:["往|来|行|过","鲈|鱼|鲤|虾","舟|船|帆|叶","波|浪|风|水"]},
+
+{n:50,t:"元日",d:"宋",a:"王安石",k:"迎春小福星",
+ l:["爆竹声中一岁除，","春风送暖入屠苏。","千门万户曈曈日，","总把新桃换旧符。"],
+ b:["爆|鞭|烟|火","暖|春|风|阳","曈|明|亮|红","桃|符|门|春"]},
+
+{n:51,t:"泊船瓜洲",d:"宋",a:"王安石",k:"归心小诗人",
+ l:["京口瓜洲一水间，","钟山只隔数重山。","春风又绿江南岸，","明月何时照我还。"],
+ b:["水|江|河|湖","山|峰|岭|城","绿|青|碧|春","还|归|回|家"]},
+
+{n:52,t:"书湖阴先生壁",d:"宋",a:"王安石",k:"田园小管家",
+ l:["茅檐长扫净无苔，","花木成畦手自栽。","一水护田将绿绕，","两山排闼送青来。"],
+ b:["苔|草|尘|叶","栽|种|植|养","绿|青|碧|田","青|绿|碧|山"]},
+
+{n:53,t:"六月二十七日望湖楼醉书",d:"宋",a:"苏轼",k:"观雨小奇才",
+ l:["黑云翻墨未遮山，","白雨跳珠乱入船。","卷地风来忽吹散，","望湖楼下水如天。"],
+ b:["墨|云|雨|雾","珠|雨|水|点","散|吹|开|飞","天|水|云|湖"]},
+
+{n:54,t:"饮湖上初晴后雨",d:"宋",a:"苏轼",k:"西湖小美人",
+ l:["水光潋滟晴方好，","山色空蒙雨亦奇。","欲把西湖比西子，","淡妆浓抹总相宜。"],
+ b:["晴|雨|风|云","雨|晴|雾|雪","西|东|南|北","宜|好|美|丽"]},
+
+{n:55,t:"惠崇春江晚景",d:"宋",a:"苏轼",k:"春江小鸭友",
+ l:["竹外桃花三两枝，","春江水暖鸭先知。","蒌蒿满地芦芽短，","正是河豚欲上时。"],
+ b:["桃|梅|杏|梨","鸭|鹅|鸟|鸡","芦|草|竹|芽","豚|鱼|鲤|虾"]},
+
+{n:56,t:"题西林壁",d:"宋",a:"苏轼",k:"观山小哲人",
+ l:["横看成岭侧成峰，","远近高低各不同。","不识庐山真面目，","只缘身在此山中。"],
+ b:["岭|峰|山|峦","高|低|远|近","目|面|容|形","山|峰|岭|林"]},
+
+{n:57,t:"夏日绝句",d:"宋",a:"李清照",k:"英雄小豪杰",
+ l:["生当作人杰，","死亦为鬼雄。","至今思项羽，","不肯过江东。"],
+ b:["杰|豪|俊|英","雄|鬼|杰|霸","羽|项|霸|王","江|河|水|湖"]},
+
+{n:58,t:"三衢道中",d:"宋",a:"曾几",k:"山行小歌手",
+ l:["梅子黄时日日晴，","小溪泛尽却山行。","绿阴不减来时路，","添得黄鹂四五声。"],
+ b:["梅|杏|桃|梨","溪|河|水|江","阴|树|林|草","鹂|鸟|莺|燕"]},
+
+{n:59,t:"示儿",d:"宋",a:"陆游",k:"爱国小赤子",
+ l:["死去元知万事空，","但悲不见九州同。","王师北定中原日，","家祭无忘告乃翁。"],
+ b:["空|无|忘|知","同|一|全|合","定|平|收|复","祭|拜|祀|祖"]},
+
+{n:60,t:"秋夜将晓出篱门迎凉有感",d:"宋",a:"陆游",k:"望河小志士",
+ l:["三万里河东入海，","五千仞岳上摩天。","遗民泪尽胡尘里，","南望王师又一年。"],
+ b:["河|江|水|湖","岳|山|峰|岭","泪|血|汗|哭","师|军|兵|将"]},
+
+{n:61,t:"四时田园杂兴（其三十一）",d:"宋",a:"范成大",k:"田园小帮手",
+ l:["昼出耘田夜绩麻，","村庄儿女各当家。","童孙未解供耕织，","也傍桑阴学种瓜。"],
+ b:["耘|耕|种|锄","家|户|门|村","耕|织|种|学","瓜|豆|菜|果"]},
+
+{n:62,t:"四时田园杂兴（其二十五）",d:"宋",a:"范成大",k:"篱落小观察家",
+ l:["梅子金黄杏子肥，","麦花雪白菜花稀。","日长篱落无人过，","惟有蜻蜓蛱蝶飞。"],
+ b:["梅|杏|桃|梨","麦|稻|谷|粟","篱|墙|院|门","蜓|蝶|蜂|鸟"]},
+
+{n:63,t:"小池",d:"宋",a:"杨万里",k:"小荷小观察家",
+ l:["泉眼无声惜细流，","树阴照水爱晴柔。","小荷才露尖尖角，","早有蜻蜓立上头。"],
+ b:["泉|水|池|溪","柔|晴|水|光","荷|莲|叶|花","蜓|蝶|蜂|鸟"]},
+
+{n:64,t:"晓出净慈寺送林子方",d:"宋",a:"杨万里",k:"荷花小画家",
+ l:["毕竟西湖六月中，","风光不与四时同。","接天莲叶无穷碧，","映日荷花别样红。"],
+ b:["西|东|南|北","四|三|五|六","碧|绿|青|翠","红|粉|白|紫"]},
+
+{n:65,t:"春日",d:"宋",a:"朱熹",k:"寻春小使者",
+ l:["胜日寻芳泗水滨，","无边光景一时新。","等闲识得东风面，","万紫千红总是春。"],
+ b:["芳|花|春|景","新|鲜|明|好","东|西|南|北","春|花|红|紫"]},
+
+{n:66,t:"观书有感",d:"宋",a:"朱熹",k:"读书小哲人",
+ l:["半亩方塘一鉴开，","天光云影共徘徊。","问渠那得清如许？","为有源头活水来。"],
+ b:["鉴|镜|池|塘","云|天|光|影","清|明|净|纯","源|泉|水|根"]},
+
+{n:67,t:"题临安邸",d:"宋",a:"林升",k:"清醒小观察家",
+ l:["山外青山楼外楼，","西湖歌舞几时休？","暖风熏得游人醉，","直把杭州作汴州。"],
+ b:["楼|山|城|亭","歌|舞|酒|乐","醉|睡|迷|乐","汴|杭|州|京"]},
+
+{n:68,t:"游园不值",d:"宋",a:"叶绍翁",k:"探春小访客",
+ l:["应怜屐齿印苍苔，","小扣柴扉久不开。","春色满园关不住，","一枝红杏出墙来。"],
+ b:["苔|草|泥|石","扉|门|窗|墙","园|院|花|春","杏|桃|梅|花"]},
+
+{n:69,t:"乡村四月",d:"宋",a:"翁卷",k:"乡村小劳模",
+ l:["绿遍山原白满川，","子规声里雨如烟。","乡村四月闲人少，","才了蚕桑又插田。"],
+ b:["川|水|田|原","烟|雾|云|雨","闲|忙|少|多","插|种|耕|栽"]},
+
+{n:70,t:"墨梅",d:"元",a:"王冕",k:"墨梅小画家",
+ l:["我家洗砚池头树，","朵朵花开淡墨痕。","不要人夸颜色好，","只留清气满乾坤。"],
+ b:["砚|墨|池|笔","墨|痕|色|白","颜|色|花|墨","清|香|墨|白"]},
+
+{n:71,t:"石灰吟",d:"明",a:"于谦",k:"清白小硬汉",
+ l:["千锤万凿出深山，","烈火焚烧若等闲。","粉骨碎身浑不怕，","要留清白在人间。"],
+ b:["锤|凿|打|击","焚|烧|燃|火","骨|身|粉|碎","白|清|纯|明"]},
+
+{n:72,t:"竹石",d:"清",a:"郑燮",k:"坚韧小竹石",
+ l:["咬定青山不放松，","立根原在破岩中。","千磨万击还坚劲，","任尔东西南北风。"],
+ b:["咬|立|抓|抱","根|石|岩|本","劲|强|坚|硬","风|雨|霜|雪"]},
+
+{n:73,t:"所见",d:"清",a:"袁枚",k:"牧牛小歌手",
+ l:["牧童骑黄牛，","歌声振林樾。","意欲捕鸣蝉，","忽然闭口立。"],
+ b:["牛|马|羊|驴","樾|林|树|山","蝉|鸟|虫|蝶","闭|合|停|立"]},
+
+{n:74,t:"己亥杂诗",d:"清",a:"龚自珍",k:"祈愿小志士",
+ l:["九州生气恃风雷，","万马齐喑究可哀。","我劝天公重抖擞，","不拘一格降人才。"],
+ b:["雷|电|风|雨","马|牛|车|骑","擞|神|气|振","格|才|人|物"]},
+
+{n:75,t:"村居",d:"清",a:"高鼎",k:"放鸢小玩家",
+ l:["草长莺飞二月天，","拂堤杨柳醉春烟。","儿童散学归来早，","忙趁东风放纸鸢。"],
+ b:["莺|鸟|燕|鹂","柳|树|草|花","儿|童|子|女","鸢|鹰|鸟|筝"]}
+];
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)},poems=window.POEMS,root=$('game'),state,pool=[],i,j,k;
+  var key='gushixunbao.v1',saved={done:{}};
+  try{var raw=JSON.parse(localStorage.getItem(key));if(raw&&typeof raw==='object'&&raw.done&&typeof raw.done==='object'&&!Array.isArray(raw.done))saved=raw}catch(e){}
+  function shuffled(xs){
+    var i,j,t;for(i=xs.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=xs[i];xs[i]=xs[j];xs[j]=t}return xs
+  }
+  function tag(id,name,cls){return '<button id="'+id+'" class="'+(cls||'')+'">'+name+'</button>'}
+  function show(s){root.innerHTML=s;window.scrollTo(0,0)}
+  function doneCount(){var n=0,i;for(i=1;i<=75;i++)if(saved.done[i])n++;return n}
+  function home(){
+    var next=1;while(saved.done[next]&&next<=75)next++;if(next>75)next=1;
+    show('<div class="banner"><svg aria-hidden="true" viewBox="0 0 900 190" preserveAspectRatio="xMidYMid slice"><rect fill="#f6e9c9" width="900" height="190"/><circle cx="741" cy="62" r="36" fill="#dc7243"/><path fill="#bdceb0" d="M0 42L87 70 126 54 292 141 380 182H495L691 98 742 105 900 33V190H0Z"/><path fill="#7daa95" d="M0 82L60 91 87 83 258 170 390 190H520L660 144 744 145 900 65V190H0Z"/><path fill="#376f63" d="M0 113L63 117 197 190H590L804 148 900 111V190H0Z"/><path fill="#164b43" d="M0 145L143 190H699L900 144V190H0Z"/><path stroke="#244c43" stroke-width="2.5" fill="none" d="M600 55q11-7 17 0q4-9 18-11m-50 32q9-5 13 0q3-7 13-8"/></svg><div><h1>诗画长卷</h1><p>七十五首诗 · 点选即可作答</p>'+tag('go','开始闯关','main')+tag('duel','诗会擂台','red')+'</div></div><div class="bar"><input placeholder="搜诗名、诗人或诗句" type="search" id="filter"><b>选一首诗</b><p>已通关 '+doneCount()+' / 75</p></div><div id="list"></div><p id="version">轻量版保留填字和五题对战。完整诗画、语音与双人同屏请使用完整版。</p>');
+    $('go').onclick=function(){level(next)};$('duel').onclick=duel;$('filter').oninput=list;list();
+  }
+  function list(){
+    var html='',q=$('filter').value.trim(),p,i;
+    for(i=0;i<poems.length;i++){p=poems[i];if(q&&(p.t+p.a+p.l.join('')).indexOf(q)<0&&String(p.n)!==q)continue;
+      html+=tag('poem'+p.n,'<small>'+(p.n<10?'0':'')+p.n+'</small>'+p.t+(saved.done[p.n]?' ✓':''))}
+    $('list').innerHTML=html||'没有匹配的诗句。';
+    var buttons=$('list').getElementsByTagName('button');
+    for(i=0;i<buttons.length;i++)buttons[i].onclick=function(){level(Number(this.id.substr(4)))}
+  }
+  function level(n){state={p:poems[n-1],i:0,wrong:0,pk:false};round()}
+  function duel(){
+    var choices=shuffled(pool.slice()),qs=[],used={};
+    for(var j=0;j<choices.length&&qs.length<5;j++)if(!used[choices[j].n]){qs.push(choices[j]);used[choices[j].n]=1}
+    state={pk:true,qs:qs,i:0,wins:0,foe:0};round()
+  }
+  function round(){
+    var s=state,pk=s.pk,i=s.i,p=pk?poems[s.qs[i].n-1]:s.p,q=pk?s.qs[i]:null;
+    var choices,ans,prompt,title;
+    if(pk){
+      ans=q.b;prompt=q.a+q.punct+'……';choices=[ans];title='你 '+s.wins+' 比 '+s.foe+' 阿墨';
+      var distract=shuffled(pool.slice()),j;
+      for(j=0;j<distract.length&&choices.length<4;j++)if(distract[j].n!==p.n&&distract[j].b.length===ans.length&&choices.indexOf(distract[j].b)<0)choices.push(distract[j].b);
+    }else{
+      choices=p.b[i].split('|');ans=choices[0];prompt=p.l[i].replace(ans,'<em>？</em>');title=p.t;
+    }
+    shuffled(choices);
+    var options='';for(var x=0;x<choices.length;x++)options+=tag('o'+x,choices[x],pk?'option':'option letter');
+    var last=i===(pk?4:p.l.length-1);
+    show('<div class="top">'+tag('back','‹ 返回目录')+'<b>'+(pk?'擂台接句':'第 '+p.n+' 关')+' · '+(i+1)+' / '+(pk?5:p.l.length)+'</b></div><div class="card"><h2>'+title+'</h2><p>'+(pk?'接出下一句，答对多的一方获胜':p.d+' · '+p.a)+'</p><div id="question">'+prompt+'</div><div>'+options+'</div><p id="response" role="status"></p>'+tag('more',last?'看结果':'下一题','main')+'</div>');
+    $('back').onclick=home;$('more').style.display='none';
+    var locked=false;
+    function pick(){
+      if(locked)return;
+      var ok=this.textContent===ans;
+      if(!pk&&!ok){this.disabled=true;s.wrong++;$('response').textContent='再想想，这一句还可以填哪个字？';return}
+      locked=true;
+      for(var c=0;c<4;c++){$('o'+c).disabled=true;if(choices[c]===ans)$('o'+c).className+=' main'}
+      if(pk){if(ok)s.wins++;var rival=Math.random()<.55;if(rival)s.foe++;
+        $('response').textContent=(ok?'答对了':'正确答案是「'+ans+'」')+' · 阿墨'+(rival?'也得一分':'未得分')+' · 《'+p.t+'》';
+      }else{$('question').textContent=p.l[i];$('response').textContent='答对了！'}
+      $('more').style.display='inline-block';
+      $('more').onclick=function(){s.i++;if(last)finish();else round()};
+    }
+    for(var b=0;b<4;b++)$('o'+b).onclick=pick;
+  }
+  function finish(){
+    var s=state,p=s.p,title,line,buttons='';
+    if(s.pk){title=s.wins>s.foe?'擂台得胜':s.wins===s.foe?'平分秋色':'再接再厉';line='你 '+s.wins+' 比 '+s.foe+' 阿墨<br>轻量版对局不计入段位。'}
+    else{
+      var score=Math.max(60,100-5*s.wrong),stars=s.wrong===0?3:s.wrong<=2?2:1;
+      title=p.t+' · '+score+' 分';line=p.l.join('<br>');
+      try{
+        var fresh=JSON.parse(localStorage.getItem(key));
+        if(fresh&&fresh.done&&typeof fresh.done==='object'&&!Array.isArray(fresh.done))saved=fresh;
+        if(!saved.done[p.n]||saved.done[p.n].score<=score)saved.done[p.n]={score:score,stars:stars,wrong:s.wrong,at:Date.now()};
+        localStorage.setItem(key,JSON.stringify(saved));
+      }catch(e){line+='<br>本次进度仅在当前页面保留。'}
+      buttons=tag('next','下一首','main');
+    }
+    show('<div class="card"><h2>'+title+'</h2><div id="verse">'+line+'</div>'+tag('home','回到目录')+tag('again',s.pk?'再来一局':'再练一次',s.pk?'main':'')+buttons+'</div>');
+    $('home').onclick=home;$('again').onclick=s.pk?duel:function(){level(p.n)};if($('next'))$('next').onclick=function(){level(p.n%75+1)};
+  }
+  for(i=0;i<poems.length;i++){
+    var re=/([^，。？！、；：]+)([，？])([^，。？！、；：]+)/g,hit,src=poems[i].l.join('');
+    while((hit=re.exec(src))!==null)if(hit[1].length===hit[3].length&&(hit[1].length===5||hit[1].length===7))pool.push({a:hit[1],b:hit[3],punct:hit[2],n:poems[i].n});
+  }
+  home();
+})();
+</script>
+</body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#154b43">
+<title>古诗寻宝 · 轻量版</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193c35;background:#f9f5e9;font:17px/1.55 sans-serif;text-align:center}
+h1,h2,p{margin:0}
+button,a,input{color:inherit;font:inherit;border-radius:7px;border:1px solid #b7aa88;background:#fffcf2;min-height:45px;padding:7px 14px;margin:4px;text-decoration:none;display:inline-block;vertical-align:middle}
+button{cursor:pointer;touch-action:manipulation}button:disabled{color:#986458;background:#efe1d9}
+header{background:#133e37;color:#fff0c6;padding:9px 4%;overflow:hidden;text-align:left}
+header b{font:bold 23px/46px KaiTi,serif;letter-spacing:2px}header small{font-size:13px;font-weight:400;letter-spacing:0}header a{float:right;color:#ffe1a0;background:transparent;font-size:15px;border-color:#a28f6e;line-height:28px;margin:0}
+main{max-width:1000px;margin:auto;padding:15px}
+.banner{background:#e9ebcf;position:relative;overflow:hidden;border:1px solid #b2b391;border-radius:12px;padding:20px 12px}
+.banner svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.banner div{position:relative}
+h1{font:normal 44px/1.4 KaiTi,serif;letter-spacing:.12em}
+.banner p{margin:0 0 14px}
+.main{background:#136358;color:white;border-color:#136358}
+.red{background:#973f2d;color:#fff6dc;border-color:#863426}
+#list{text-align:left;margin-top:8px}
+#list button{width:32%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-align:left;font-size:18px;margin:4px .6%;padding:9px 12px}
+#list button small{color:#a74731;font-size:15px;margin-right:10px}
+.bar{margin-top:17px;text-align:left}
+.bar b{font:24px KaiTi,serif}
+input{float:right;min-height:40px;font-size:16px;width:52%;max-width:310px;margin:0}
+.bar p{font-size:14px;color:#735f42;margin-top:4px}
+.card{background:#fffdf5;border:1px solid #cdb88d;padding:16px 10px;border-radius:11px;max-width:880px;margin:auto}
+.top{margin-bottom:8px;overflow:hidden}
+.top button{float:left;margin:0}.top b{float:right;line-height:45px}
+.card h2{font:normal 31px/1.45 KaiTi,serif}
+#question{font:normal 34px/1.55 KaiTi,serif;margin:18px 0;color:#155646}
+#question em{color:#ae3825;font-style:normal;border:1px solid #cdb894;border-radius:6px;padding:0 5px}
+.option{width:46%;font-size:23px;min-height:57px}
+.letter{width:21%;font-size:31px}
+#response{min-height:40px;color:#8a3827;padding:5px}
+#more{min-width:136px}
+#verse{font:24px/1.7 KaiTi,serif;padding:10px 0}
+#version{font-size:13px;line-height:1.5;margin:15px;color:#776a56}
+@media(max-width:630px){main{padding:10px}header b{font-size:20px}h1{font-size:34px}.option{font-size:17px;padding:5px;margin:3px}.letter{font-size:26px}#list button{font-size:16px;width:48%}#question{font-size:23px}.card h2{font-size:24px}#verse{font-size:21px}}
+@media(max-height:540px){main{padding:6px}header{padding:4px 12px}header b{font-size:18px}.top{margin:0 0 5px}.card{padding:7px 5px}#question{margin:4px;font-size:24px}.card h2{font-size:21px}#response{padding:1px;min-height:29px}.option{min-height:45px;margin:3px;font-size:19px}.letter{font-size:24px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html?v=tablet-03">回完整版</a><b>古诗寻宝 <small>轻量版</small></b></header>
+<main id="game"><p>正在展开诗卷…</p><noscript>请在浏览器设置中启用 JavaScript。</noscript></main>
+<script>
+/*POEMS*/
+</script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)},poems=window.POEMS,root=$('game'),state,pool=[],i,j,k;
+  var key='gushixunbao.v1',saved={done:{}};
+  try{var raw=JSON.parse(localStorage.getItem(key));if(raw&&typeof raw==='object'&&raw.done&&typeof raw.done==='object'&&!Array.isArray(raw.done))saved=raw}catch(e){}
+  function shuffled(xs){
+    var i,j,t;for(i=xs.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=xs[i];xs[i]=xs[j];xs[j]=t}return xs
+  }
+  function tag(id,name,cls){return '<button id="'+id+'" class="'+(cls||'')+'">'+name+'</button>'}
+  function show(s){root.innerHTML=s;window.scrollTo(0,0)}
+  function doneCount(){var n=0,i;for(i=1;i<=75;i++)if(saved.done[i])n++;return n}
+  function home(){
+    var next=1;while(saved.done[next]&&next<=75)next++;if(next>75)next=1;
+    show('<div class="banner"><svg aria-hidden="true" viewBox="0 0 900 190" preserveAspectRatio="xMidYMid slice"><rect fill="#f6e9c9" width="900" height="190"/><circle cx="741" cy="62" r="36" fill="#dc7243"/><path fill="#bdceb0" d="M0 42L87 70 126 54 292 141 380 182H495L691 98 742 105 900 33V190H0Z"/><path fill="#7daa95" d="M0 82L60 91 87 83 258 170 390 190H520L660 144 744 145 900 65V190H0Z"/><path fill="#376f63" d="M0 113L63 117 197 190H590L804 148 900 111V190H0Z"/><path fill="#164b43" d="M0 145L143 190H699L900 144V190H0Z"/><path stroke="#244c43" stroke-width="2.5" fill="none" d="M600 55q11-7 17 0q4-9 18-11m-50 32q9-5 13 0q3-7 13-8"/></svg><div><h1>诗画长卷</h1><p>七十五首诗 · 点选即可作答</p>'+tag('go','开始闯关','main')+tag('duel','诗会擂台','red')+'</div></div><div class="bar"><input placeholder="搜诗名、诗人或诗句" type="search" id="filter"><b>选一首诗</b><p>已通关 '+doneCount()+' / 75</p></div><div id="list"></div><p id="version">轻量版保留填字和五题对战。完整诗画、语音与双人同屏请使用完整版。</p>');
+    $('go').onclick=function(){level(next)};$('duel').onclick=duel;$('filter').oninput=list;list();
+  }
+  function list(){
+    var html='',q=$('filter').value.trim(),p,i;
+    for(i=0;i<poems.length;i++){p=poems[i];if(q&&(p.t+p.a+p.l.join('')).indexOf(q)<0&&String(p.n)!==q)continue;
+      html+=tag('poem'+p.n,'<small>'+(p.n<10?'0':'')+p.n+'</small>'+p.t+(saved.done[p.n]?' ✓':''))}
+    $('list').innerHTML=html||'没有匹配的诗句。';
+    var buttons=$('list').getElementsByTagName('button');
+    for(i=0;i<buttons.length;i++)buttons[i].onclick=function(){level(Number(this.id.substr(4)))}
+  }
+  function level(n){state={p:poems[n-1],i:0,wrong:0,pk:false};round()}
+  function duel(){
+    var choices=shuffled(pool.slice()),qs=[],used={};
+    for(var j=0;j<choices.length&&qs.length<5;j++)if(!used[choices[j].n]){qs.push(choices[j]);used[choices[j].n]=1}
+    state={pk:true,qs:qs,i:0,wins:0,foe:0};round()
+  }
+  function round(){
+    var s=state,pk=s.pk,i=s.i,p=pk?poems[s.qs[i].n-1]:s.p,q=pk?s.qs[i]:null;
+    var choices,ans,prompt,title;
+    if(pk){
+      ans=q.b;prompt=q.a+q.punct+'……';choices=[ans];title='你 '+s.wins+' 比 '+s.foe+' 阿墨';
+      var distract=shuffled(pool.slice()),j;
+      for(j=0;j<distract.length&&choices.length<4;j++)if(distract[j].n!==p.n&&distract[j].b.length===ans.length&&choices.indexOf(distract[j].b)<0)choices.push(distract[j].b);
+    }else{
+      choices=p.b[i].split('|');ans=choices[0];prompt=p.l[i].replace(ans,'<em>？</em>');title=p.t;
+    }
+    shuffled(choices);
+    var options='';for(var x=0;x<choices.length;x++)options+=tag('o'+x,choices[x],pk?'option':'option letter');
+    var last=i===(pk?4:p.l.length-1);
+    show('<div class="top">'+tag('back','‹ 返回目录')+'<b>'+(pk?'擂台接句':'第 '+p.n+' 关')+' · '+(i+1)+' / '+(pk?5:p.l.length)+'</b></div><div class="card"><h2>'+title+'</h2><p>'+(pk?'接出下一句，答对多的一方获胜':p.d+' · '+p.a)+'</p><div id="question">'+prompt+'</div><div>'+options+'</div><p id="response" role="status"></p>'+tag('more',last?'看结果':'下一题','main')+'</div>');
+    $('back').onclick=home;$('more').style.display='none';
+    var locked=false;
+    function pick(){
+      if(locked)return;
+      var ok=this.textContent===ans;
+      if(!pk&&!ok){this.disabled=true;s.wrong++;$('response').textContent='再想想，这一句还可以填哪个字？';return}
+      locked=true;
+      for(var c=0;c<4;c++){$('o'+c).disabled=true;if(choices[c]===ans)$('o'+c).className+=' main'}
+      if(pk){if(ok)s.wins++;var rival=Math.random()<.55;if(rival)s.foe++;
+        $('response').textContent=(ok?'答对了':'正确答案是「'+ans+'」')+' · 阿墨'+(rival?'也得一分':'未得分')+' · 《'+p.t+'》';
+      }else{$('question').textContent=p.l[i];$('response').textContent='答对了！'}
+      $('more').style.display='inline-block';
+      $('more').onclick=function(){s.i++;if(last)finish();else round()};
+    }
+    for(var b=0;b<4;b++)$('o'+b).onclick=pick;
+  }
+  function finish(){
+    var s=state,p=s.p,title,line,buttons='';
+    if(s.pk){title=s.wins>s.foe?'擂台得胜':s.wins===s.foe?'平分秋色':'再接再厉';line='你 '+s.wins+' 比 '+s.foe+' 阿墨<br>轻量版对局不计入段位。'}
+    else{
+      var score=Math.max(60,100-5*s.wrong),stars=s.wrong===0?3:s.wrong<=2?2:1;
+      title=p.t+' · '+score+' 分';line=p.l.join('<br>');
+      try{
+        var fresh=JSON.parse(localStorage.getItem(key));
+        if(fresh&&fresh.done&&typeof fresh.done==='object'&&!Array.isArray(fresh.done))saved=fresh;
+        if(!saved.done[p.n]||saved.done[p.n].score<=score)saved.done[p.n]={score:score,stars:stars,wrong:s.wrong,at:Date.now()};
+        localStorage.setItem(key,JSON.stringify(saved));
+      }catch(e){line+='<br>本次进度仅在当前页面保留。'}
+      buttons=tag('next','下一首','main');
+    }
+    show('<div class="card"><h2>'+title+'</h2><div id="verse">'+line+'</div>'+tag('home','回到目录')+tag('again',s.pk?'再来一局':'再练一次',s.pk?'main':'')+buttons+'</div>');
+    $('home').onclick=home;$('again').onclick=s.pk?duel:function(){level(p.n)};if($('next'))$('next').onclick=function(){level(p.n%75+1)};
+  }
+  for(i=0;i<poems.length;i++){
+    var re=/([^，。？！、；：]+)([，？])([^，。？！、；：]+)/g,hit,src=poems[i].l.join('');
+    while((hit=re.exec(src))!==null)if(hit[1].length===hit[3].length&&(hit[1].length===5||hit[1].length===7))pool.push({a:hit[1],b:hit[3],punct:hit[2],n:poems[i].n});
+  }
+  home();
+})();
+</script>
+</body></html>

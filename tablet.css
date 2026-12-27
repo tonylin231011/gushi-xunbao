@@ -1,0 +1,93 @@
+/* Older tablets may have grid but no aspect-ratio, logical margins or native dialog. */
+dialog:not([open]){display:none!important}
+body.plain-sheet:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;background:#071b20aa;z-index:50}
+body.plain-sheet #sheet[open]{display:block;z-index:51;overflow:auto;max-height:90vh;top:50%;bottom:auto;transform:translateY(-50%);animation:none}
+body.plain-sheet #mainWrap,body.plain-sheet #mast{pointer-events:none}
+@supports not (aspect-ratio:1){
+ .frame{margin-left:auto;margin-right:auto}
+ .cover-art{height:0;padding-top:61.72%}
+ .painting>span{height:0;padding-top:102.1%}
+ .mat{height:var(--art-size);max-height:45vw}
+ .print:after,.vs-mark:after{content:"";display:block;padding-top:100%}
+ .vs-mark{display:flex;align-items:center;justify-content:center}
+ .vs-mark:after{width:0}
+ .pk-opt small,.pair-opts small{height:1.65em}
+ .free-verse>div:first-child{height:100px;width:100px}
+ .hero .actions .btn+.btn,.tool-row .btn+.btn{margin-left:10px}
+ #modeTabs button+button{margin-left:1vw}
+ .lobby .battle-settings{margin:10px auto}
+ .lobby .choice,.lobby #poolPicker{margin-right:8px}
+ .pk-opts{margin:7px auto}
+ .read-actions>*{margin:3px}
+ .duellist>*+*{margin-top:6px}
+ .pair-setup>*+*{margin-top:7px}
+ .read-lines span{display:block}
+}
+@supports not (width:clamp(1px,2vw,3px)){
+ :root{--mx:3vw}
+ .frame{margin-left:auto;margin-right:auto}
+ .mast-in{height:56px}
+ #brand{font-size:24px;font-family:var(--brush)}
+ #brand img{margin-right:7px}
+ #modeTabs button{font-size:15px}
+ .hero{height:300px}
+ .hero h1{font:66px var(--brush)}
+ .hero .btn,.eyebrow,.hero p{font:17px var(--verse)}
+ .grid{grid-gap:14px}
+ .caption{padding:10px}
+ .words strong{font:21px var(--verse)}
+ .search-box{width:205px}
+ .desk{height:calc(var(--room) - 18px);grid-gap:12px}
+ .mat{padding:10px;height:var(--fallback-box);width:var(--fallback-box)}
+ .verse{padding:14px}
+ .line,.line.wide{font-size:21px}
+ .poem-head h1{font:28px var(--brush)}
+ .poem-head h1.long{font:20px var(--verse)}
+ .opt{font:30px var(--verse);height:54px}
+ .print{width:95%}
+ dialog{width:91%;max-width:890px}
+ .info,.poster{max-width:520px}
+ .read-lines{font:20px/1.6 var(--verse)}
+ .reader .read-body{padding:15px}
+ .lobby{padding:12px 0}
+ .opponents{grid-gap:11px;max-height:none}
+ .plaque{padding:12px 5px}
+ .plaque b,.side b{font:26px var(--brush)}
+ .plaque small{font-size:14px}
+ .court-title h1{font:36px var(--brush)}
+ .vs-mark{width:80px;height:80px;font:60px var(--brush)}
+ .invitation{width:34vw;padding:15px}
+ .invitation h2{font:26px var(--brush)}
+ #vsGo{margin:12px 0;min-height:48px}
+ .battle{width:94%;padding:9px 0}
+ .sf-board{padding:14px 12px}
+ .riddle-body{font:28px var(--verse);margin-top:9px}
+ .missing i{width:22px;height:25px}
+ .team b,.totals strong{font:23px var(--brush)}
+ .pk-opts,.respond{width:100%}
+ .pk-opts,.pair-opts{grid-gap:9px}
+ .pk-opt,.pair-opts button{font:20px var(--verse);min-height:53px}
+ .respond{min-height:46px}
+ .pair-setup{padding:18px;width:88%;max-width:675px}
+ .pair-table,.pair-table.face{width:95%;grid-gap:14px;padding:12px 0}
+ .duellist{padding:16px}
+ .pair-prompt{font:23px var(--verse)}
+ .report-block,.outcome{max-width:94vw}
+ .voice-bar button+button{margin-left:7px}
+}
+@media(max-width:899px) and (min-height:810px),(max-width:660px) and (min-height:530px){
+ @supports not (width:clamp(1px,2vw,3px)){
+  .invitation,.sf-board{width:82vw}
+  .desk{height:auto}
+  .vs-mark{top:9%}
+  .opponents{grid-template-columns:1fr 1fr}
+ }
+}
+@media(max-height:610px){
+ @supports not (aspect-ratio:1){
+  .lobby .battle-settings{margin:5px auto}
+  .duellist>*+*{margin-top:3px}
+  .pair-setup>*+*{margin-top:1px}
+  .pk-opt,.pair-opts button{min-height:44px}
+ }
+}

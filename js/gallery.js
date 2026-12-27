@@ -246,8 +246,8 @@ window.Gallery=(function(){
    const button=$('poster');button.disabled=true;button.textContent='制画中…';
    try{
      const f=G.frame(p.n), img=new Image();
-     img.src=f.url;await img.decode();
-     await Promise.allSettled([document.fonts.load('60px Brush',p.t),document.fonts.load('44px Kai',p.l.join(''))]);
+     await G.loadImg(img,f.url);
+     if(document.fonts&&document.fonts.load)await Promise.all([document.fonts.load('60px Brush',p.t),document.fonts.load('44px Kai',p.l.join(''))].map(t=>t.catch(()=>null)));
      if(!button.isConnected)return;
      const cv=document.createElement('canvas'), w=cv.width=1080, h=cv.height=1560;
      const c=cv.getContext('2d');

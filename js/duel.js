@@ -197,7 +197,7 @@ window.PK = (function(){
   function splash(text){
     const el=$('flash');if(!el)return;
     el.innerHTML=`<span>${text}</span>`;
-    later(()=>el.replaceChildren(),1050);
+    later(()=>{el.textContent=''},1050);
   }
   function elapsed(){return M.spent+(M.since===null?0:(performance.now()-M.since)/1000)}
   function freeze(){
@@ -335,7 +335,7 @@ window.PK = (function(){
       clearJobs();G.hush();
       if(M.phase==='judge')reveal();
       $('sfStage')?.querySelectorAll('.sweep').forEach(el=>el.remove());
-      $('flash')?.replaceChildren();
+      if($('flash'))$('flash').textContent='';
     }
     sheet(`<h2 id="sheetTitle">${exiting?'要离开这局吗？':'对局已暂停'}</h2>
      <p>第 ${M.idx+1} 题 · 青蘅 ${M.pScore} 比 ${M.oScore} ${M.boss.name}</p>

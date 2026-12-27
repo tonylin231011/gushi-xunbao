@@ -61,7 +61,9 @@ window.Quiz = (function () {
   const lines=[];
   for(const p of POEMS){
     // 保留原句标点，不把句号后的下一句误当下联。
-    const clauses=Array.from(p.l.join('').matchAll(/([^，。？！、；：]+)([，。？！、；：]|$)/g),x=>({s:x[1],punct:x[2]}));
+    const clauses=[], source=p.l.join(''), part=/([^，。？！、；：]+)([，。？！、；：]|$)/g;
+    let hit;
+    while((hit=part.exec(source))!==null)clauses.push({s:hit[1],punct:hit[2]});
     lines.push({poem:p,clauses});
     for(const {s} of clauses){
       if(s.length===5||s.length===7)CLAUSES.push({s,n:p.n,len:s.length});

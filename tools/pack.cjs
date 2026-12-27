@@ -26,16 +26,19 @@ function inlineArt(images){
   for(const name of ['river','lake'])document.documentElement.style.setProperty('--art-'+name,'url("'+urls[name]+'")');
   window.INLINE_ART=urls;
 }
-function style(file){
-  return '<style>\n'+read(file).replace(/url\(["']?art\/(river|lake)[^)]*\)/g,'var(--art-$1)')
-    .replace(/url\(["']?(fonts\/[\w-]+\.woff2)["']?\)/g,(m,p)=>'url("data:font/woff2;base64,'+base(p)+'")')+'\n</style>';
+function style(css){
+  return css.replace(/url\(["']?art\/(river|lake)[^)]*\)/g,'var(--art-$1)')
+    .replace(/url\(["']?(fonts\/[\w-]+\.woff2)["']?\)/g,(m,p)=>'url("data:font/woff2;base64,'+base(p)+'")');
 }
 const legal=['brush','kai'].map(key=>'<script type="text/plain" id="OFL-'+key+'">\n'+read('fonts/OFL-'+key+'.txt')+'\n</script>').join('\n');
 const html=read('index.html')
   .replace(/<meta property="og:image".*?>\s*/g,'')
   .replace(/<link rel="(?:manifest|apple-touch-icon|preload)"[^>]*>\s*/g,'')
-  .replace(/<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?">/g,(m,file)=>style(file))
-  .replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g,(m,file)=>'<script>\n'+read(file).replace(/<\/script/gi,'<\\/script')+'\n</script>')
+  .replace(/<style>[\s\S]*?<\/style>/g,style)
+  .replace("retry.href='light.html'+location.hash;","retry.href=location.href;")
+  .replace("retry.textContent='打开轻量版';","retry.textContent='重新打开';")
+  .replace("a.href='./index.html?v='+Date.now()+location.hash;","a.href='https://tonylin231011.github.io/gushi-xunbao/';")
+  .replace("a.textContent='重试完整版';","a.textContent='访问网站';")
   .replaceAll('seal.svg',seal)
   .replace('</head>',()=>'<script>('+inlineArt+')('+JSON.stringify(art)+');</script>\n</head>')
   .replace('</body>',()=>legal+'\n</body>');

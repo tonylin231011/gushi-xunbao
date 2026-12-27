@@ -92,11 +92,11 @@ window.GSX = (function(){
   function review(p){extra.review[p.n]=Date.now();save()}
   function learned(p){delete extra.review[p.n];save()}
   function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function num(n){return String(n).padStart(2,'0')}
+  function num(n){return n<10?'0'+n:String(n)}
   function stars(n,max=3){
     return `<span class="stars" aria-label="${n} 星">${Array.from({length:max},(_,i)=>icon('star',i<n?'on':'')).join('')}</span>`;
   }
-  const totalStars=()=>Object.values(store.done).reduce((n,d)=>n+d.stars,0);
+  const totalStars=()=>Object.keys(store.done).reduce((sum,key)=>sum+store.done[key].stars,0);
   function rankTitle(n) {
     if (n >= 75) return '诗词小状元';
     if (n >= 50) return '诗词小翰林';
@@ -180,6 +180,11 @@ window.GSX = (function(){
   }
   const imgPaths={you:'jade-92aa86d85c',amo:'amo-9fafbd6f9e',liu:'liu-5e80e3062b',jin:'jin-3ff8876719',weng:'weng-e8121f2caf',lake:'lake-fd97423012'};
   function asset(name){return window.INLINE_ART?.[name]||'art/'+(imgPaths[name]||name)+'.webp'}
+  function loadImg(img,url){
+    return new Promise((resolve,reject)=>{
+      img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('图片加载失败'));img.src=url;
+    });
+  }
   function person(name){return `<img class="actor actor-${name}" draggable="false" alt="" src="${asset(name)}">`}
   // Each square is isolated from its neighbours by a small inset, including at fractional zoom.
   function frame(n){
@@ -196,6 +201,23 @@ window.GSX = (function(){
   }
   const dialog=$('sheet');
   let onClose;
+  const nativeSheet=typeof dialog.showModal==='function'&&typeof dialog.close==='function';
+  if(!nativeSheet){
+    dialog.open=false;
+    dialog.showModal=function(){
+      this.setAttribute('open','');this.open=true;
+      document.body.classList.add('plain-sheet');
+      const first=this.querySelector('[autofocus],button');
+      if(first)first.focus();
+    };
+    dialog.close=function(){
+      this.removeAttribute('open');this.open=false;
+      document.body.classList.remove('plain-sheet');
+    };
+    document.addEventListener('keydown',e=>{
+      if(dialog.open&&e.key==='Escape'){e.preventDefault();closeSheet()}
+    });
+  }
   function closeSheet(run=true){
     const cb=onClose;onClose=null;
     if(dialog.open)dialog.close();
@@ -241,7 +263,13 @@ window.GSX = (function(){
   }
   function viewport(){
     const view=window.visualViewport;
-    const h=Math.floor(view&&Math.abs(view.scale-1)<.01?view.height:innerHeight);
+    const h=Math.floor(view&&Math.abs(view.scale-1)<.01&&view.height>0?view.height:innerHeight);
+    if(!window.CSS||!CSS.supports('height','min(1px,2px)')){
+      const w=innerWidth,compact=w<660||w<950&&w/h<.83;
+      const available=h-$('mast').offsetHeight;
+      const art=compact?Math.min(available*.32,w*.57):Math.min(available-85,w*.41);
+      document.documentElement.style.setProperty('--fallback-box',Math.max(90,Math.floor(art))+'px');
+    }
     document.documentElement.style.setProperty('--vh',h+'px');
     document.documentElement.style.setProperty('--mast',$('mast').offsetHeight+'px');
   }
@@ -257,7 +285,7 @@ window.GSX = (function(){
     for(const el of document.querySelectorAll('#mainWrap>section')){
       el.hidden=el.id!==view;
       // Release old scenes, including the pool picker that is shared across modes.
-      if(el.hidden&&el.id!=='home')el.replaceChildren();
+      if(el.hidden&&el.id!=='home')el.textContent='';
     }
     const mode=[['home','book','诗画闯关','treasure'],['pk','flag','诗会擂台','pk'],['album','art','我的画册','album']];
     const brand=`<button id="brand" aria-label="古诗寻宝首页"><img src="seal.svg" alt="">古诗寻宝</button>`;
@@ -311,5 +339,5 @@ window.GSX = (function(){
     }
   });
   return {store,extra,save,$,esc,icon,num,stars,toast,sheet,closeSheet,tone,sfx,read,hush,readButton,canRead,
-    spoken:()=>spoken,asset,art,frame,person,motes,show,reflect,current,totalStars,rankTitle,doneCount,nextUnsolved,review,learned};
+    spoken:()=>spoken,loadImg,asset,art,frame,person,motes,show,reflect,current,totalStars,rankTitle,doneCount,nextUnsolved,review,learned};
 })();

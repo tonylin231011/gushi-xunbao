@@ -1,16 +1,15 @@
 /* 数据只属于本站。页面联网优先，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='atelier-02';
+const VERSION='tablet-03';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[
-  'index.html','ink.css','arena.css','seal.svg','manifest.webmanifest',
+  'index.html','light.html','seal.svg','manifest.webmanifest',
   'fonts/kai.woff2','fonts/brush.woff2',
   'art/icon192.png','art/icon512.png','art/river.webp',
   'art/lake-fd97423012.webp','art/jade-92aa86d85c.webp','art/amo-9fafbd6f9e.webp',
   'art/liu-5e80e3062b.webp','art/jin-3ff8876719.webp','art/weng-e8121f2caf.webp',
-  ...Array.from({length:9},(_,i)=>'art/plate'+(i+1)+'.webp'),
-  ...['poems','notes','icons','questions','core','gallery','duel','tandem','start'].map(n=>'js/'+n+'.js')
+  ...Array.from({length:9},(_,i)=>'art/plate'+(i+1)+'.webp')
 ];
 const abs=x=>new URL(x,self.registration.scope).href;
 const paths=new Set(files.map(abs));
@@ -20,6 +19,11 @@ self.addEventListener('install',e=>{
   const cache=await caches.open(NAME);
   const reqs=files.map(x=>new Request(abs(x)+(/^(?:art|fonts)\//.test(x)?'':'?v='+VERSION),{cache:'no-cache'}));
   await cache.addAll(reqs);
+  const start=await cache.match(home,{ignoreSearch:true});
+  if(!start||!(await start.text()).includes('name="gushi-version" content="'+VERSION+'"')){
+    await caches.delete(NAME);
+    throw new Error('Waiting for the matching page version');
+  }
   await self.skipWaiting();
  })());
 });
@@ -35,10 +39,11 @@ self.addEventListener('fetch',e=>{
  const url=new URL(req.url);
  const plain=url.origin+url.pathname;
  if(plain!==self.registration.scope&&!paths.has(plain))return;
- if(req.mode==='navigate'&&(plain===home||plain===self.registration.scope)){
+ if(req.mode==='navigate'&&(plain===home||plain===self.registration.scope||plain===abs('light.html'))){
+   const page=plain===abs('light.html')?plain:home;
    e.respondWith((async()=>{
      if(self.navigator.onLine===false){
-       const ready=await caches.match(home,{cacheName:NAME,ignoreSearch:true});
+       const ready=await caches.match(page,{cacheName:NAME,ignoreSearch:true});
        if(ready)return ready;
      }
      const ctl=new AbortController(),id=setTimeout(()=>ctl.abort(),4500);
@@ -46,7 +51,7 @@ self.addEventListener('fetch',e=>{
        const r=await fetch(req,{cache:'no-cache',signal:ctl.signal});
        if(r.ok)return r;
      }catch(e){}finally{clearTimeout(id)}
-     return (await caches.match(home,{cacheName:NAME,ignoreSearch:true}))||fetch(req);
+     return (await caches.match(page,{cacheName:NAME,ignoreSearch:true}))||fetch(req);
    })());return;
  }
  if(!paths.has(plain))return;
