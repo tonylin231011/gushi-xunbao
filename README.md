@@ -12,6 +12,12 @@
 
 默认题池优先使用已通关的诗，数量不足时补入热身篇目。选择全部 75 首后，挑战高阶擂主还会遇到倒接题。对手为按难度设定的游戏角色。
 
+## 飞花成卷
+
+[开始飞花](https://tonylin231011.github.io/gushi-xunbao/#flower)　·　[安卓轻量版](https://tonylin231011.github.io/gushi-xunbao/light.html)
+
+从 210 个令字中选一个，点选补字、朗读或输入来自三首不同诗的诗句。收齐三句后可在画册里读原文、保存诗笺。轻量版内置全部 75 首诗与五题接句对战，不依赖外部脚本。
+
 ## 平板与离线使用
 
 建议直接在系统浏览器中打开网站。首次联网加载后，在「我的画册 → 使用与存档」可查看离线准备状态。显示就绪后，可在同一个浏览器离线重开。私密浏览、清理网站数据或系统回收存储空间可能使缓存与进度失效。
@@ -38,7 +44,8 @@ node tools/pack.cjs ../gushi-offline.html
 - `js/poems.js`、`js/notes.js` 和 `js/questions.js` 管理诗文、观察提示与出题逻辑。
 - `js/core.js` 管理视图、声音、本地存档和诗画取景。保留已有的 `gushixunbao.v1`，另用 `gushixunbao.atelier.v1` 保存断点、错题和坐法。
 - `js/gallery.js`、`js/duel.js` 和 `js/tandem.js` 分别负责闯关与画册、单人擂台、同屏对战。
-- `sw.js` 在应用路径内缓存诗画和代码。发布新版时同步更新 `sw.js` 中的 `VERSION` 和 `index.html` 引用的版本号，新文件需加入缓存清单。
+- `js/flower.js` 负责飞花成卷与诗笺导出。修改源码后，先执行 `npm ci --prefix tools` 安装构建依赖，再执行 `node tools/build.cjs` 生成完整版和轻量版，最后打包。不要直接编辑生成的 HTML。
+- 发布新版时同步更新 `sw.js` 中的 `VERSION`、`tools/page.html` 和 `tools/light.html` 引用的版本号。新增独立资源需加入缓存清单。
 
 ## 画面与字体
 

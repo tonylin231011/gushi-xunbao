@@ -1,6 +1,6 @@
 /* 数据只属于本站。页面联网优先，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='tablet-03';
+const VERSION='scroll-04';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[

@@ -65,7 +65,7 @@ window.GSX = (function(){
     } catch (e) { }
     return d;
   }
-  const extra={review:{},resume:null,face:false};
+  const extra={review:{},resume:null,face:false,folios:{},letter:'月'};
   try{
     const o=JSON.parse(localStorage.getItem(EXTRA))||{};
     for(const p of POEMS) if(o.review && Number.isInteger(o.review[p.n]) && o.review[p.n]>0) extra.review[p.n]=o.review[p.n];
@@ -73,6 +73,14 @@ window.GSX = (function(){
       extra.resume={n:o.resume.n,i:o.resume.i,wrong:normNum(o.resume.wrong,0,27,0)};
     }
     extra.face=o.face===true;
+    if(typeof o.letter==='string'&&/^[\u3400-\u9fff]$/.test(o.letter))extra.letter=o.letter;
+    if(o.folios&&typeof o.folios==='object'){
+      for(const [ch,ids] of Object.entries(o.folios)){
+        if(/^[\u3400-\u9fff]$/.test(ch)&&Array.isArray(ids)){
+          extra.folios[ch]=ids.filter(i=>Number.isInteger(i)&&i>=0).slice(0,3);
+        }
+      }
+    }
   }catch(e){}
   let toastId=0,storageWarning=false;
   function toast(s,ms=2450){
@@ -274,6 +282,7 @@ window.GSX = (function(){
     document.documentElement.style.setProperty('--mast',$('mast').offsetHeight+'px');
   }
   function show(view,{back,readChange,title,backLabel,tools=''}={}){
+    if(current()==='flower'&&view!=='flower')window.Flower.cancel();
     if(dialog.open)closeSheet(false);
     hush();clearTimeout(toastId);$('toast').hidden=true;
     backAction=back||null;readHandler=readChange||null;
@@ -287,7 +296,7 @@ window.GSX = (function(){
       // Release old scenes, including the pool picker that is shared across modes.
       if(el.hidden&&el.id!=='home')el.textContent='';
     }
-    const mode=[['home','book','诗画闯关','treasure'],['pk','flag','诗会擂台','pk'],['album','art','我的画册','album']];
+    const mode=[['home','book','诗画闯关','treasure'],['pk','flag','诗会擂台','pk'],['flower','lotus','飞花成卷','flower'],['album','art','我的画册','album']];
     const brand=`<button id="brand" aria-label="古诗寻宝首页"><img src="seal.svg" alt="">古诗寻宝</button>`;
     const nav=`<nav id="modeTabs" aria-label="主导航">${mode.map(([id,k,name,m])=>`<button data-mode="${m}" ${view===id?'aria-current="page"':''}>${icon(k)}${name}</button>`).join('')}</nav>`;
     const goBack=`<button class="back" id="${pk?'btnPkBack':'btnBack'}">${icon('back')}${backLabel||(pk?'擂台大厅':'诗画长卷')}</button>`;
@@ -309,6 +318,7 @@ window.GSX = (function(){
       document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{
         sfx('tap');
         if(el.dataset.mode==='pk')window.PK.showLobby();
+        else if(el.dataset.mode==='flower')window.Flower.open();
         else if(el.dataset.mode==='album')window.Gallery.album();
         else window.Gallery.home();
       });

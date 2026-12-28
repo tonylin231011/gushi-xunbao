@@ -631,6 +631,7 @@ window.PK = (function(){
     if(document.hidden&&M&&M.phase!=='done')pause(false);
   });
   return {showLobby,open,stop,stage,type,report,resultOf,choosePool,fmt,
+    voice:{available:!!SR,listen:recognize,cancel:stopRec},
     _debug:()=>M,_match:matchOption,_buildPool:buildPool,_genJie:Q.genJie,_genFHL:Q.genFHL,
     _voice:()=>({listening,recSeq,hasRec:!!rec}),_lastRead:G.spoken};
 })();

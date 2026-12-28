@@ -189,7 +189,7 @@ window.Gallery=(function(){
    if(!wrong)delete extra.review[p.n];
    save();G.reflect();
  }
- function reader(p,{won,forStudy=false,returnTo}={}){
+ function reader(p,{won,forStudy=false,returnTo,flower=false}={}){
    const next=G.nextUnsolved(p.n);
    const d=won||store.done[p.n], earned=!!d;
    const close=won?leave:returnTo;
@@ -215,7 +215,7 @@ window.Gallery=(function(){
        ${forStudy?'':`<button class="btn paper" id="mAgain">${icon('replay')}${won?'再玩一次':'再练一遍'}</button>`}
        ${earned&&!forStudy?`<button class="btn paper" id="poster">${icon('save')}保存诗画</button>`:''}
        ${won?`<button id="mNext" class="btn jade">${next?'下一首':'回到画册'}${icon('arrow')}</button>`:''}
-       ${forStudy?`<button class="btn jade" id="mContinue">继续填诗${icon('arrow')}</button>`:''}
+       ${forStudy?`<button class="btn jade" id="mContinue">${flower?'继续飞花':'继续填诗'}${icon('arrow')}</button>`:''}
      </div>`,'reader',close);
    $('mHome').onclick=()=>closeSheet();
    if($('mContinue'))$('mContinue').onclick=()=>closeSheet();
@@ -303,6 +303,7 @@ window.Gallery=(function(){
      </div>
      ${redo.length?`<div class="album-title"><h2>温故知新</h2><small>整首一次答对，就能移出错题</small></div>
        <div class="grid">${redo.map(p=>card(p,'review')).join('')}</div>`:''}
+     ${window.Flower.archive()}
      <div class="album-title"><h2>已藏诗画</h2><small>${d} 幅</small></div>
      <div class="grid">${list.length?list.map(p=>card(p,'collection')).join(''):`<div class="empty album-empty">
        ${icon('lotus')}<h3>从一池莲叶开始</h3>
@@ -319,6 +320,7 @@ window.Gallery=(function(){
      if(b.id.startsWith('review'))enter(p.n,b.id,()=>album(true));
      else reader(p);
    });
+   $('album').querySelectorAll('[data-folio]').forEach(b=>b.onclick=()=>window.Flower.open(b.dataset.folio));
    $('album').querySelectorAll('[data-rival]').forEach(b=>b.onclick=()=>window.PK.open(b.dataset.rival));
    if($('toFirst'))$('toFirst').onclick=()=>enter(1,'toFirst',()=>album(true));
    $('device').onclick=help;
@@ -334,9 +336,9 @@ window.Gallery=(function(){
    $('offlineInfo').textContent=window.offlineStatus||'';
    $('understood').onclick=()=>closeSheet();
    $('btnReset').onclick=()=>{
-     sheet(`<h2 id="sheetTitle">重置闯关进度？</h2><p>将清空本机的收藏、星星、闯关记录和错题，保留擂台战绩。清空后无法撤销。</p>
+     sheet(`<h2 id="sheetTitle">重置闯关进度？</h2><p>将清空本机的收藏、星星、飞花诗笺、闯关记录和错题，保留擂台战绩。清空后无法撤销。</p>
        <div class="tool-row"><button class="btn paper" id="noReset" autofocus>保留进度</button><button id="yesReset" class="btn cinnabar">确认清空</button></div>`,'info');
-     $('yesReset').onclick=()=>{store.done={};store.last=0;extra.resume=null;extra.review={};save();closeSheet(false);album()};
+     $('yesReset').onclick=()=>{store.done={};store.last=0;extra.resume=null;extra.review={};extra.folios={};extra.letter='月';save();closeSheet(false);album()};
      $('noReset').onclick=()=>closeSheet();
    };
  }
