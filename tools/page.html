@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>古诗寻宝 · 一诗一画</title>
-<meta name="gushi-version" content="scroll-04">
+<meta name="gushi-version" content="scroll-05">
 <meta name="description" content="填字点亮75幅诗画，和四位擂主月下对诗，或邀请朋友在同一块屏幕上比一场飞花令。">
 <meta name="application-name" content="古诗寻宝">
 <meta property="og:title" content="古诗寻宝 · 一诗一画">
@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="fonts/brush.woff2" crossorigin>
 <link rel="preload" as="image" href="art/river.webp">
-<link rel="stylesheet" href="ink.css?v=scroll-04">
-<link rel="stylesheet" href="arena.css?v=scroll-04">
-<link rel="stylesheet" href="flower.css?v=scroll-04">
-<link rel="stylesheet" href="tablet.css?v=scroll-04">
+<link rel="stylesheet" href="ink.css?v=scroll-05">
+<link rel="stylesheet" href="arena.css?v=scroll-05">
+<link rel="stylesheet" href="flower.css?v=scroll-05">
+<link rel="stylesheet" href="tablet.css?v=scroll-05">
 </head>
 <body data-view="home">
 <div id="opening" role="status" style="padding:17vh 24px;text-align:center;color:#193b35">
@@ -38,11 +38,6 @@
     seen=true;
     var retry=document.getElementById('retryBoot');
     var note=document.getElementById('waiting');
-    document.body.className='';
-    var main=document.getElementById('mainWrap');
-    if(main)main.hidden=true;
-    var mast=document.getElementById('mast');
-    if(mast)mast.hidden=true;
     note.textContent=reason;
     retry.href='light.html'+location.hash;
     retry.textContent='打开轻量版';
@@ -51,6 +46,32 @@
     a.href='./index.html?v='+Date.now()+location.hash;
     a.className='btn paper';a.style.margin='8px';a.textContent='重试完整版';
     panel.appendChild(a);
+    var clearBtn=document.createElement('button');
+    clearBtn.className='btn paper';clearBtn.style.margin='8px';
+    clearBtn.textContent='清除离线缓存并重试（进度保留）';
+    clearBtn.onclick=function(){
+      clearBtn.disabled=true;clearBtn.textContent='正在清除离线缓存…';
+      var jobs=[];
+      try{
+        if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+            return Promise.all(regs.map(function(r){return r.unregister();}));
+          }));
+        }
+      }catch(e){}
+      try{
+        if(window.caches&&caches.keys){
+          jobs.push(caches.keys().then(function(keys){
+            return Promise.all(keys.map(function(k){return caches.delete(k);}));
+          }));
+        }
+      }catch(e){}
+      /* 只清 Service Worker 与 Cache Storage，绝不碰 localStorage 里的闯关进度。 */
+      Promise.all(jobs.map(function(j){return Promise.resolve(j).catch(function(){});})).then(function(){
+        location.replace('./index.html?v='+Date.now()+location.hash);
+      });
+    };
+    panel.appendChild(clearBtn);
     var s=document.createElement('small');s.style.display='block';s.style.marginTop='18px';
     s.textContent='如仍无法进入，请提供这一行和浏览器名称。版本 '+document.querySelector('meta[name="gushi-version"]').content+' · '+(window.startIssue||'加载超时');
     panel.appendChild(s);
@@ -60,7 +81,7 @@
     window.startIssue=String(e.message).slice(0,90);
     recover('当前浏览器未能启动完整版，可用轻量版继续。');
   });
-  window.setTimeout(function(){recover('页面还没加载完整，可以先打开轻量版。')},12000);
+  window.setTimeout(function(){recover('加载较慢，页面还没展开。可以再等一会儿，或先打开轻量版；若反复出现，点「清除离线缓存并重试」。')},30000);
 })();
 </script>
 <header class="mast" id="mast"></header>
@@ -94,15 +115,15 @@
 <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>请在浏览器中启用 JavaScript 再打开诗画长卷。</noscript>
-<script src="js/poems.js?v=scroll-04"></script>
-<script src="js/notes.js?v=scroll-04"></script>
-<script src="js/icons.js?v=scroll-04"></script>
-<script src="js/questions.js?v=scroll-04"></script>
-<script src="js/core.js?v=scroll-04"></script>
-<script src="js/gallery.js?v=scroll-04"></script>
-<script src="js/duel.js?v=scroll-04"></script>
-<script src="js/tandem.js?v=scroll-04"></script>
-<script src="js/flower.js?v=scroll-04"></script>
-<script src="js/start.js?v=scroll-04"></script>
+<script src="js/poems.js?v=scroll-05"></script>
+<script src="js/notes.js?v=scroll-05"></script>
+<script src="js/icons.js?v=scroll-05"></script>
+<script src="js/questions.js?v=scroll-05"></script>
+<script src="js/core.js?v=scroll-05"></script>
+<script src="js/gallery.js?v=scroll-05"></script>
+<script src="js/duel.js?v=scroll-05"></script>
+<script src="js/tandem.js?v=scroll-05"></script>
+<script src="js/flower.js?v=scroll-05"></script>
+<script src="js/start.js?v=scroll-05"></script>
 </body>
 </html>

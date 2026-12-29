@@ -1,6 +1,6 @@
 /* 数据只属于本站。页面联网优先，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='scroll-04';
+const VERSION='scroll-05';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[
@@ -17,8 +17,12 @@ const home=abs('index.html');
 self.addEventListener('install',e=>{
  e.waitUntil((async()=>{
   const cache=await caches.open(NAME);
-  const reqs=files.map(x=>new Request(abs(x)+(/^(?:art|fonts)\//.test(x)?'':'?v='+VERSION),{cache:'no-cache'}));
-  await cache.addAll(reqs);
+  const req=x=>new Request(abs(x)+(/^(?:art|fonts)\//.test(x)?'':'?v='+VERSION),{cache:'no-cache'});
+  /* 分级缓存：核心文件必须成功；图片字体逐个 best-effort，单个失败不拖垮整版更新
+     （旧版 addAll 任一失败就让新版 SW 整体安装失败，旧缓存继续服役造成版本对撞）。 */
+  const core=['index.html','light.html','seal.svg','manifest.webmanifest'];
+  await cache.addAll(core.map(req));
+  await Promise.all(files.filter(x=>!core.includes(x)).map(x=>cache.add(req(x)).catch(()=>{})));
   const start=await cache.match(home,{ignoreSearch:true});
   if(!start||!(await start.text()).includes('name="gushi-version" content="'+VERSION+'"')){
     await caches.delete(NAME);

@@ -2,13 +2,25 @@
 if(!window.POEMS||POEMS.length!==75||!window.POEM_NOTES||POEM_NOTES.length!==75||!window.Quiz||!window.PK||!window.Tandem||!window.Gallery||!window.Flower){
   throw new Error('诗卷尚未载入完整');
 }
-Gallery.home();
+/* 先撤下启动屏再渲染：平板慢渲染不应触发看门狗；渲染报错时保留已渲染内容，只加一条可见提示。 */
 document.getElementById('opening').remove();
-if(location.hash==='#duo')Tandem.setup();
-else if(location.hash==='#arena')PK.showLobby();
-else if(location.hash==='#flower')Flower.open();
-else if(location.hash==='#album')Gallery.album();
-else if(/^#poem-([1-9]|[1-6][0-9]|7[0-5])$/.test(location.hash))Gallery.enter(Number(location.hash.slice(6)),'btnGo');
+try{
+  Gallery.home();
+  if(location.hash==='#duo')Tandem.setup();
+  else if(location.hash==='#arena')PK.showLobby();
+  else if(location.hash==='#flower')Flower.open();
+  else if(location.hash==='#album')Gallery.album();
+  else if(/^#poem-([1-9]|[1-6][0-9]|7[0-5])$/.test(location.hash))Gallery.enter(Number(location.hash.slice(6)),'btnGo');
+}catch(err){
+  const bar=document.createElement('div');
+  bar.setAttribute('role','alert');
+  bar.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#fff8e6;border:1px solid #c9a227;border-radius:10px;padding:12px 16px;color:#5b4a12;font-size:15px;line-height:1.6';
+  bar.textContent='页面启动遇到问题，已显示的内容可以继续使用。也可以打开轻量版，或刷新重试。('+(err&&err.message?String(err.message).slice(0,90):'未知错误')+') ';
+  const light=document.createElement('a');light.href='light.html'+location.hash;light.textContent='打开轻量版';
+  const again=document.createElement('a');again.href='./index.html?v='+Date.now()+location.hash;again.textContent='刷新重试';again.style.marginLeft='12px';
+  bar.appendChild(light);bar.appendChild(again);
+  document.body.appendChild(bar);
+}
 function offlineInfo(s){
   window.offlineStatus=s;
   const info=document.getElementById('offlineInfo');
