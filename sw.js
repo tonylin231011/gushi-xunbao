@@ -1,6 +1,6 @@
-/* 数据只属于本站。页面联网优先，版本化静态文件由本次安装的缓存提供。 */
+/* 数据只属于本站。页面缓存优先、后台更新，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='scroll-05';
+const VERSION='scroll-06';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[
@@ -45,17 +45,22 @@ self.addEventListener('fetch',e=>{
  if(plain!==self.registration.scope&&!paths.has(plain))return;
  if(req.mode==='navigate'&&(plain===home||plain===self.registration.scope||plain===abs('light.html'))){
    const page=plain===abs('light.html')?plain:home;
+   /* stale-while-revalidate：有缓存立即返回，后台拉新版更新缓存；
+      无缓存时不设短超时，像没有 SW 一样等浏览器自己连。
+      旧逻辑 4.5 秒 abort 后缓存缺失再兜底失败，respondWith reject，
+      平板慢网直接显示「无法连接 (-2)」，同域无 SW 的站却能开。 */
    e.respondWith((async()=>{
-     if(self.navigator.onLine===false){
-       const ready=await caches.match(page,{cacheName:NAME,ignoreSearch:true});
-       if(ready)return ready;
+     const cache=await caches.open(NAME);
+     const cached=await cache.match(page,{ignoreSearch:true});
+     const network=fetch(req,{cache:'no-cache'}).then(async r=>{
+       if(r.ok){try{await cache.put(page,r.clone())}catch(err){}}
+       return r;
+     });
+     if(cached){
+       e.waitUntil(network.catch(()=>{}));
+       return cached;
      }
-     const ctl=new AbortController(),id=setTimeout(()=>ctl.abort(),4500);
-     try{
-       const r=await fetch(req,{cache:'no-cache',signal:ctl.signal});
-       if(r.ok)return r;
-     }catch(e){}finally{clearTimeout(id)}
-     return (await caches.match(page,{cacheName:NAME,ignoreSearch:true}))||fetch(req);
+     return network;
    })());return;
  }
  if(!paths.has(plain))return;
