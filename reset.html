@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古诗寻宝 · 修复离线缓存</title>
+<style>body{font-family:system-ui,sans-serif;padding:17vh 24px;text-align:center;color:#193b35;background:#f6efe0}h1{font-size:22px}p{line-height:1.7}a{color:#164f48}</style>
+</head>
+<body>
+<h1>古诗寻宝</h1>
+<p id="msg">正在清除旧的离线缓存，闯关进度不会受影响…</p>
+<script>
+(async function(){
+  var msg=document.getElementById('msg');
+  try{
+    if('serviceWorker' in navigator){
+      var regs=await navigator.serviceWorker.getRegistrations();
+      for(var i=0;i<regs.length;i++)await regs[i].unregister();
+    }
+    if(window.caches){
+      var keys=await caches.keys();
+      for(var j=0;j<keys.length;j++)await caches.delete(keys[j]);
+    }
+    msg.textContent='旧缓存已清除，正在打开新版…';
+  }catch(e){
+    msg.textContent='清除时遇到问题，仍尝试打开新版…';
+  }
+  setTimeout(function(){location.replace('./?v=scroll-05')},600);
+})();
+</script>
+<noscript><p>请启用 JavaScript，或直接打开 <a href="./?v=scroll-05">古诗寻宝</a>。</p></noscript>
+</body>
+</html>
