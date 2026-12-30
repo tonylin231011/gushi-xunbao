@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>古诗寻宝 · 一诗一画</title>
-<meta name="gushi-version" content="scroll-06">
+<meta name="gushi-version" content="scroll-07">
 <meta name="description" content="填字点亮75幅诗画，和四位擂主月下对诗，或邀请朋友在同一块屏幕上比一场飞花令。">
 <meta name="application-name" content="古诗寻宝">
 <meta property="og:title" content="古诗寻宝 · 一诗一画">
@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="fonts/brush.woff2" crossorigin>
 <link rel="preload" as="image" href="art/river.webp">
-<link rel="stylesheet" href="ink.css?v=scroll-06">
-<link rel="stylesheet" href="arena.css?v=scroll-06">
-<link rel="stylesheet" href="flower.css?v=scroll-06">
-<link rel="stylesheet" href="tablet.css?v=scroll-06">
+<link rel="stylesheet" href="ink.css?v=scroll-07">
+<link rel="stylesheet" href="arena.css?v=scroll-07">
+<link rel="stylesheet" href="flower.css?v=scroll-07">
+<link rel="stylesheet" href="tablet.css?v=scroll-07">
 </head>
 <body data-view="home">
 <div id="opening" role="status" style="padding:17vh 24px;text-align:center;color:#193b35">
@@ -51,18 +51,18 @@
     clearBtn.textContent='清除离线缓存并重试（进度保留）';
     clearBtn.onclick=function(){
       clearBtn.disabled=true;clearBtn.textContent='正在清除离线缓存…';
-      var jobs=[];
+      var jobs=[],scope=new URL('./',location.href).href;
       try{
         if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){
           jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
-            return Promise.all(regs.map(function(r){return r.unregister();}));
+            return Promise.all(regs.map(function(r){if(r.scope===scope)return r.unregister();}));
           }));
         }
       }catch(e){}
       try{
         if(window.caches&&caches.keys){
           jobs.push(caches.keys().then(function(keys){
-            return Promise.all(keys.map(function(k){return caches.delete(k);}));
+            return Promise.all(keys.map(function(k){if(k.indexOf('gushi-xunbao-'+scope+'-')===0)return caches.delete(k);}));
           }));
         }
       }catch(e){}
@@ -115,15 +115,15 @@
 <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>请在浏览器中启用 JavaScript 再打开诗画长卷。</noscript>
-<script src="js/poems.js?v=scroll-06"></script>
-<script src="js/notes.js?v=scroll-06"></script>
-<script src="js/icons.js?v=scroll-06"></script>
-<script src="js/questions.js?v=scroll-06"></script>
-<script src="js/core.js?v=scroll-06"></script>
-<script src="js/gallery.js?v=scroll-06"></script>
-<script src="js/duel.js?v=scroll-06"></script>
-<script src="js/tandem.js?v=scroll-06"></script>
-<script src="js/flower.js?v=scroll-06"></script>
-<script src="js/start.js?v=scroll-06"></script>
+<script src="js/poems.js?v=scroll-07"></script>
+<script src="js/notes.js?v=scroll-07"></script>
+<script src="js/icons.js?v=scroll-07"></script>
+<script src="js/questions.js?v=scroll-07"></script>
+<script src="js/core.js?v=scroll-07"></script>
+<script src="js/gallery.js?v=scroll-07"></script>
+<script src="js/duel.js?v=scroll-07"></script>
+<script src="js/tandem.js?v=scroll-07"></script>
+<script src="js/flower.js?v=scroll-07"></script>
+<script src="js/start.js?v=scroll-07"></script>
 </body>
 </html>

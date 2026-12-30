@@ -1,6 +1,6 @@
 /* 数据只属于本站。页面缓存优先、后台更新，版本化静态文件由本次安装的缓存提供。 */
 'use strict';
-const VERSION='scroll-06';
+const VERSION='scroll-07';
 const PREFIX='gushi-xunbao-'+self.registration.scope+'-';
 const NAME=PREFIX+VERSION;
 const files=[
@@ -21,7 +21,12 @@ self.addEventListener('install',e=>{
   /* 分级缓存：核心文件必须成功；图片字体逐个 best-effort，单个失败不拖垮整版更新
      （旧版 addAll 任一失败就让新版 SW 整体安装失败，旧缓存继续服役造成版本对撞）。 */
   const core=['index.html','light.html','seal.svg','manifest.webmanifest'];
-  await cache.addAll(core.map(req));
+  // 安装和后台刷新使用同一个缓存键，避免 ignoreSearch 优先命中旧副本。
+  await Promise.all(core.map(async x=>{
+    const response=await fetch(req(x));
+    if(!response.ok)throw new Error('Missing '+x);
+    await cache.put(abs(x),response);
+  }));
   await Promise.all(files.filter(x=>!core.includes(x)).map(x=>cache.add(req(x)).catch(()=>{})));
   const start=await cache.match(home,{ignoreSearch:true});
   if(!start||!(await start.text()).includes('name="gushi-version" content="'+VERSION+'"')){
@@ -53,7 +58,13 @@ self.addEventListener('fetch',e=>{
      const cache=await caches.open(NAME);
      const cached=await cache.match(page,{ignoreSearch:true});
      const network=fetch(req,{cache:'no-cache'}).then(async r=>{
-       if(r.ok){try{await cache.put(page,r.clone())}catch(err){}}
+       if(r.status===200 && !r.redirected){
+         try{
+           const html=await r.clone().text();
+           if(html.includes('</html>') && (page===home ? html.includes('name="gushi-version"') : html.includes('轻量版')))
+             await cache.put(page,r.clone());
+         }catch(err){}
+       }
        return r;
      });
      if(cached){
@@ -70,6 +81,12 @@ self.addEventListener('fetch',e=>{
    }
    const cached=await caches.match(plain,{cacheName:NAME,ignoreSearch:true});
    if(cached)return cached;
-   return fetch(req);
+   const response=await fetch(req);
+   if(response.status===200 && !response.redirected && !req.headers.has('range') &&
+      /^(image|font)\//.test(response.headers.get('content-type')||'')){
+     const copy=response.clone();
+     e.waitUntil(caches.open(NAME).then(c=>c.put(plain,copy)).catch(()=>{}));
+   }
+   return response;
  })());
 });

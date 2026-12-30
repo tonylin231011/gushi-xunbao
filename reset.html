@@ -11,23 +11,24 @@
 <p id="msg">正在清除旧的离线缓存，闯关进度不会受影响…</p>
 <script>
 (async function(){
+  var scope=new URL('./',location.href).href;
   var msg=document.getElementById('msg');
   try{
     if('serviceWorker' in navigator){
       var regs=await navigator.serviceWorker.getRegistrations();
-      for(var i=0;i<regs.length;i++)await regs[i].unregister();
+      for(var i=0;i<regs.length;i++)if(regs[i].scope===scope)await regs[i].unregister();
     }
     if(window.caches){
       var keys=await caches.keys();
-      for(var j=0;j<keys.length;j++)await caches.delete(keys[j]);
+      for(var j=0;j<keys.length;j++)if(keys[j].indexOf('gushi-xunbao-'+scope+'-')===0)await caches.delete(keys[j]);
     }
     msg.textContent='旧缓存已清除，正在打开新版…';
   }catch(e){
     msg.textContent='清除时遇到问题，仍尝试打开新版…';
   }
-  setTimeout(function(){location.replace('./?v=scroll-06')},600);
+  setTimeout(function(){location.replace('./?v=scroll-07')},600);
 })();
 </script>
-<noscript><p>请启用 JavaScript，或直接打开 <a href="./?v=scroll-06">古诗寻宝</a>。</p></noscript>
+<noscript><p>请启用 JavaScript，或直接打开 <a href="./?v=scroll-07">古诗寻宝</a>。</p></noscript>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>古诗寻宝 · 一诗一画</title>
-<meta name="gushi-version" content="scroll-06">
+<meta name="gushi-version" content="scroll-07">
 <meta name="description" content="填字点亮75幅诗画，和四位擂主月下对诗，或邀请朋友在同一块屏幕上比一场飞花令。">
 <meta name="application-name" content="古诗寻宝">
 <meta property="og:title" content="古诗寻宝 · 一诗一画">
@@ -1807,18 +1807,18 @@ body.plain-sheet #mainWrap,body.plain-sheet #mast{pointer-events:none}
     clearBtn.textContent='清除离线缓存并重试（进度保留）';
     clearBtn.onclick=function(){
       clearBtn.disabled=true;clearBtn.textContent='正在清除离线缓存…';
-      var jobs=[];
+      var jobs=[],scope=new URL('./',location.href).href;
       try{
         if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){
           jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
-            return Promise.all(regs.map(function(r){return r.unregister();}));
+            return Promise.all(regs.map(function(r){if(r.scope===scope)return r.unregister();}));
           }));
         }
       }catch(e){}
       try{
         if(window.caches&&caches.keys){
           jobs.push(caches.keys().then(function(keys){
-            return Promise.all(keys.map(function(k){return caches.delete(k);}));
+            return Promise.all(keys.map(function(k){if(k.indexOf('gushi-xunbao-'+scope+'-')===0)return caches.delete(k);}));
           }));
         }
       }catch(e){}
